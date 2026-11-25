@@ -385,6 +385,41 @@
     }
   },
   {
+    "name": "bardosmas-pitch",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "codespaces-optimizer",
     "summary": "Optimizes responses for GitHub Codespaces workflows with direct commands, cloud-first approach, and zero local installs",
     "canonical": {
@@ -451,6 +486,286 @@
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "3.1.0"
+      }
+    }
+  },
+  {
+    "name": "dos-mas-ai-agent",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "dos-mas-all-purpose-ai-agent",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "fantasy-football-expert",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "fantasyfootball",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "focus-my-energy",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "generate-fresh-ideas",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "gifx",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
+    "name": "knowledge-base-generator",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
       }
     }
   },
@@ -525,6 +840,41 @@
     }
   },
   {
+    "name": "match-my-writing-style",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "mom-casino-bus-protocol",
     "summary": "Generates a fully personalized, date-specific Casino Bus Night schedule for Mom (Coco) using GG33 numerology, live lunar data, and current astrological transits. Outputs a shareable HTML card styled with the Coco design system — frosted glass cards on a vivid gradient background, animated color spectrum shimmer bars, all windows pre-expanded, download + share buttons included. Deploys automatically to https://casino.all-seeing-eyes.workers.dev/ via Cloudflare Workers Builds (Git-connected CI/CD). Cron triggers fire every Thu/Fri/Sat at noon CT to align with Mom's weekly bus schedule. Use this skill whenever the user says \"run the casino protocol\", \"casino bus\", \"Mom's schedule\", \"generate Coco's night\", or any similar phrase. Always trigger for casino, bus trip, or Mom's night-out scheduling requests.",
     "canonical": {
@@ -556,6 +906,41 @@
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "3.0.0"
+      }
+    }
+  },
+  {
+    "name": "prep-for-meetings",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
       }
     }
   },
@@ -661,6 +1046,41 @@
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "2.0.1"
+      }
+    }
+  },
+  {
+    "name": "trillipino",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-25"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-25",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
       }
     }
   },

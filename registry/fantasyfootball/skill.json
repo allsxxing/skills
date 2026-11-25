@@ -1,0 +1,25 @@
+{
+  "name": "fantasyfootball",
+  "summary": "",
+  "canonical": {
+    "platform": "gemini",
+    "version": "1.0.0",
+    "updated": "2026-11-25"
+  },
+  "platforms": {
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-11-25",
+      "hash": "df976cbc7e78",
+      "entry": "GEM.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-25",
+      "platform": "gemini",
+      "note": "Initial sync from Gemini custom skills"
+    }
+  ]
+}

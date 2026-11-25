@@ -1,0 +1,25 @@
+{
+  "name": "dos-mas-ai-agent",
+  "summary": "",
+  "canonical": {
+    "platform": "gemini",
+    "version": "1.0.0",
+    "updated": "2026-11-25"
+  },
+  "platforms": {
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-11-25",
+      "hash": "5104bb1e99c3",
+      "entry": "GEM.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-25",
+      "platform": "gemini",
+      "note": "Initial sync from Gemini custom skills"
+    }
+  ]
+}
