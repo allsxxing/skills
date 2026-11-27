@@ -1,6 +1,6 @@
 {
   "name": "dos-mas-ai-agent",
-  "summary": "",
+  "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",
@@ -12,9 +12,48 @@
       "updated": "2026-11-25",
       "hash": "5104bb1e99c3",
       "entry": "GEM.md"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "b3e51af4d51c",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "fe9784c556fb",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "c0f78fab59a3",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "perplexity",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "grok",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "claude",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-25",

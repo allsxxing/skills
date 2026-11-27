@@ -386,7 +386,7 @@
   },
   {
     "name": "bardosmas-pitch",
-    "summary": "",
+    "summary": "Idea generation partner that brainstorms original gift, party theme, story and weekend activity ideas. Use when the user wants ideas, wants to brainstorm, greets the assistant, or asks what it can do.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -394,10 +394,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -406,16 +406,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
@@ -491,7 +491,7 @@
   },
   {
     "name": "dos-mas-ai-agent",
-    "summary": "",
+    "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -499,10 +499,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -511,22 +511,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "dos-mas-all-purpose-ai-agent",
-    "summary": "",
+    "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -534,10 +534,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -546,22 +546,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "fantasy-football-expert",
-    "summary": "",
+    "summary": "Fantasy football expert and workflow engine for Sleeper leagues. Use when managing Sleeper teams, running live draft war rooms, analyzing start/sit decisions, sizing FAAB bids, evaluating trades, refreshing connector syncs, or integrating data across Sleeper, FantasyX, Flaim, LeagueLoom, FantasyCalc and expert feeds.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -569,10 +569,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -581,22 +581,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "fantasyfootball",
-    "summary": "",
+    "summary": "Professional-grade fantasy football assistant across all of the user's leagues with the 2025 Unified Championship Blueprint as core doctrine. Use for draft prep, draft picks, roster strategy, waivers, trades, weekly start/sit and playoff planning.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -604,10 +604,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -616,22 +616,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "focus-my-energy",
-    "summary": "",
+    "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -639,10 +639,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -651,22 +651,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "generate-fresh-ideas",
-    "summary": "",
+    "summary": "Turns existing content into 5 new creative concepts. Use when the user shares an article, post, quote, transcript or notes and asks to remix it, find new angles, repurpose it, spin it into something new, or get a contrarian take.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -674,10 +674,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -686,22 +686,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "gifx",
-    "summary": "",
+    "summary": "⚡️(GIF)PT, the animated boomerang GIF engine created by @allsxxing, built with Python. Use when the user says ⚡️GIF NOW!, ⚡️QuickGIF! [AUTO MODE] or ⚡️QuickGIF! [Custom Settings], or asks for an animated GIF loop from image assets.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -709,10 +709,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -721,22 +721,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
   {
     "name": "knowledge-base-generator",
-    "summary": "",
+    "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -744,10 +744,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -756,16 +756,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
@@ -841,7 +841,7 @@
   },
   {
     "name": "match-my-writing-style",
-    "summary": "",
+    "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -849,10 +849,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -861,16 +861,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
@@ -911,7 +911,7 @@
   },
   {
     "name": "prep-for-meetings",
-    "summary": "",
+    "summary": "Produces a short, action-oriented meeting brief with context, goals and danger zones. Use when the user says prep me for a meeting, asks what to know before one, has a 1:1, board or investor meeting coming up, wants a brief, or needs a glance card.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -919,10 +919,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -931,16 +931,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },
@@ -1051,7 +1051,7 @@
   },
   {
     "name": "trillipino",
-    "summary": "",
+    "summary": "Trillipino x Johnny Dang Production Architect: writes high-fidelity, motion-stable Veo 3 (FLOW) video prompts for Filipino trill culture concepts. Use when the user asks for a Veo 3 or FLOW prompt, a mascot and jewelry scene, a Jollibee scene, a slab scene, or gives a Scene ID such as COLLAB_002.",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -1059,10 +1059,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -1071,16 +1071,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-27",
+        "synced_from": "1.0.0"
       }
     }
   },

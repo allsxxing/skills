@@ -1,6 +1,6 @@
 {
   "name": "match-my-writing-style",
-  "summary": "",
+  "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",
@@ -12,9 +12,48 @@
       "updated": "2026-11-25",
       "hash": "ea1e576b482d",
       "entry": "GEM.md"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "8ec5a737e757",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "79c8a529e8ee",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "03c1b1f8438a",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "perplexity",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "grok",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "claude",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-25",

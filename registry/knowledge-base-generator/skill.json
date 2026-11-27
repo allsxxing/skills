@@ -1,6 +1,6 @@
 {
   "name": "knowledge-base-generator",
-  "summary": "",
+  "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",
@@ -12,9 +12,48 @@
       "updated": "2026-11-25",
       "hash": "8190a6a71479",
       "entry": "GEM.md"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "a6d39beb4617",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "e111c3044fc4",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-11-27",
+      "hash": "6e0bfa3d8603",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "perplexity",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "grok",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "platform": "claude",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-25",
