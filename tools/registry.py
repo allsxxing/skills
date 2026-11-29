@@ -133,6 +133,13 @@ def new_record(skill, summary=""):
 
 
 def platform_state(skill_dir, data, p):
+    """Grade one platform copy against the canonical version.
+
+    The canonical platform is current. Any other copy is behind when its own
+    version, or the canonical version it was ported from (synced_from), is
+    older than the canonical version. A fresh port is current only when both
+    signals, whichever of them are recorded, are at least that version.
+    """
     meta = data["platforms"].get(p, {})
     actual = dir_hash(skill_dir / "platforms" / p)
     if actual is None:
@@ -141,7 +148,14 @@ def platform_state(skill_dir, data, p):
         return "unversioned-edit", meta
     if p == data["canonical"].get("platform"):
         return "current", meta
-    if vtuple(meta.get("synced_from")) >= vtuple(data["canonical"]["version"]) and meta.get("synced_from"):
+    canon_v = vtuple(data["canonical"]["version"])
+    synced = meta.get("synced_from")
+    version = meta.get("version")
+    if synced and vtuple(synced) < canon_v:
+        return "behind", meta
+    if version and vtuple(version) < canon_v:
+        return "behind", meta
+    if synced or version:
         return "current", meta
     return "behind", meta
 
@@ -190,8 +204,8 @@ def cmd_status(check=False):
     ]
     lines += [f"- `{n}` to {label(p)}" for n, p in queue] or ["Nothing to port. Every platform is current."]
     lines += ["", "## Legend", "",
-              "- 🟢 current: canonical copy, or ported from the current canonical version",
-              "- 🟠 behind: exists but predates the canonical version",
+              "- 🟢 current: canonical copy, or a copy whose version and synced_from (when recorded) are at least the canonical version",
+              "- 🟠 behind: exists, but its version or the canonical version it was ported from is older",
               "- ⚪ missing: no copy for that platform yet",
               "- 🔴 edited, not bumped: files changed but `skill.json` was not updated", ""]
     (REG / "STATUS.md").write_text("\n".join(lines))
@@ -242,6 +256,11 @@ def apply_version(sd, platform, note, promote=False, part="patch", force_version
     becomes_canonical = promote or canon.get("platform") in (None, platform)
     if becomes_canonical and vtuple(new_v) <= vtuple(canon["version"]) and canon.get("platform") != platform:
         new_v = bump_version(canon["version"], part)
+    # A port starts a new platform at 1.0.0. That number is older than a
+    # canonical 2.x or 3.x, so the dashboard would keep the fresh port behind
+    # forever. Record it at the canonical version it was ported from.
+    if synced_from and vtuple(new_v) < vtuple(synced_from):
+        new_v = vstr(vtuple(synced_from))
     rec = {"version": new_v, "updated": today(), "hash": dir_hash(pdir), "entry": entry(platform)}
     if synced_from:
         rec["synced_from"] = synced_from
