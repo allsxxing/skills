@@ -420,6 +420,41 @@
     }
   },
   {
+    "name": "brainbooster",
+    "summary": "",
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-11-29"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-11-29",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "codespaces-optimizer",
     "summary": "Optimizes responses for GitHub Codespaces workflows with direct commands, cloud-first approach, and zero local installs",
     "canonical": {

@@ -1,0 +1,25 @@
+{
+  "name": "brainbooster",
+  "summary": "",
+  "canonical": {
+    "platform": "gemini",
+    "version": "1.0.0",
+    "updated": "2026-11-29"
+  },
+  "platforms": {
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-11-29",
+      "hash": "3424d3ef8701",
+      "entry": "GEM.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "platform": "gemini",
+      "note": "Initial submission of brainbooster skill from Gemini"
+    }
+  ]
+}
