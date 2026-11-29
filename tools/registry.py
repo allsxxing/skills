@@ -4,7 +4,7 @@ ALL SEEING EYES skill registry tool.
 
 One folder per skill under registry/<skill>/:
   skill.json                    version + drift metadata (source of truth)
-  platforms/<platform>/...      that platform's copy (claude, gemini, grok, chatgpt, ...)
+  platforms/<platform>/...      that platform's copy (claude, gemini, grok, grok-bot, chatgpt, ...)
 
 Any platform name is allowed. Known platforms get a nicer label and entry file;
 new ones (a newly connected LLM) are picked up automatically.
@@ -40,6 +40,7 @@ KNOWN = {
     "claude": {"label": "Claude", "entry": "SKILL.md"},
     "gemini": {"label": "Gemini", "entry": "GEM.md"},
     "grok": {"label": "Grok", "entry": "PROJECT.md"},
+    "grok-bot": {"label": "Grok Bot", "entry": "SKILL.md"},
     "chatgpt": {"label": "ChatGPT", "entry": "GPT.md"},
     "perplexity": {"label": "Perplexity", "entry": "SPACE.md"},
 }
@@ -107,6 +108,24 @@ def frontmatter(md: Path):
             k, v = line.split(":", 1)
             out[k.strip()] = v.strip().strip('"').strip("'")
     return out
+
+
+def copy_description(pdir: Path, platform: str) -> str:
+    """YAML description from this copy.
+
+    Read the platform entry first, then GEM.md, then SKILL.md. Gemini copies
+    store the description in GEM.md frontmatter. A SKILL.md-only read misses
+    it and leaves skill.json summary empty.
+    """
+    seen = []
+    for name in (entry(platform), "GEM.md", "SKILL.md"):
+        if name in seen:
+            continue
+        seen.append(name)
+        desc = frontmatter(pdir / name).get("description", "")
+        if desc:
+            return desc
+    return ""
 
 
 def skills():
@@ -249,7 +268,7 @@ def apply_version(sd, platform, note, promote=False, part="patch", force_version
     if becomes_canonical:
         data["canonical"] = {"platform": platform, "version": new_v, "updated": today()}
     if not data.get("summary"):
-        data["summary"] = frontmatter(pdir / "SKILL.md").get("description", "")
+        data["summary"] = copy_description(pdir, platform)
     data["changelog"].insert(0, {"version": new_v, "date": today(), "platform": platform,
                                  "note": note or "Updated"})
     data["changelog"] = data["changelog"][:50]

@@ -126,7 +126,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
         platform: z
           .string()
           .optional()
-          .describe("claude, gemini, grok, chatgpt, perplexity, or any connected app id. Omit to use the calling app."),
+          .describe("claude, gemini, grok, grok-bot, chatgpt, perplexity, or any connected app id. Omit to use the calling app."),
       },
     },
     async ({ name, platform }, extra) => {
@@ -601,7 +601,7 @@ export function registerWriteTools(server: McpServer): void {
 
 export const READ_INSTRUCTIONS =
   "ALL SEEING EYES skill registry for GJ Bordallo (@allsxxing): the single source of truth for every skill, Gem, Project, custom GPT " +
-  "and Space he uses across Claude, Gemini, Grok, ChatGPT, Perplexity and any other app he connects.\n\n" +
+  "and Space he uses across Claude, Gemini, Grok, Grok Bot, ChatGPT, Perplexity and any other app he connects.\n\n" +
   "FIRST RUN: the first time you touch this server in a conversation, call skills_onboard before answering anything about skills, " +
   "syncing or setup. It tells you which app you are, what the registry holds, what this app is missing, and the exact greeting to " +
   "give GJ. Follow the routine it returns and stop where it says to wait for him.\n\n" +
