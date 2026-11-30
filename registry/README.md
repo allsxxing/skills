@@ -1,6 +1,6 @@
 # ALL SEEING EYES Skill Registry
 
-One home for every skill GJ (@allsxxing) runs, tracked per AI app. Each skill keeps a Claude, Gemini, Grok, ChatGPT, Perplexity (and any newly connected app) copy side by side, with versions, so drift between apps is visible and fixable.
+One home for every skill GJ (@allsxxing) runs, tracked per AI app. Each skill keeps a Claude, Gemini, Grok, Grok Bot, ChatGPT, Perplexity (and any newly connected app) copy side by side, with versions, so drift between apps is visible and fixable.
 
 Live dashboard: [STATUS.md](STATUS.md)
 
@@ -40,10 +40,13 @@ registry/<skill>/
   platforms/claude/SKILL.md
   platforms/gemini/GEM.md
   platforms/grok/PROJECT.md
+  platforms/grok-bot/SKILL.md
   platforms/chatgpt/GPT.md
   platforms/perplexity/SPACE.md
   platforms/<any-new-app>/...
 ```
+
+`platforms/grok/PROJECT.md` is a grok.com Project (`## Project name`, `## Custom instructions`). `platforms/grok-bot/SKILL.md` is a Grok Bot skill: YAML frontmatter with `name` and `description` (the description says when to use it), a markdown body, and optional helper files beside `SKILL.md`.
 
 `canonical` in `skill.json` points at the newest, most complete copy. Other copies are graded against it: current, behind, missing, or edited-not-bumped (CI fails on the last one).
 

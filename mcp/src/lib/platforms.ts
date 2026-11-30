@@ -41,6 +41,17 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "State slash-command triggers at the top. Inline essentials; Grok projects cannot load side files on demand.",
     install: "Grok: Projects > New Project (or edit) > Custom instructions.",
   },
+  "grok-bot": {
+    id: "grok-bot",
+    label: "Grok Bot",
+    entry: "SKILL.md",
+    unit: "Skill",
+    format:
+      "SKILL.md with YAML frontmatter (name: kebab-case, description: what it does and when to use it). " +
+      "Markdown body holds the instructions. Helper files may sit beside SKILL.md. " +
+      "This is a Grok Bot skill. It is separate from a grok.com Project, which stays platform id grok and PROJECT.md.",
+    install: "Grok Bot: put SKILL.md, and any helper files beside it, where the bot loads its skills.",
+  },
   chatgpt: {
     id: "chatgpt",
     label: "ChatGPT",
@@ -82,6 +93,8 @@ export function slugify(raw: string): string {
 const KNOWN: Array<[RegExp, string]> = [
   [/claude|anthropic/, "claude"],
   [/openai|chatgpt|gpt-/, "chatgpt"],
+  // Match Grok Bot before grok.com. "grok-bot" contains "grok", and the grok rule would otherwise claim it.
+  [/grok[-_ ]?bot/, "grok-bot"],
   [/grok|xai|x\.ai/, "grok"],
   [/gemini|google|bard/, "gemini"],
   [/perplexity/, "perplexity"],

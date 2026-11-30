@@ -1,6 +1,6 @@
 {
   "name": "brainbooster",
-  "summary": "",
+  "summary": "Ingest links, documents, or guidelines (single or multi-source) to become a domain expert, master engineer, and dedicated knowledge base agent for the provided subject. Uses Firecrawl for web scraping and Context7 for technical/library documentation lookups, then outputs tailored next-step actions. Use when the user shares URLs, files, docs, or specs and asks to study, master, analyze, or become an expert on them.",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",
@@ -12,9 +12,22 @@
       "updated": "2026-11-29",
       "hash": "3424d3ef8701",
       "entry": "GEM.md"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-11-29",
+      "hash": "7574c0349972",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "platform": "grok-bot",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-29",
