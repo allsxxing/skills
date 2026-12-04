@@ -86,6 +86,7 @@
         "./dist/claude/ase-writing-plans",
         "./dist/claude/ase-writing-skills",
         "./dist/claude/bardosmas-pitch",
+        "./dist/claude/brainbooster",
         "./dist/claude/codespaces-optimizer",
         "./dist/claude/dfs-parlaypro",
         "./dist/claude/dos-mas-ai-agent",

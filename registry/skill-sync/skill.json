@@ -33,9 +33,22 @@
       "hash": "7f0daa2f180d",
       "entry": "SPACE.md",
       "synced_from": "2.0.1"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-04",
+      "hash": "c2f13875580a",
+      "entry": "SKILL.md",
+      "synced_from": "2.0.1"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "platform": "grok-bot",
+      "note": "Ported from canonical claude v2.0.1"
+    },
     {
       "version": "1.0.1",
       "date": "2026-11-15",

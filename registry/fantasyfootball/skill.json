@@ -33,9 +33,22 @@
       "hash": "e96f830b665c",
       "entry": "SPACE.md",
       "synced_from": "1.0.0"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-04",
+      "hash": "cf233ec69148",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "platform": "grok-bot",
+      "note": "Ported from canonical gemini v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-27",
