@@ -12,13 +12,14 @@ import {
   READ_INSTRUCTIONS,
   WRITE_INSTRUCTIONS,
   registerChatGptTools,
+  registerHandoffTools,
   registerOnboardTool,
   registerPrompts,
   registerReadTools,
   registerWriteTools,
 } from "@/tools";
 
-const SERVER = { name: "allsxxing-skills", version: "1.1.0" };
+const SERVER = { name: "allsxxing-skills", version: "1.2.0" };
 const CONFIG = { basePath: "/api", maxDuration: 60, verboseLogs: process.env.NODE_ENV !== "production" };
 const CAPS = { capabilities: { tools: {}, prompts: {} } };
 
@@ -42,7 +43,10 @@ const build = (v: Variant) => {
       registerOnboardTool(server, { canWrite });
       registerPrompts(server, { canWrite });
       if (chatgpt) registerChatGptTools(server);
-      if (canWrite) registerWriteTools(server);
+      if (canWrite) {
+        registerWriteTools(server);
+        registerHandoffTools(server);
+      }
     },
     { serverInfo: SERVER, ...CAPS, instructions: canWrite ? WRITE_INSTRUCTIONS : READ_INSTRUCTIONS },
     CONFIG,

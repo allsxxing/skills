@@ -943,6 +943,88 @@
     }
   },
   {
+    "name": "handoff-fetch",
+    "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
+    "canonical": {
+      "platform": "claude",
+      "version": "1.0.0",
+      "updated": "2026-12-13"
+    },
+    "platforms": {
+      "claude": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      },
+      "grok": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      }
+    }
+  },
+  {
+    "name": "handoff-push",
+    "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
+    "canonical": {
+      "platform": "claude",
+      "version": "1.0.0",
+      "updated": "2026-12-13"
+    },
+    "platforms": {
+      "claude": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      },
+      "grok": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-13",
+        "synced_from": "1.0.0"
+      }
+    }
+  },
+  {
     "name": "knowledge-base-generator",
     "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
     "canonical": {

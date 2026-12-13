@@ -3,12 +3,13 @@
 import { SSE_AVAILABLE } from "@/lib/handler";
 import { dispatchTokenHealth, pending, queueHealth } from "@/lib/queue";
 import { REPO, loadBundle } from "@/lib/registry";
+import { handoffHealth } from "@/lib/handoffs";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(): Promise<Response> {
   const started = Date.now();
-  const [registry, storage, queue, intake] = await Promise.all([
+  const [registry, storage, queue, intake, handoffs] = await Promise.all([
     loadBundle().then(
       ({ bundle, source }) => ({
         ok: true,
@@ -22,22 +23,25 @@ export async function GET(): Promise<Response> {
     queueHealth(),
     pending().then((p) => p.length, () => null),
     dispatchTokenHealth(),
+    handoffHealth(),
   ]);
 
   const body = {
     service: "allsxxing-skills",
-    version: "1.1.0",
+    version: "1.2.0",
     status: registry.ok && storage === "ready" ? "ok" : "degraded",
     checked_in_ms: Date.now() - started,
     registry,
     queue: { storage, pending: queue },
     intake,
+    handoffs,
     endpoints: {
       streamable_http: "/api/mcp",
       key_in_path: "/api/mcp/k/<write-key>",
       chatgpt: "/api/chatgpt",
       legacy_sse: SSE_AVAILABLE ? "/api/sse" : "disabled (set REDIS_URL or KV_URL)",
       queue_json: "/api/queue",
+      handoffs: "/api/handoffs (key required)",
     },
     auth: {
       mode: "no sign-in; the write key is optional and only unlocks the two save tools",

@@ -22,6 +22,9 @@ https://skills.allsxxing.com/api/mcp?key=...    read + save
 | `skills_whoami` | Which app is connected and what it is missing |
 | `skills_submit` | Save a new or updated skill (key required) |
 | `skills_sync_platform` | Push every skill an app holds in one call (key required) |
+| `handoff_push` | Save a Markdown handoff for other agents to the private repo allsxxing/handoffs (key required) |
+| `handoff_fetch` | Read the handoffs other agents left, today's by default (key required) |
+| `handoff_delete` | Delete one handoff by path (key required) |
 
 Any app that connects is detected from its client name and gets its own column automatically.
 
@@ -76,6 +79,7 @@ python tools/registry.py fill-hashes [--base REF]
 | `https://skills.allsxxing.com/api/mcp/k/<key>` | Apps that drop or mangle a `?key=` query string. |
 | `https://skills.allsxxing.com/api/chatgpt` | ChatGPT. Adds the `search` and `fetch` tools its connectors require. |
 | `https://skills.allsxxing.com/api/sse` | Deprecated HTTP+SSE transport. Needs `REDIS_URL` on the deployment; returns 503 explaining that when it is unset. |
+| `https://skills.allsxxing.com/api/handoffs` | Plain HTTP read/write of handoffs for apps without MCP tools. Key required. |
 | `https://skills.allsxxing.com/api/health` | Plain status page. Check it first when an app will not connect. |
 | `…/api/mcp?platform=grok` | Pin the platform when an app's user-agent does not say which app it is. Combines with a key. |
 

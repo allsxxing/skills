@@ -96,6 +96,8 @@
         "./dist/claude/focus-my-energy",
         "./dist/claude/generate-fresh-ideas",
         "./dist/claude/gifx",
+        "./dist/claude/handoff-fetch",
+        "./dist/claude/handoff-push",
         "./dist/claude/knowledge-base-generator",
         "./dist/claude/league-tone",
         "./dist/claude/mac-mini-shutdown",
