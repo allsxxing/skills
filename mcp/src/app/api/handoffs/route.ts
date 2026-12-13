@@ -2,7 +2,7 @@
 // plain HTTP for agents that cannot call MCP tools but can fetch a URL.
 //   GET  ?date=today|yesterday|all|YYYY-MM-DD &since= &brand= &agent= &q= &id= &list=1 &format=md|json
 //   POST JSON {title, markdown, brand?, agent?, tags?, filename?, day?}
-// Files live in the private GitHub repo allsxxing/handoffs. The write key is required for both, sent as "Authorization: Bearer <key>", an x-skills-key
+// Files live in the private Vercel Blob store allsxxing-handoffs. The write key is required for both, sent as "Authorization: Bearer <key>", an x-skills-key
 // header, or ?key= (least safe: it shows wherever the URL is shown).
 import { CORS_HEADERS, preflight, presentedKey } from "@/lib/handler";
 import { HandoffInputError, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";

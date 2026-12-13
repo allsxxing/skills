@@ -22,7 +22,7 @@ https://skills.allsxxing.com/api/mcp?key=...    read + save
 | `skills_whoami` | Which app is connected and what it is missing |
 | `skills_submit` | Save a new or updated skill (key required) |
 | `skills_sync_platform` | Push every skill an app holds in one call (key required) |
-| `handoff_push` | Save a Markdown handoff for other agents to the private repo allsxxing/handoffs (key required) |
+| `handoff_push` | Save a Markdown handoff for other agents to the private Vercel Blob store (key required) |
 | `handoff_fetch` | Read the handoffs other agents left, today's by default (key required) |
 | `handoff_delete` | Delete one handoff by path (key required) |
 

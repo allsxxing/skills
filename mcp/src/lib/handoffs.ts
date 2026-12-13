@@ -1,14 +1,17 @@
 // Agent handoffs: Markdown notes one AI agent leaves for another (Claude Duet, Grok, Grok Bot,
-// Gemini, Muse), so GJ never has to paste or re-brief. Stored as files in the PRIVATE GitHub repo
-// allsxxing/handoffs (this registry repo is public, so handoffs never go here):
+// Gemini, Muse), so GJ never has to paste or re-brief. Stored in the PRIVATE Vercel Blob store
+// "allsxxing-handoffs" connected to this project (this registry repo is public, so handoffs never
+// go here):
 //   handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md
-// Each file opens with YAML frontmatter (title, agent, brand, day, tags, created). The server
-// reads and writes with HANDOFFS_GITHUB_TOKEN, falling back to SKILLS_DISPATCH_TOKEN, which
-// needs Contents read/write on the handoffs repo. MCP callers still need the write key.
+// Each file opens with YAML frontmatter (title, agent, brand, day, tags, created). The SDK
+// authenticates with the project's OIDC token and BLOB_STORE_ID, so no secret is stored for it.
+// MCP and HTTP callers still need the write key.
+import { BlobError, BlobNotFoundError, del, get, head, list, put } from "@vercel/blob";
 import { isValidName, slugify } from "./platforms";
 
-export const HANDOFF_REPO = process.env.HANDOFFS_REPO ?? "allsxxing/handoffs";
-const BRANCH = process.env.HANDOFFS_BRANCH ?? "main";
+export const HANDOFF_STORE = "the private Vercel Blob store allsxxing-handoffs";
+const PREFIX = "handoffs/";
+const PATH_RE = /^handoffs\/\d{4}-\d{2}-\d{2}\/[^/]+\/[^/]+\.md$/;
 export const MAX_HANDOFF_BYTES = 600_000;
 
 export interface Handoff {
@@ -36,43 +39,19 @@ export interface FetchQuery {
   limit?: number;
 }
 
-function token(): string {
-  const t = process.env.HANDOFFS_GITHUB_TOKEN || process.env.SKILLS_DISPATCH_TOKEN;
-  if (!t) throw new Error("Handoff storage is not configured (no GitHub token on the deployment).");
-  return t;
+function storageError(e: unknown): Error {
+  const m = (e as Error)?.message ?? String(e);
+  if (/store.*not.*found|BLOB_STORE_ID|token/i.test(m)) return new Error(`Handoff storage is not reachable from this deployment: ${m.slice(0, 120)}`);
+  return new Error(`Handoff storage error: ${m.slice(0, 160)}`);
 }
 
-async function gh(path: string, init: RequestInit = {}, accept = "application/vnd.github+json"): Promise<Response> {
-  return fetch(`https://api.github.com/repos/${HANDOFF_REPO}${path}`, {
-    ...init,
-    cache: "no-store",
-    headers: {
-      Authorization: `Bearer ${token()}`,
-      Accept: accept,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-      ...(init.headers ?? {}),
-    },
-  });
-}
-
-async function ghError(res: Response): Promise<Error> {
-  if (res.status === 404) return new Error(`The server's GitHub token cannot see ${HANDOFF_REPO}. Give it Contents read/write on that repo.`);
-  if (res.status === 401) return new Error("The server's GitHub token was rejected (expired or revoked).");
-  if (res.status === 403) return new Error(`The server's GitHub token lacks access to ${HANDOFF_REPO}, or GitHub rate-limited it.`);
-  return new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 160)}`);
-}
-
-/** "ready" when the token can write the handoffs repo, otherwise a short reason. Never throws. */
+/** "ready" when the private Blob store answers, otherwise a short reason. Never throws. */
 export async function handoffHealth(): Promise<string> {
   try {
-    const res = await gh("");
-    if (!res.ok) return (await ghError(res)).message;
-    const repo = (await res.json()) as { private?: boolean; permissions?: { push?: boolean } };
-    if (!repo.private) return `refusing: ${HANDOFF_REPO} is public`;
-    return repo.permissions?.push ? `ready (${HANDOFF_REPO}, private)` : "token can read but not write the handoffs repo";
+    const r = await list({ prefix: PREFIX, limit: 1 });
+    return `ready (${HANDOFF_STORE}${r.blobs.length ? "" : ", empty"})`;
   } catch (e) {
-    return (e as Error).message;
+    return storageError(e).message;
   }
 }
 
@@ -170,18 +149,6 @@ function parseFile(path: string, raw: string): Handoff {
   };
 }
 
-function b64(s: string): string {
-  return Buffer.from(s, "utf8").toString("base64");
-}
-
-/** Refuse to write if the handoffs repo is ever made public. Checked on every push, never cached. */
-async function ensurePrivate(): Promise<void> {
-  const res = await gh("");
-  if (!res.ok) throw await ghError(res);
-  const repo = (await res.json()) as { private?: boolean };
-  if (!repo.private) throw new Error(`${HANDOFF_REPO} is public; handoffs are private, so nothing was saved.`);
-}
-
 /** Bad input from the caller, as opposed to a storage failure. */
 export class HandoffInputError extends Error {}
 
@@ -202,57 +169,82 @@ export async function pushHandoff(
   const created = new Date().toISOString();
   const content = frontmatter({ title, agent, brand, day, tags, created }) + markdown.replace(/^\n+/, "") + (markdown.endsWith("\n") ? "" : "\n");
   let filename = handoffFilename(title, day, input.filename);
-  await ensurePrivate();
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const path = `handoffs/${day}/${brand}/${filename}`;
-    const res = await gh(`/contents/${path.split("/").map(encodeURIComponent).join("/")}`, {
-      method: "PUT",
-      body: JSON.stringify({ message: `handoff: ${path} from ${agent}`, content: b64(content), branch: BRANCH }),
-    });
-    if (res.ok) return { ...parseFile(path, content), created };
-    // 422 means a file already sits at that path: keep both, never overwrite another agent's handoff.
-    if (res.status === 422 || res.status === 409) {
-      filename = filename.replace(/(-[a-z0-9]{4})?\.md$/, `-${Math.random().toString(36).slice(2, 6)}.md`);
-      continue;
+    try {
+      await put(path, content, {
+        access: "private",
+        addRandomSuffix: false,
+        allowOverwrite: false,
+        contentType: "text/markdown; charset=utf-8",
+      });
+      return { ...parseFile(path, content), created };
+    } catch (e) {
+      // Never overwrite another agent's handoff: keep both under a suffixed name.
+      if (e instanceof BlobError && /exist/i.test(e.message)) {
+        filename = filename.replace(/(-[a-z0-9]{4})?\.md$/, `-${Math.random().toString(36).slice(2, 6)}.md`);
+        continue;
+      }
+      throw storageError(e);
     }
-    throw await ghError(res);
   }
   throw new Error("Could not find a free filename for this handoff.");
 }
 
-async function listPaths(): Promise<string[]> {
-  const res = await gh(`/git/trees/${BRANCH}?recursive=1`);
-  if (res.status === 409) return []; // empty repo
-  if (!res.ok) throw await ghError(res);
-  const tree = (await res.json()) as { tree: Array<{ path: string; type: string }> };
-  return tree.tree.filter((t) => t.type === "blob" && /^handoffs\/\d{4}-\d{2}-\d{2}\/[^/]+\/[^/]+\.md$/.test(t.path)).map((t) => t.path);
+interface Listed {
+  path: string;
+  uploadedAt: number;
+}
+
+async function listAll(): Promise<Listed[]> {
+  const out: Listed[] = [];
+  let cursor: string | undefined;
+  try {
+    do {
+      const r = await list({ prefix: PREFIX, limit: 1000, cursor });
+      for (const b of r.blobs) if (PATH_RE.test(b.pathname)) out.push({ path: b.pathname, uploadedAt: new Date(b.uploadedAt).getTime() });
+      cursor = r.hasMore ? r.cursor : undefined;
+    } while (cursor && out.length < 5000);
+  } catch (e) {
+    throw storageError(e);
+  }
+  return out;
 }
 
 async function readFile(path: string): Promise<Handoff> {
-  const res = await gh(`/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${BRANCH}`, {}, "application/vnd.github.raw+json");
-  if (!res.ok) throw await ghError(res);
-  return parseFile(path, await res.text());
+  let r;
+  try {
+    r = await get(path, { access: "private", useCache: false });
+  } catch (e) {
+    throw storageError(e);
+  }
+  if (!r || r.statusCode !== 200) throw new Error(`Handoff not found: ${path}`);
+  return parseFile(path, await new Response(r.stream).text());
 }
 
 export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
   const limit = Math.min(Math.max(fq.limit ?? 20, 1), 100);
   const brand = fq.brand ? slugify(fq.brand) : null;
   const agent = fq.agent ? slugify(fq.agent) : null;
-  let paths = await listPaths();
-  if (fq.id) paths = paths.filter((p) => p === fq.id);
-  paths = paths.filter((p) => {
-    const [, day, b] = p.split("/");
+  let items = await listAll();
+  if (fq.id) items = items.filter((i) => i.path === fq.id);
+  items = items.filter(({ path }) => {
+    const [, day, b] = path.split("/");
     if (fq.day && day !== fq.day) return false;
     if (fq.since && day < fq.since) return false;
     if (brand && b !== brand) return false;
     return true;
   });
-  // Newest day first. Within a day the tree carries no times, so read up to 100 candidates and
-  // order them by their own created stamp before applying the limit.
-  paths.sort((a, b) => (a < b ? 1 : -1));
-  const candidates = paths.slice(0, 100);
-  const rows = await Promise.all(candidates.map(readFile));
+  // Newest day first, then newest upload first.
+  items.sort((x, y) => {
+    const dx = x.path.split("/")[1];
+    const dy = y.path.split("/")[1];
+    return dx === dy ? y.uploadedAt - x.uploadedAt : dx < dy ? 1 : -1;
+  });
+  // Agent and text filters need the file itself; otherwise read only what will be returned.
+  const needBodies = Boolean(agent || fq.query);
+  const rows = await Promise.all(items.slice(0, needBodies ? 100 : limit).map((i) => readFile(i.path)));
   const needle = fq.query?.trim().toLowerCase();
   const out = rows
     .filter((h) => !agent || h.agent === agent)
@@ -264,24 +256,24 @@ export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
         h.tags.some((t) => t.toLowerCase() === needle) ||
         (h.markdown ?? "").toLowerCase().includes(needle),
     )
-    .sort((a, b) => (a.day === b.day ? (a.created < b.created ? 1 : -1) : a.day < b.day ? 1 : -1))
     .slice(0, limit);
   if (fq.withContent === false) for (const h of out) delete h.markdown;
   return out;
 }
 
 export async function deleteHandoff(id: string): Promise<boolean> {
-  if (!/^handoffs\/\d{4}-\d{2}-\d{2}\/[^/]+\/[^/]+\.md$/.test(id)) throw new Error("id must be a handoff path like handoffs/2026-12-13/general/Note_121326.md.");
-  const enc = id.split("/").map(encodeURIComponent).join("/");
-  const head = await gh(`/contents/${enc}?ref=${BRANCH}`);
-  if (head.status === 404) return false;
-  if (!head.ok) throw await ghError(head);
-  const { sha } = (await head.json()) as { sha: string };
-  const res = await gh(`/contents/${enc}`, {
-    method: "DELETE",
-    body: JSON.stringify({ message: `handoff: delete ${id}`, sha, branch: BRANCH }),
-  });
-  if (!res.ok) throw await ghError(res);
+  if (!PATH_RE.test(id)) throw new HandoffInputError("id must be a handoff path like handoffs/2026-12-13/general/Note_121326.md.");
+  try {
+    await head(id);
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return false;
+    throw storageError(e);
+  }
+  try {
+    await del(id);
+  } catch (e) {
+    throw storageError(e);
+  }
   return true;
 }
 
