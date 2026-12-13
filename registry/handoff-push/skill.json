@@ -10,27 +10,27 @@
     "claude": {
       "version": "1.0.0",
       "updated": "2026-12-13",
-      "hash": "b70376c002e3",
+      "hash": "b6cc8f267a4d",
       "entry": "SKILL.md"
     },
     "gemini": {
       "version": "1.0.0",
       "updated": "2026-12-13",
-      "hash": "21bc174ed2d5",
+      "hash": "607a8c0d0892",
       "entry": "GEM.md",
       "synced_from": "1.0.0"
     },
     "grok": {
       "version": "1.0.0",
       "updated": "2026-12-13",
-      "hash": "e21214d16fe5",
+      "hash": "db37ffc996d1",
       "entry": "PROJECT.md",
       "synced_from": "1.0.0"
     },
     "grok-bot": {
       "version": "1.0.0",
       "updated": "2026-12-13",
-      "hash": "104c4a681038",
+      "hash": "9692901dbe73",
       "entry": "SKILL.md",
       "synced_from": "1.0.0"
     }

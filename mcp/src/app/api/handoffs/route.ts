@@ -5,7 +5,7 @@
 // Files live in the private GitHub repo allsxxing/handoffs. The write key is required for both, sent as "Authorization: Bearer <key>", an x-skills-key
 // header, or ?key= (least safe: it shows wherever the URL is shown).
 import { CORS_HEADERS, preflight, presentedKey } from "@/lib/handler";
-import { fetchHandoffs, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
+import { HandoffInputError, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 import { consume, tooMany } from "@/lib/limits";
 import { writeKeyValid } from "@/lib/queue";
 
@@ -40,11 +40,13 @@ export async function GET(request: Request): Promise<Response> {
     const rows = await fetchHandoffs(
       { day, since, id, brand: p.get("brand"), agent: p.get("agent"), query: p.get("q"), withContent: !list, limit: Number(p.get("limit") ?? 20) || 20 },
     );
+    const cut = fitBodies(rows);
+    const note = cut ? ` ${cut} more listed without bodies: fetch them by id.` : "";
     if (p.get("format") === "json") {
-      return Response.json(rows, { headers: NO_STORE });
+      return Response.json(rows, { headers: { ...NO_STORE, ...(cut ? { "X-Handoffs-Truncated": String(cut) } : {}) } });
     }
     const scope = id ? `id ${id}` : since ? `since ${since}` : day ?? "all days";
-    return new Response(renderHandoffs(rows, `Handoffs: ${scope} (${rows.length})`), {
+    return new Response(renderHandoffs(rows, `Handoffs: ${scope} (${rows.length}).${note}`), {
       headers: { "Content-Type": "text/markdown; charset=utf-8", ...NO_STORE },
     });
   } catch (e) {
@@ -75,6 +77,6 @@ export async function POST(request: Request): Promise<Response> {
     );
     return Response.json({ saved: true, ...h }, { status: 201, headers: NO_STORE });
   } catch (e) {
-    return err(400, (e as Error).message.slice(0, 200));
+    return err(e instanceof HandoffInputError ? 400 : 502, (e as Error).message.slice(0, 200));
   }
 }

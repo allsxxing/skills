@@ -174,29 +174,29 @@ function b64(s: string): string {
   return Buffer.from(s, "utf8").toString("base64");
 }
 
-let privateChecked = 0;
-/** Refuse to write if the handoffs repo is ever made public. Cached for 10 minutes. */
+/** Refuse to write if the handoffs repo is ever made public. Checked on every push, never cached. */
 async function ensurePrivate(): Promise<void> {
-  if (Date.now() - privateChecked < 600_000) return;
   const res = await gh("");
   if (!res.ok) throw await ghError(res);
   const repo = (await res.json()) as { private?: boolean };
   if (!repo.private) throw new Error(`${HANDOFF_REPO} is public; handoffs are private, so nothing was saved.`);
-  privateChecked = Date.now();
 }
+
+/** Bad input from the caller, as opposed to a storage failure. */
+export class HandoffInputError extends Error {}
 
 export async function pushHandoff(
   input: { agent: string; brand: string; title: string; markdown: string; tags?: string[]; filename?: string; day?: string },
 ): Promise<Handoff> {
   const agent = slugify(input.agent || "");
   const brand = slugify(input.brand || "general");
-  if (!isValidName(agent)) throw new Error(`Invalid agent "${input.agent}". Use a short name like claude-duet, grok-bot or muse.`);
-  if (!isValidName(brand)) throw new Error(`Invalid brand "${input.brand}".`);
+  if (!isValidName(agent)) throw new HandoffInputError(`Invalid agent "${input.agent}". Use a short name like claude-duet, grok-bot or muse.`);
+  if (!isValidName(brand)) throw new HandoffInputError(`Invalid brand "${input.brand}".`);
   const title = (input.title ?? "").trim().replace(/\s+/g, " ").slice(0, 200);
-  if (!title) throw new Error("title is required.");
+  if (!title) throw new HandoffInputError("title is required.");
   const markdown = input.markdown ?? "";
-  if (!markdown.trim()) throw new Error("markdown is required.");
-  if (new TextEncoder().encode(markdown).length > MAX_HANDOFF_BYTES) throw new Error("Handoff is too large (600 KB max). Split it.");
+  if (!markdown.trim()) throw new HandoffInputError("markdown is required.");
+  if (new TextEncoder().encode(markdown).length > MAX_HANDOFF_BYTES) throw new HandoffInputError("Handoff is too large (600 KB max). Split it.");
   const day = parseDay(input.day) ?? todayChicago();
   const tags = (input.tags ?? []).map((t) => t.trim().slice(0, 40)).filter(Boolean).slice(0, 20);
   const created = new Date().toISOString();
@@ -248,10 +248,10 @@ export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
     if (brand && b !== brand) return false;
     return true;
   });
-  // Newest day first; within a day, newest commit order is not in the tree, so sort by path.
+  // Newest day first. Within a day the tree carries no times, so read up to 100 candidates and
+  // order them by their own created stamp before applying the limit.
   paths.sort((a, b) => (a < b ? 1 : -1));
-  const needBodies = Boolean(agent || fq.query);
-  const candidates = paths.slice(0, needBodies ? 100 : limit);
+  const candidates = paths.slice(0, 100);
   const rows = await Promise.all(candidates.map(readFile));
   const needle = fq.query?.trim().toLowerCase();
   const out = rows
@@ -283,6 +283,25 @@ export async function deleteHandoff(id: string): Promise<boolean> {
   });
   if (!res.ok) throw await ghError(res);
   return true;
+}
+
+/**
+ * Vercel refuses buffered function responses over 4.5 MB. Keep whole handoffs, newest first, until
+ * the budget runs out; the rest stay listed without bodies. Returns how many lost their body.
+ */
+export const MAX_RESPONSE_BYTES = 4_000_000;
+export function fitBodies(rows: Handoff[], max = MAX_RESPONSE_BYTES): number {
+  let used = 0;
+  let cut = 0;
+  for (const h of rows) {
+    if (h.markdown === undefined) continue;
+    const size = new TextEncoder().encode(h.markdown).length + 500;
+    if (used + size > max) {
+      delete h.markdown;
+      cut++;
+    } else used += size;
+  }
+  return cut;
 }
 
 /** One Markdown document holding every handoff, for agents that read plain text. */

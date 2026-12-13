@@ -26,7 +26,7 @@ Writes one self-contained Markdown file to GJ's private handoff repo (allsxxing/
 - One topic per handoff; split anything over about 500 KB.
 - Never put passwords, API keys, card or account numbers, or sign-in codes in a handoff.
 - Executed vs planned must be explicit. Never present a plan as done.
-- If `handoff_push` is missing, this connection is the read-only URL: tell GJ in one line that pushing needs the keyed connector URL.
+- If `handoff_push` is missing, use the plain URL section below. Only if that is not possible either, tell GJ in one line that pushing needs the keyed connector URL.
 
 ## No MCP tools in this app
 Use the plain URL with the same key GJ uses on his keyed connector:
