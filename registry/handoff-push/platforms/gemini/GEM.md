@@ -4,7 +4,7 @@ description: Leaves a Markdown handoff in GJ's private super brain so any other 
 ---
 # Handoff Push
 
-Writes one self-contained Markdown file to GJ's private handoff repo (allsxxing/handoffs on GitHub, never the public skills repo) through the All Seeing MCP (`allsxxing-skills`, keyed connection). Other agents read it with `handoff_fetch`.
+Writes one self-contained Markdown file to GJ's private handoff store (a private Vercel Blob store, never the public skills repo) through the All Seeing MCP (`allsxxing-skills`, keyed connection). Other agents read it with `handoff_fetch`.
 
 ## Steps
 1. Build the Markdown. It must stand alone: the reader has none of this conversation. Open with a 3-line header: what it is, status (done / planned / blocked), and what the next agent should do. Then the content. No em dashes.

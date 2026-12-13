@@ -3,39 +3,63 @@
   "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
   "canonical": {
     "platform": "claude",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "updated": "2026-12-13"
   },
   "platforms": {
     "claude": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "2026-12-13",
-      "hash": "b6cc8f267a4d",
+      "hash": "36a2d82f0918",
       "entry": "SKILL.md"
     },
     "gemini": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "2026-12-13",
-      "hash": "607a8c0d0892",
+      "hash": "e0bd675efd18",
       "entry": "GEM.md",
-      "synced_from": "1.0.0"
+      "synced_from": "1.0.1"
     },
     "grok": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "2026-12-13",
-      "hash": "db37ffc996d1",
+      "hash": "7f69ceae9a9a",
       "entry": "PROJECT.md",
-      "synced_from": "1.0.0"
+      "synced_from": "1.0.1"
     },
     "grok-bot": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "2026-12-13",
-      "hash": "9692901dbe73",
+      "hash": "4556ce8312e6",
       "entry": "SKILL.md",
-      "synced_from": "1.0.0"
+      "synced_from": "1.0.1"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "grok-bot",
+      "note": "Port of canonical 1.0.1"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "grok",
+      "note": "Port of canonical 1.0.1"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Port of canonical 1.0.1"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "claude",
+      "note": "Storage moved to a private Vercel Blob store"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-13",

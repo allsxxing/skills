@@ -10,7 +10,7 @@ Note for this port: the tools below belong to the keyed allsxxing/skills connect
 
 ### Handoff Fetch
 
-Reads what other agents left in GJ's private handoff repo (allsxxing/handoffs) through the All Seeing MCP (`allsxxing-skills`, keyed connection).
+Reads what other agents left in GJ's private handoff store through the All Seeing MCP (`allsxxing-skills`, keyed connection).
 
 ## Steps
 1. Call `handoff_fetch`. Defaults to today (Central time) with full contents. Narrow when GJ names something: `brand` (allsxxing, bardosmas, mrchmrkt, trillipino, general), `agent` (claude-duet, grok, grok-bot, gemini, muse), `date` (today, yesterday, all, YYYY-MM-DD), `since`, or `query`. With `agent` or `query` and no `date`, every day is searched; add `date` to keep it to one day. Use `list_only: true` first when there are many.

@@ -29,8 +29,8 @@ Skills tracked: 37  |  Platforms: Claude, Gemini, Grok, Perplexity, Grok Bot  | 
 | [gemini-spark-instructions](gemini-spark-instructions/) | v1.0.0 (Gemini, 2026-12-13) | ⚪ missing | 🟢 current v1.0.0 | ⚪ missing | ⚪ missing | ⚪ missing |
 | [generate-fresh-ideas](generate-fresh-ideas/) | v1.0.1 (Gemini, 2026-12-13) | 🟠 behind v1.0.0 | 🟢 current v1.0.1 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 |
 | [gifx](gifx/) | v1.0.1 (Gemini, 2026-12-13) | 🟠 behind v1.0.0 | 🟢 current v1.0.1 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 |
-| [handoff-fetch](handoff-fetch/) | v1.0.0 (Claude, 2026-12-13) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing | 🟢 current v1.0.0 |
-| [handoff-push](handoff-push/) | v1.0.0 (Claude, 2026-12-13) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing | 🟢 current v1.0.0 |
+| [handoff-fetch](handoff-fetch/) | v1.0.1 (Claude, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | ⚪ missing | 🟢 current v1.0.1 |
+| [handoff-push](handoff-push/) | v1.0.1 (Claude, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | ⚪ missing | 🟢 current v1.0.1 |
 | [knowledge-base-generator](knowledge-base-generator/) | v1.0.1 (Gemini, 2026-12-13) | 🟠 behind v1.0.0 | 🟢 current v1.0.1 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 | 🟠 behind v1.0.0 |
 | [league-tone](league-tone/) | v2.0.0 (Claude, 2026-10-31) | 🟢 current v2.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
 | [mac-mini-shutdown](mac-mini-shutdown/) | v1.0.0 (Claude, 2026-11-21) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
