@@ -1,0 +1,64 @@
+{
+  "name": "handoff-fetch",
+  "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
+  "canonical": {
+    "platform": "claude",
+    "version": "1.0.0",
+    "updated": "2026-12-13"
+  },
+  "platforms": {
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-13",
+      "hash": "9435ee7f07c2",
+      "entry": "SKILL.md"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-13",
+      "hash": "1fbecea06102",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-13",
+      "hash": "08528e596ac6",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-13",
+      "hash": "6a424db1fc3b",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "platform": "grok-bot",
+      "note": "Port of canonical 1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "platform": "grok",
+      "note": "Port of canonical 1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Port of canonical 1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "platform": "claude",
+      "note": "New: agent handoff super brain"
+    }
+  ]
+}
