@@ -3,14 +3,14 @@
   "summary": "⚡️(GIF)PT, the animated boomerang GIF engine created by @allsxxing, built with Python. Use when the user says ⚡️GIF NOW!, ⚡️QuickGIF! [AUTO MODE] or ⚡️QuickGIF! [Custom Settings], or asks for an animated GIF loop from image assets.",
   "canonical": {
     "platform": "gemini",
-    "version": "1.0.0",
-    "updated": "2026-11-25"
+    "version": "1.0.1",
+    "updated": "2026-12-13"
   },
   "platforms": {
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-25",
-      "hash": "dc2cbfb81387",
+      "version": "1.0.1",
+      "updated": "2026-12-13",
+      "hash": "7ac02882e0a4",
       "entry": "GEM.md"
     },
     "claude": {
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Sync from Gemini"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

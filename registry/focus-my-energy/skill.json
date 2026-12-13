@@ -3,14 +3,14 @@
   "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
   "canonical": {
     "platform": "gemini",
-    "version": "1.0.0",
-    "updated": "2026-11-25"
+    "version": "1.0.1",
+    "updated": "2026-12-13"
   },
   "platforms": {
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-25",
-      "hash": "8772e6f62c21",
+      "version": "1.0.1",
+      "updated": "2026-12-13",
+      "hash": "dd3ae33db626",
       "entry": "GEM.md"
     },
     "claude": {
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Sync from Gemini"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

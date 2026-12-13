@@ -3,14 +3,14 @@
   "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
   "canonical": {
     "platform": "gemini",
-    "version": "1.0.0",
-    "updated": "2026-11-25"
+    "version": "1.0.1",
+    "updated": "2026-12-13"
   },
   "platforms": {
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-25",
-      "hash": "8190a6a71479",
+      "version": "1.0.1",
+      "updated": "2026-12-13",
+      "hash": "cc0ead42f713",
       "entry": "GEM.md"
     },
     "claude": {
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Sync from Gemini"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

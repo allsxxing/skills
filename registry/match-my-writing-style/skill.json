@@ -3,14 +3,14 @@
   "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
   "canonical": {
     "platform": "gemini",
-    "version": "1.0.0",
-    "updated": "2026-11-25"
+    "version": "1.0.1",
+    "updated": "2026-12-13"
   },
   "platforms": {
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-25",
-      "hash": "ea1e576b482d",
+      "version": "1.0.1",
+      "updated": "2026-12-13",
+      "hash": "9ac920a779df",
       "entry": "GEM.md"
     },
     "claude": {
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Sync from Gemini"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

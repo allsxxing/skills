@@ -1,0 +1,25 @@
+{
+  "name": "gemini-spark-instructions",
+  "summary": "Core personal instructions, priorities, and background context for GJ Bordallo (ALL SEEING EYES).",
+  "canonical": {
+    "platform": "gemini",
+    "version": "1.0.0",
+    "updated": "2026-12-13"
+  },
+  "platforms": {
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-13",
+      "hash": "e80b3bb47049",
+      "entry": "GEM.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Initial push from Gemini"
+    }
+  ]
+}

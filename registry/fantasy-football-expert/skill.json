@@ -3,14 +3,14 @@
   "summary": "Fantasy football expert and workflow engine for Sleeper leagues. Use when managing Sleeper teams, running live draft war rooms, analyzing start/sit decisions, sizing FAAB bids, evaluating trades, refreshing connector syncs, or integrating data across Sleeper, FantasyX, Flaim, LeagueLoom, FantasyCalc and expert feeds.",
   "canonical": {
     "platform": "gemini",
-    "version": "1.0.0",
-    "updated": "2026-11-25"
+    "version": "1.0.1",
+    "updated": "2026-12-13"
   },
   "platforms": {
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-25",
-      "hash": "6e08691ed26f",
+      "version": "1.0.1",
+      "updated": "2026-12-13",
+      "hash": "90539f231181",
       "entry": "GEM.md"
     },
     "claude": {
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "platform": "gemini",
+      "note": "Sync from Gemini"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",
