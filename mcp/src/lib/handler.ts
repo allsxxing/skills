@@ -7,7 +7,7 @@
 import { createMcpHandler } from "mcp-handler";
 import { classifyClient } from "@/lib/platforms";
 import { consume, tooMany } from "@/lib/limits";
-import { recordClient, writeKeyValid } from "@/lib/queue";
+import { envKeyValid, recordClient, writeKeyValid } from "@/lib/queue";
 import {
   READ_INSTRUCTIONS,
   WRITE_INSTRUCTIONS,
@@ -32,10 +32,12 @@ export const CORS_HEADERS = {
 
 export const SSE_AVAILABLE = Boolean(process.env.REDIS_URL || process.env.KV_URL);
 
-type Variant = "read" | "write" | "chatgpt" | "chatgpt-write";
+type Variant = "read" | "write" | "handoff" | "chatgpt" | "chatgpt-write" | "chatgpt-handoff";
 
 const build = (v: Variant) => {
   const canWrite = v === "write" || v === "chatgpt-write";
+  // A Vercel-env key (SKILLS_KEY_HASHES) gets handoffs on top of the read tools, never registry writes.
+  const handoffOnly = v === "handoff" || v === "chatgpt-handoff";
   const chatgpt = v.startsWith("chatgpt");
   return createMcpHandler(
     (server) => {
@@ -43,10 +45,8 @@ const build = (v: Variant) => {
       registerOnboardTool(server, { canWrite });
       registerPrompts(server, { canWrite });
       if (chatgpt) registerChatGptTools(server);
-      if (canWrite) {
-        registerWriteTools(server);
-        registerHandoffTools(server);
-      }
+      if (canWrite) registerWriteTools(server);
+      if (canWrite || handoffOnly) registerHandoffTools(server);
     },
     { serverInfo: SERVER, ...CAPS, instructions: canWrite ? WRITE_INSTRUCTIONS : READ_INSTRUCTIONS },
     CONFIG,
@@ -56,8 +56,10 @@ const build = (v: Variant) => {
 const handlers: Record<Variant, ReturnType<typeof build>> = {
   read: build("read"),
   write: build("write"),
+  handoff: build("handoff"),
   chatgpt: build("chatgpt"),
   "chatgpt-write": build("chatgpt-write"),
+  "chatgpt-handoff": build("chatgpt-handoff"),
 };
 
 /**
@@ -125,7 +127,9 @@ export async function serve(request: Request, opts: { chatgpt?: boolean; pathKey
   const tasks = noteClient(request);
   const key = presentedKey(request, opts.pathKey);
   const canWrite = Boolean(key) && (await writeKeyValid(key as string));
-  const variant: Variant = opts.chatgpt ? (canWrite ? "chatgpt-write" : "chatgpt") : canWrite ? "write" : "read";
+  const canHandoff = !canWrite && Boolean(key) && (await envKeyValid(key as string));
+  const tier = canWrite ? "write" : canHandoff ? "handoff" : "read";
+  const variant: Variant = opts.chatgpt ? (tier === "read" ? "chatgpt" : `chatgpt-${tier}`) : tier;
 
   // mcp-handler routes on the URL path and only answers on the endpoint derived from basePath.
   // Every alias (/api/chatgpt, /api/mcp/k/<key>, /api/sse) is normalized to that path here, so one
@@ -141,7 +145,7 @@ export async function serve(request: Request, opts: { chatgpt?: boolean; pathKey
   // connector URL. Explicit always beats sniffing.
   const pinned = new URL(request.url).searchParams.get("platform");
   if (pinned) headers.set("x-mcp-client", pinned);
-  if (canWrite) headers.set("x-skills-write-key", key as string);
+  if (canWrite || canHandoff) headers.set("x-skills-write-key", key as string);
   else headers.delete("x-skills-write-key"); // never let a caller forge it
   for (const h of KEY_HEADERS) headers.delete(h); // the key is consumed here, not passed on
   const forwarded = new Request(url, {

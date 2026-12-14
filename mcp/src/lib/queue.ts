@@ -77,6 +77,40 @@ export async function enqueue(sub: Omit<Submission, "id" | "received">, writeKey
 
 const keyCache = new Map<string, { ok: boolean; at: number }>();
 
+/**
+ * SHA-256 fingerprints (hex) of write keys accepted straight from the Vercel environment, comma or
+ * space separated in SKILLS_KEY_HASHES. Only fingerprints live there, never a raw key, so a key can be
+ * added or revoked in Vercel's project settings without touching the database.
+ */
+function envKeyHashes(): Set<string> {
+  return new Set(
+    (process.env.SKILLS_KEY_HASHES ?? "")
+      .split(/[\s,]+/)
+      .map((h) => h.trim().toLowerCase())
+      .filter((h) => /^[0-9a-f]{64}$/.test(h)),
+  );
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * True when this key's fingerprint is listed in SKILLS_KEY_HASHES. Such keys unlock handoffs only:
+ * registry writes still go through the database's enqueue_skill, which checks write_keys itself.
+ */
+export async function envKeyValid(key: string): Promise<boolean> {
+  if (!key || key.length < 16 || key.length > 200) return false;
+  const hashes = envKeyHashes();
+  return hashes.size > 0 && hashes.has(await sha256Hex(key));
+}
+
+/** True when this key may read and write handoffs: a Vercel-env key or a database write key. */
+export async function handoffKeyValid(key: string): Promise<boolean> {
+  return (await envKeyValid(key)) || (await writeKeyValid(key));
+}
+
 /** True when the database recognizes this write key. Cached for 5 minutes per key. */
 export async function writeKeyValid(key: string): Promise<boolean> {
   if (!key || key.length < 16 || key.length > 200) return false;
