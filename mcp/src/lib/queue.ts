@@ -77,11 +77,38 @@ export async function enqueue(sub: Omit<Submission, "id" | "received">, writeKey
 
 const keyCache = new Map<string, { ok: boolean; at: number }>();
 
-/** True when the database recognizes this write key. Cached for 5 minutes per key. */
+/**
+ * SHA-256 fingerprints (hex) of write keys accepted straight from the Vercel environment, comma or
+ * space separated in SKILLS_KEY_HASHES. Only fingerprints live there, never a raw key, so a key can be
+ * added or revoked in Vercel's project settings without touching the database.
+ */
+function envKeyHashes(): Set<string> {
+  return new Set(
+    (process.env.SKILLS_KEY_HASHES ?? "")
+      .split(/[\s,]+/)
+      .map((h) => h.trim().toLowerCase())
+      .filter((h) => /^[0-9a-f]{64}$/.test(h)),
+  );
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * True when this write key is recognized: first against SKILLS_KEY_HASHES in the Vercel environment,
+ * then against the database's write_keys table. Cached for 5 minutes per key.
+ */
 export async function writeKeyValid(key: string): Promise<boolean> {
   if (!key || key.length < 16 || key.length > 200) return false;
   const hit = keyCache.get(key);
   if (hit && Date.now() - hit.at < 300_000) return hit.ok;
+  const hashes = envKeyHashes();
+  if (hashes.size && hashes.has(await sha256Hex(key))) {
+    keyCache.set(key, { ok: true, at: Date.now() });
+    return true;
+  }
   let ok = false;
   try {
     ok = (await rest<boolean>("rpc/check_skill_key", { method: "POST", body: JSON.stringify({ p_key: key }) })) === true;
