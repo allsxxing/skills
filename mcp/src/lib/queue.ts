@@ -97,18 +97,25 @@ async function sha256Hex(text: string): Promise<string> {
 }
 
 /**
- * True when this write key is recognized: first against SKILLS_KEY_HASHES in the Vercel environment,
- * then against the database's write_keys table. Cached for 5 minutes per key.
+ * True when this key's fingerprint is listed in SKILLS_KEY_HASHES. Such keys unlock handoffs only:
+ * registry writes still go through the database's enqueue_skill, which checks write_keys itself.
  */
+export async function envKeyValid(key: string): Promise<boolean> {
+  if (!key || key.length < 16 || key.length > 200) return false;
+  const hashes = envKeyHashes();
+  return hashes.size > 0 && hashes.has(await sha256Hex(key));
+}
+
+/** True when this key may read and write handoffs: a Vercel-env key or a database write key. */
+export async function handoffKeyValid(key: string): Promise<boolean> {
+  return (await envKeyValid(key)) || (await writeKeyValid(key));
+}
+
+/** True when the database recognizes this write key. Cached for 5 minutes per key. */
 export async function writeKeyValid(key: string): Promise<boolean> {
   if (!key || key.length < 16 || key.length > 200) return false;
   const hit = keyCache.get(key);
   if (hit && Date.now() - hit.at < 300_000) return hit.ok;
-  const hashes = envKeyHashes();
-  if (hashes.size && hashes.has(await sha256Hex(key))) {
-    keyCache.set(key, { ok: true, at: Date.now() });
-    return true;
-  }
   let ok = false;
   try {
     ok = (await rest<boolean>("rpc/check_skill_key", { method: "POST", body: JSON.stringify({ p_key: key }) })) === true;

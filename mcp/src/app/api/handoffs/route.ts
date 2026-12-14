@@ -7,7 +7,7 @@
 import { CORS_HEADERS, preflight, presentedKey } from "@/lib/handler";
 import { HandoffInputError, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 import { consume, tooMany } from "@/lib/limits";
-import { writeKeyValid } from "@/lib/queue";
+import { handoffKeyValid } from "@/lib/queue";
 
 export const dynamic = "force-dynamic";
 export const OPTIONS = preflight;
@@ -22,7 +22,7 @@ async function authorize(request: Request): Promise<string | Response> {
   const verdict = consume(request);
   if (!verdict.ok) return tooMany(verdict);
   const key = presentedKey(request);
-  if (!key || !(await writeKeyValid(key))) return err(401, "A valid key is required for handoffs.");
+  if (!key || !(await handoffKeyValid(key))) return err(401, "A valid key is required for handoffs.");
   return key;
 }
 

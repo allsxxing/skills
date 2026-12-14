@@ -14,7 +14,7 @@ import {
   type Submission,
 } from "@/lib/queue";
 import { REPO, findSkill, loadBundle, type SkillRecord } from "@/lib/registry";
-import { writeKeyValid } from "@/lib/queue";
+import { handoffKeyValid } from "@/lib/queue";
 import { HANDOFF_STORE, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 
 type Result = { content: Array<{ type: "text"; text: string }>; isError?: boolean };
@@ -607,7 +607,7 @@ export function registerWriteTools(server: McpServer): void {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function keyOk(extra: any): Promise<boolean> {
   const k = writeKey(extra);
-  return Boolean(k) && (await writeKeyValid(k));
+  return Boolean(k) && (await handoffKeyValid(k));
 }
 const NO_KEY = "Handoffs need the keyed connector URL.";
 
