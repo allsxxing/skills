@@ -126,7 +126,12 @@ export async function checkin(input: CheckinInput) {
     input.record === false
       ? { previous: await lastSync(client), stored: false, note: "preview only, not recorded" }
       : await recordSync(client, platform, input.method, input.cadence ?? "weekly");
-  const since = rec.previous ? rec.previous.slice(0, 10) : null;
+  // Check-ins are self-reported and unauthenticated, so the stored time is never trusted alone as the
+  // watermark: every check-in covers at least the last SYNC_STALE_DAYS days, which a spoofed newer
+  // check-in cannot shrink. A first check-in lists everything.
+  const floor = new Date(Date.now() - SYNC_STALE_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const prevDay = rec.previous ? rec.previous.slice(0, 10) : null;
+  const since = prevDay ? (prevDay < floor ? prevDay : floor) : null;
   const skills = Object.values(bundle.skills).sort((a, b) => a.name.localeCompare(b.name));
   // Dates in the registry are days, so a change made the same day as the last check-in is listed again.
   const updated = skills
@@ -161,6 +166,7 @@ export async function checkin(input: CheckinInput) {
     platform: platform ?? null,
     registry: `${REPO} (${source}, built ${bundle.generated ?? "unknown"})`,
     previous_sync: rec.previous,
+    changes_since: since,
     recorded: rec.stored,
     ...(rec.note ? { recording_note: rec.note } : {}),
     next_due: next,

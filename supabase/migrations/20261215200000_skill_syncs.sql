@@ -1,7 +1,8 @@
 -- Weekly sync check-ins for every app or agent connected to the skills MCP server.
 -- One row per client id (claude-duet, claude-code, gemini, grok, grok-bot, muse, ...), so several
--- surfaces of one platform are tracked apart. Read-only to the publishable key; the server writes
--- through note_skill_sync. Additive: touches nothing in the existing queue tables.
+-- surfaces of one platform are tracked apart. Read-only to the publishable key; writes go through
+-- note_skill_sync. Check-ins are self-reported (no key), so they drive the dashboard only; the server
+-- never lets a stored check-in hide changes from the last 8 days. Additive: the queue tables are untouched.
 
 create table if not exists public.skill_syncs (
   client text primary key check (client ~ '^[a-z0-9][a-z0-9-]{0,63}$'),
@@ -28,6 +29,11 @@ declare
   prev timestamptz;
 begin
   select last_sync into prev from public.skill_syncs where client = p_client;
+  -- Check-ins are unauthenticated, so the cap must not be fillable for good: at the cap, clear rows
+  -- that checked in once and never came back within a day before refusing a new client.
+  if prev is null and (select count(*) from public.skill_syncs) >= 100 then
+    delete from public.skill_syncs where syncs = 1 and last_sync < now() - interval '1 day';
+  end if;
   if prev is null and (select count(*) from public.skill_syncs) >= 100 then
     raise exception 'too many sync clients';
   end if;
