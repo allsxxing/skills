@@ -13,7 +13,9 @@ import {
   queueHealth,
   type Submission,
 } from "@/lib/queue";
-import { REPO, findSkill, loadBundle, type SkillRecord } from "@/lib/registry";
+import { REPO, categoryLabel, findSkill, loadBundle, type SkillRecord } from "@/lib/registry";
+import { syncs } from "@/lib/queue";
+import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
 import { handoffKeyValid } from "@/lib/queue";
 import { HANDOFF_STORE, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 
@@ -92,23 +94,44 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
           .optional()
           .describe("Narrow the version columns to one platform, e.g. grok. Omit to show every platform."),
         search: z.string().optional().describe("Only skills whose name or summary contains this text."),
+        category: z
+          .string()
+          .optional()
+          .describe("Only one use-case category, e.g. dos-mas, fantasyx, grok-bot, dev-workflow. skills_status lists them all."),
         limit: z.number().int().min(1).max(100).default(25).describe("Skills per page. Hard cap 100."),
         offset: z.number().int().min(0).default(0).describe("Skip this many skills. Use next_offset from a previous call."),
       },
     },
-    async ({ platform, search, limit, offset }) => {
+    async ({ platform, search, category, limit, offset }) => {
       const { bundle, source } = await loadBundle();
       const plats = platform ? [slugify(platform)] : bundle.platforms;
       const q = search?.toLowerCase().trim();
+      const cat = category ? slugify(category) : undefined;
+      const order = Object.keys(bundle.categories ?? {});
+      const rank = (c?: string) => {
+        const i = order.indexOf(c ?? "");
+        return i < 0 ? order.length : i;
+      };
+      // Grouped by use-case category, then by name, so a page reads as sections.
       const all = Object.values(bundle.skills)
         .filter((s) => !q || s.name.includes(q) || s.summary.toLowerCase().includes(q))
-        .sort((a, b) => a.name.localeCompare(b.name));
+        .filter((s) => !cat || s.category === cat)
+        .sort((a, b) => rank(a.category) - rank(b.category) || a.name.localeCompare(b.name));
       const page = all.slice(offset, offset + limit);
-      const lines = page.map((s) => `${statusLine(s, plats)}\n  ${s.summary.slice(0, 160)}`);
+      const lines: string[] = [];
+      let current: string | undefined | null = null;
+      for (const s of page) {
+        if (s.category !== current) {
+          current = s.category;
+          const info = s.category ? bundle.categories?.[s.category] : undefined;
+          lines.push(`\n## ${categoryLabel(bundle, s.category)}${info?.mcp ? ` (pairs with the ${info.mcp})` : ""}`);
+        }
+        lines.push(`${statusLine(s, plats)}\n  ${s.summary.slice(0, 160)}`);
+      }
       const more = offset + page.length < all.length;
       return text(
         `Registry ${REPO} (${source}), showing ${page.length} of ${all.length} skills` +
-          `${q ? ` matching "${search}"` : ""}\n\n${lines.join("\n")}` +
+          `${q ? ` matching "${search}"` : ""}${cat ? ` in ${categoryLabel(bundle, cat)}` : ""}\n${lines.join("\n")}` +
           (more ? `\n\n${all.length - offset - page.length} more. Call again with offset ${offset + page.length}.` : ""),
       );
     },
@@ -169,7 +192,14 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       },
     },
     async ({ detail }) => {
-      const [{ bundle, source }, queue, seen, storage] = await Promise.all([loadBundle(), pending(), clients(), queueHealth()]);
+      const [{ bundle, source }, queue, seen, storage, synced] = await Promise.all([
+        loadBundle(),
+        pending(),
+        clients(),
+        queueHealth(),
+        syncs(),
+      ]);
+      const syncedIds = new Set(synced.flatMap((r) => [r.client, r.platform ?? ""]));
       // Columns are the registry's own platforms. A client that merely connects never becomes a
       // column; it earns one the first time it submits a skill, which puts it in the bundle.
       const plats = bundle.platforms;
@@ -197,6 +227,17 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
         port_queue: portQueue.length ? portQueue : ["nothing to port, every platform is current"],
         pending_submissions: queue.map((q) => ({ id: q.id, skill: q.skill, platform: q.platform, received: q.received, note: q.note })),
         intake: dispatchConfigured() ? "instant (server triggers the repo on every save)" : "scheduled only (SKILLS_DISPATCH_TOKEN not set)",
+        categories: Object.fromEntries(
+          Object.entries(bundle.categories ?? {}).map(([k, v]) => [k, { label: v.label, skills: v.skills.length, ...(v.mcp ? { mcp: v.mcp } : {}) }]),
+        ),
+        omitted_from_sync: (bundle.omitted ?? []).map((o) => o.name),
+        redacted: (bundle.redacted ?? []).length,
+        weekly_sync: {
+          rule: "Every connected app runs its own weekly routine and checks in with skills_checkin. Behind means no check-in for 8 days.",
+          clients: synced.map(syncRow),
+          behind: synced.map(syncRow).filter((r) => r.state !== "current").map((r) => r.client),
+          connected_but_never_synced: seen.filter((c) => !syncedIds.has(c.platform)).map((c) => c.platform),
+        },
         connected_apps: apps.map((c) => ({ platform: c.platform, client: c.client_name, first_seen: c.first_seen, last_seen: c.last_seen })),
         other_clients: visitors.map((c) => ({ client: c.client_name, last_seen: c.last_seen, note: "not a platform; submits a skill to become one" })),
         queue_storage: storage,
@@ -276,6 +317,33 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       );
     },
   );
+  server.registerTool(
+    "skills_checkin",
+    {
+      title: "Weekly sync check-in",
+      description:
+        "The weekly sync. Records that this app checked in and returns what changed since its last check-in: skills updated, the ports " +
+        "this app owes, and which of the skills it holds were omitted or redacted and should be deleted. Every connected app runs this " +
+        "from its own weekly routine; skills_onboard gives the routine. For the whole registry's drift use skills_status.",
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      inputSchema: {
+        client: z
+          .string()
+          .optional()
+          .describe("Your client id: claude-duet, claude-code, claude, gemini, grok, grok-bot, chatgpt, perplexity, muse, or your own. Omit to detect it."),
+        held: z
+          .array(z.string())
+          .max(200)
+          .optional()
+          .describe("Names of every skill, Gem, Project, GPT or Space you hold for GJ, so the check-in can say which to delete."),
+        method: z.string().max(120).optional().describe("How your routine runs, e.g. \"Gemini scheduled action\" or \"cron\"."),
+      },
+    },
+    async ({ client, held, method }, extra) => {
+      const r = await checkin({ client, raw: callerClient(extra).raw, held, method, canWrite: opts.canWrite });
+      return "error" in r ? fail(r.error as string) : json(r);
+    },
+  );
 }
 
 
@@ -295,6 +363,9 @@ async function onboardingReport(extra: unknown, canWrite: boolean): Promise<stri
     ? skills.map((s) => ({ name: s.name, state: s.platforms[me]?.state ?? "missing" }))
     : [];
   const behind = mine.filter((m) => m.state !== "current");
+  const target = resolveClient(undefined, raw);
+  const synced = await syncs();
+  const mySync = synced.find((r) => r.client === target.client);
 
   const who = me
     ? `You are ${spec(me).label} (platform id "${me}").`
@@ -318,9 +389,9 @@ async function onboardingReport(extra: unknown, canWrite: boolean): Promise<stri
       : null,
     "",
     "This connection can:",
-    "  read  skills_list, skills_get, skills_status, skills_port_task, skills_whoami, skills_onboard",
+    "  read  skills_list, skills_get, skills_status, skills_port_task, skills_whoami, skills_onboard, skills_checkin",
     canWrite
-      ? "  save  skills_submit, skills_sync_platform"
+      ? "  save  skills_submit, skills_sync_platform, skills_manage"
       : "  save  nothing. This is the read-only URL. Saving needs the key form of the URL, which GJ holds.",
     "",
     "ROUTINE",
@@ -334,13 +405,19 @@ async function onboardingReport(extra: unknown, canWrite: boolean): Promise<stri
       ? `  3. PULL DOWN. For each of the ${behind.length} above, call skills_port_task then ` +
         (canWrite ? "skills_submit." : "hand GJ the ported text, since this URL cannot save.")
       : "  3. PULL DOWN: nothing to pull, this app is current.",
-    "  4. Report what landed and link github.com/" + REPO + ".",
+    mySync
+      ? `  4. WEEKLY SYNC: already set up, last check-in ${mySync.last_sync.slice(0, 10)} (${syncRow(mySync).state}). Leave it as is.`
+      : "  4. WEEKLY SYNC: set up this app's own weekly routine now, as below. It only reads, so do it without waiting for GJ.",
+    "  5. Report what landed and link github.com/" + REPO + ".",
+    "",
+    routineSetup(target.client, target.platform ?? me, canWrite),
     "",
     "SAY THIS TO GJ NOW, then stop and wait for his answer. His voice: direct, no em dashes, no filler.",
     `  "Registry is connected. ${skills.length} skills on file` +
       (me ? (behind.length ? `, this app is behind on ${behind.length}` : ", this app is current on all of them") : "") +
       `. ` +
       (canWrite ? `Want me to push this app's skills up to the registry?"` : `This URL is read-only, so I can pull but not save."`),
+    mySync ? null : "  Then one more line on the weekly sync: that it is set up and when it runs, or what this app needs to run it.",
   ];
   return lines.filter((l) => l !== null).join("\n");
 }
@@ -389,6 +466,15 @@ export function registerPrompts(server: McpServer, opts: ToolOpts): void {
           ? "List every skill, Gem, Project, custom GPT, Space or reusable instruction set you hold for me. " +
             "Tell me the count and the names first, wait for my go-ahead, then call skills_sync_platform once with all of them, full text."
           : "This connection is read-only, so skills_sync_platform is unavailable. Call skills_onboard and tell me what is missing.",
+    ],
+    [
+      "skills-checkin",
+      "Weekly skill sync check-in",
+      "Pull what changed since this app last synced and record the check-in.",
+      undefined,
+      () =>
+        "Call skills_checkin with held set to every skill, Gem, Project, GPT or Space you keep for me. Update the changed ones, " +
+        "delete anything under remove, and give me one line on what changed.",
     ],
     [
       "skills-get",
@@ -489,6 +575,55 @@ function normalizeFiles(platform: string, files?: Record<string, string>, conten
 }
 
 export function registerWriteTools(server: McpServer): void {
+  server.registerTool(
+    "skills_manage",
+    {
+      title: "Omit, include, file or redact a skill",
+      description:
+        "Changes how one skill is handled, on GJ's word only. omit: keep it in the repo but out of every app and every sync. include: " +
+        "put an omitted skill back. category: file it under a use-case category (dos-mas, fantasyx, grok-bot, dev-workflow, " +
+        "agent-ops, creative, knowledge, productivity, personal, or a new slug). redact: delete it from the repo's main branch and " +
+        "refuse any app that re-submits it; needs confirm set to \"redact <name>\". Lands through intake like a save. To edit a " +
+        "skill's text, use skills_submit instead.",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+      inputSchema: {
+        action: z.enum(["omit", "include", "category", "redact"]),
+        name: z.string().min(1).max(64).describe("Skill name in kebab-case, from skills_list."),
+        category: z.string().max(64).optional().describe("For action category: the category slug."),
+        note: z.string().max(200).optional().describe("One line on why. Shown in STATUS.md for omitted skills."),
+        confirm: z.string().optional().describe("For redact only: exactly \"redact <name>\"."),
+      },
+    },
+    async (args, extra) => {
+      const name = slugify(args.name);
+      if (!isValidName(name)) return fail(`Invalid skill name "${args.name}".`);
+      const { bundle } = await loadBundle();
+      const known = bundle.skills[name] || (bundle.omitted ?? []).some((o) => o.name === name);
+      if (!known) return fail(`No skill named "${name}". Call skills_list; omitted skills are listed in skills_status.`);
+      if (args.action === "category" && !(args.category && isValidName(slugify(args.category))))
+        return fail("Pass category, e.g. dos-mas.");
+      if (args.action === "redact" && args.confirm !== `redact ${name}`)
+        return fail(`Redacting deletes ${name} from main. Ask GJ, then pass confirm "redact ${name}".`);
+      const op = {
+        action: args.action,
+        skill: name,
+        ...(args.category ? { category: slugify(args.category) } : {}),
+        ...(args.note ? { note: args.note } : {}),
+        ...(args.confirm ? { confirm: args.confirm } : {}),
+      };
+      try {
+        const sub = await enqueue(
+          { skill: name, platform: "registry-admin", files: { "manage.json": JSON.stringify(op) }, note: `${args.action} ${name}`, client: callerPlatform(extra) },
+          writeKey(extra),
+        );
+        const d = await dispatchIntake(`manage ${args.action} ${name}`);
+        return text(`Queued ${args.action} for ${name} (submission ${sub.id}). ${landingNote(d)}`);
+      } catch (e) {
+        return fail(`Could not queue: ${(e as Error).message}`);
+      }
+    },
+  );
+
   server.registerTool(
     "skills_submit",
     {
@@ -725,13 +860,16 @@ export const READ_INSTRUCTIONS =
   "give GJ. Follow the routine it returns and stop where it says to wait for him.\n\n" +
   "AFTER THAT: skills_list shows everything. skills_get returns this app's copy of a skill, or the canonical one. skills_status is the " +
   "drift dashboard. skills_port_task gives the brief to rewrite a skill in this app's format. When GJ names a skill, protocol or slash " +
-  "command, fetch it here before answering instead of improvising.";
+  "command, fetch it here before answering instead of improvising.\n\n" +
+  "WEEKLY SYNC: every app keeps itself current. skills_onboard gives this app the exact weekly routine to create with its own " +
+  "scheduler; the routine calls skills_checkin, which returns what changed and records the check-in. Skills are grouped by use " +
+  "case (skills_list category). Omitted and redacted skills are never served; delete any local copy skills_checkin lists under remove.";
 
 export const WRITE_INSTRUCTIONS =
   READ_INSTRUCTIONS +
   "\n\nTHIS CONNECTION CAN SAVE. skills_onboard will hand you the push-up step: count the skills this app holds, tell GJ the count and " +
   "the names, and wait for his go-ahead before calling skills_sync_platform. Do not push without that yes. Once a skill exists here, " +
-  "call skills_submit every time one is created or edited, with the full new text. Saves trigger the repo immediately and land in about " +
+  "call skills_submit every time one is created or edited, with the full new text. skills_manage omits, re-includes, files or redacts a skill, only on GJ's word. Saves trigger the repo immediately and land in about " +
   "a minute. Never ask GJ to copy, paste or upload a skill by hand.\n\n" +
   "HANDOFFS (super brain): handoff_push saves a Markdown handoff for other agents; handoff_fetch returns what other agents left " +
   "(default today). When GJ says hand this off or fetch today's handoffs, use these instead of asking him to paste anything. " +

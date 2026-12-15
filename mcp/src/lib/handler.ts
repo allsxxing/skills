@@ -19,7 +19,7 @@ import {
   registerWriteTools,
 } from "@/tools";
 
-const SERVER = { name: "allsxxing-skills", version: "1.2.0" };
+const SERVER = { name: "allsxxing-skills", version: "1.3.0" };
 const CONFIG = { basePath: "/api", maxDuration: 60, verboseLogs: process.env.NODE_ENV !== "production" };
 const CAPS = { capabilities: { tools: {}, prompts: {} } };
 

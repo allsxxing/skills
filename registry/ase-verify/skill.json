@@ -1,6 +1,7 @@
 {
   "name": "ase-verify",
   "summary": "Use when about to claim work is complete, fixed, passing, or ready, and before any commit, PR, handoff, or move to the next task. Triggers on /verify.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

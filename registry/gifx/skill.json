@@ -1,6 +1,7 @@
 {
   "name": "gifx",
   "summary": "⚡️(GIF)PT, the animated boomerang GIF engine created by @allsxxing, built with Python. Use when the user says ⚡️GIF NOW!, ⚡️QuickGIF! [AUTO MODE] or ⚡️QuickGIF! [Custom Settings], or asks for an animated GIF loop from image assets.",
+  "category": "creative",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

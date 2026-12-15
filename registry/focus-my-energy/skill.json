@@ -1,6 +1,7 @@
 {
   "name": "focus-my-energy",
   "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
+  "category": "productivity",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

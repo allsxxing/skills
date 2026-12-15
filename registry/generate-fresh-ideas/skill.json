@@ -1,6 +1,7 @@
 {
   "name": "generate-fresh-ideas",
   "summary": "Turns existing content into 5 new creative concepts. Use when the user shares an article, post, quote, transcript or notes and asks to remix it, find new angles, repurpose it, spin it into something new, or get a contrarian take.",
+  "category": "creative",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

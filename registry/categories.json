@@ -1,0 +1,43 @@
+{
+  "dos-mas": {
+    "label": "Bar Dos Más / DOS MAS",
+    "description": "Skills for the Bar Dos Más brand (@bardosmas), 318 Sampson St, Houston East End."
+  },
+  "fantasyx": {
+    "label": "FantasyX football",
+    "description": "Fantasy football and Sleeper league skills. Pair with the FantasyX MCP for live league data.",
+    "mcp": "FantasyX MCP"
+  },
+  "dfs": {
+    "label": "DFS and player props",
+    "description": "PrizePicks, Underdog and Betr props and parlay builds."
+  },
+  "grok-bot": {
+    "label": "Grok Bot",
+    "description": "Skills written for the Grok Bot runtime. A skill whose only copy, or canonical copy, is grok-bot lands here by default."
+  },
+  "dev-workflow": {
+    "label": "Dev workflow (ASE superpowers)",
+    "description": "Brainstorm, plan, build, debug, verify: the ASE superpowers set and coding environment skills."
+  },
+  "agent-ops": {
+    "label": "Registry and handoffs",
+    "description": "Keeping skills in sync across apps and passing handoffs between agents."
+  },
+  "creative": {
+    "label": "Creative and prompts",
+    "description": "GIFs, video prompts, prompt upgrades and idea remixing."
+  },
+  "knowledge": {
+    "label": "Knowledge base agents",
+    "description": "Turning links and documents into a domain expert or a self-updating knowledge base."
+  },
+  "productivity": {
+    "label": "Productivity and writing",
+    "description": "Focus, meeting prep, writing voice and deal hunting."
+  },
+  "personal": {
+    "label": "Personal context",
+    "description": "GJ's own background and priorities for an app's custom instructions."
+  }
+}

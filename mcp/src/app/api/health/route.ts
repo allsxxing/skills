@@ -28,7 +28,7 @@ export async function GET(): Promise<Response> {
 
   const body = {
     service: "allsxxing-skills",
-    version: "1.2.0",
+    version: "1.3.0",
     status: registry.ok && storage === "ready" ? "ok" : "degraded",
     checked_in_ms: Date.now() - started,
     registry,
@@ -42,6 +42,7 @@ export async function GET(): Promise<Response> {
       legacy_sse: SSE_AVAILABLE ? "/api/sse" : "disabled (set REDIS_URL or KV_URL)",
       queue_json: "/api/queue",
       handoffs: "/api/handoffs (key required)",
+      weekly_checkin: "/api/checkin?client=<id>&held=<names> (plain HTTP form of skills_checkin)",
     },
     auth: {
       mode: "no sign-in; the write key is optional and only unlocks the two save tools",

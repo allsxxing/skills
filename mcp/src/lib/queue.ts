@@ -217,3 +217,61 @@ export function landingNote(dispatch: string): string {
     ? "Intake was triggered just now, so it lands in the repo within about a minute."
     : "It lands on the next intake run.";
 }
+
+// --- Weekly sync check-ins -----------------------------------------------
+// One row per client id (claude-duet, claude-code, gemini, grok-bot, muse, ...), written by
+// skills_checkin and GET /api/checkin through note_skill_sync. Needs the skill_syncs migration;
+// until it is applied, check-ins still answer but are not remembered.
+
+export interface SyncRecord {
+  client: string;
+  platform?: string | null;
+  method?: string | null;
+  cadence?: string | null;
+  first_sync: string;
+  last_sync: string;
+  syncs: number;
+}
+
+/** Days after which a client that promised a weekly sync counts as behind. */
+export const SYNC_STALE_DAYS = 8;
+
+/** Records a check-in. Returns the previous check-in time, null on a first one, or an error note. */
+export async function recordSync(
+  client: string,
+  platform: string | undefined,
+  method?: string,
+  cadence?: string,
+): Promise<{ previous: string | null; stored: boolean; note?: string }> {
+  if (!queueReady()) return { previous: null, stored: false, note: "sync tracking not configured" };
+  try {
+    const prev = await rest<string | null>("rpc/note_skill_sync", {
+      method: "POST",
+      body: JSON.stringify({ p_client: client, p_platform: platform ?? null, p_method: method ?? null, p_cadence: cadence ?? null }),
+    });
+    return { previous: prev ?? null, stored: true };
+  } catch (e) {
+    const m = (e as Error).message;
+    return {
+      previous: null,
+      stored: false,
+      note: m.includes("PGRST202") || m.includes("does not exist") ? "sync tracking table not set up yet" : m.slice(0, 120),
+    };
+  }
+}
+
+export async function syncs(): Promise<SyncRecord[]> {
+  if (!queueReady()) return [];
+  return rest<SyncRecord[]>("skill_syncs?select=*&order=client.asc").catch(() => []);
+}
+
+/** Previous check-in for one client without recording a new one. */
+export async function lastSync(client: string): Promise<string | null> {
+  const rows = await rest<SyncRecord[]>(`skill_syncs?select=last_sync&client=eq.${encodeURIComponent(client)}`).catch(() => []);
+  return rows[0]?.last_sync ?? null;
+}
+
+export function syncState(last: string | null | undefined, now = Date.now()): "current" | "behind" | "never" {
+  if (!last) return "never";
+  return now - Date.parse(last) > SYNC_STALE_DAYS * 86_400_000 ? "behind" : "current";
+}

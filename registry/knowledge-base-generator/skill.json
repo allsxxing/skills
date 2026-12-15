@@ -1,6 +1,7 @@
 {
   "name": "knowledge-base-generator",
   "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
+  "category": "knowledge",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

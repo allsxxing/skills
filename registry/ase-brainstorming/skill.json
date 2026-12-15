@@ -1,6 +1,7 @@
 {
   "name": "ase-brainstorming",
   "summary": "Use before any creative or build work, including new features, tools, sites, prompts, content systems, or behavior changes. Triggers on /brainstorm.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

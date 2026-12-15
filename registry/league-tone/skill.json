@@ -1,6 +1,7 @@
 {
   "name": "league-tone",
   "summary": "Draft all Sleeper / 10 FOR $10 / FantasyX league communication in GJ Bordallo exact H-Town trill tone. Use for recruitment DMs, run-it-back messages, commissioner notes, announcements, dues reminders, X Champion posts, weekly recaps, chat templates, and any league manager outreach. Triggers on league DM, recruit message, commissioner note, league announcement, dues note, X crowning, preseason tease, or any request to write league-related communication.",
+  "category": "fantasyx",
   "canonical": {
     "platform": "claude",
     "version": "2.0.0",

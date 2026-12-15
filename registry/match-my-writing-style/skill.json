@@ -1,6 +1,7 @@
 {
   "name": "match-my-writing-style",
   "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
+  "category": "productivity",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

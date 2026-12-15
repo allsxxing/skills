@@ -1,6 +1,7 @@
 {
   "name": "gemini-spark-instructions",
   "summary": "Core personal instructions, priorities, and background context for GJ Bordallo (ALL SEEING EYES).",
+  "category": "personal",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",

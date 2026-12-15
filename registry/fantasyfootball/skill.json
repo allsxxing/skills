@@ -1,6 +1,7 @@
 {
   "name": "fantasyfootball",
   "summary": "Professional-grade fantasy football assistant across all of the user's leagues with the 2025 Unified Championship Blueprint as core doctrine. Use for draft prep, draft picks, roster strategy, waivers, trades, weekly start/sit and playoff planning.",
+  "category": "fantasyx",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

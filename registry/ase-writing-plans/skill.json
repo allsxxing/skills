@@ -1,6 +1,7 @@
 {
   "name": "ase-writing-plans",
   "summary": "Use when an approved design or spec exists for a multi-step task and no implementation plan is written yet. Triggers on /plan.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",
