@@ -65,7 +65,10 @@ const DEFAULT_SCHEDULER = {
 /** The client id an app should check in under: explicit beats sniffed. */
 export function resolveClient(explicit: string | undefined, raw: string | undefined): { client?: string; platform?: string } {
   const id = classifyClient(raw);
-  const client = explicit ? slugify(explicit) : id?.platform ?? id?.slug;
+  // Keep surfaces apart (claude-code vs claude-duet): use the client's own slug when that slug itself
+  // names the app, else fall back to the platform, so "Mozilla/5.0 ... Claude" stays "claude".
+  const ownSlug = id?.slug && classifyClient(id.slug)?.platform === id.platform ? id.slug : undefined;
+  const client = explicit ? slugify(explicit) : ownSlug ?? id?.platform ?? id?.slug;
   const fromClient = client ? classifyClient(client)?.platform : undefined;
   return { client: client || undefined, platform: fromClient ?? id?.platform };
 }
@@ -122,9 +125,12 @@ export async function checkin(input: CheckinInput) {
       error: "Could not tell which app this is. Pass client, e.g. claude-duet, gemini, grok, grok-bot, chatgpt, perplexity, muse.",
     };
   }
+  // Never record against the deploy snapshot: it can be older than main, and the check-in time would
+  // then pass over changes this client was never shown.
+  const live = source.startsWith("live");
   const rec =
-    input.record === false
-      ? { previous: await lastSync(client), stored: false, note: "preview only, not recorded" }
+    input.record === false || !live
+      ? { previous: await lastSync(client), stored: false, note: live ? "preview only, not recorded" : "registry snapshot served, not recorded" }
       : await recordSync(client, platform, input.method, input.cadence ?? "weekly");
   // Check-ins are self-reported and unauthenticated, so the stored time is never trusted alone as the
   // watermark: every check-in covers at least the last SYNC_STALE_DAYS days, which a spoofed newer
