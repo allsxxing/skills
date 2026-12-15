@@ -43,7 +43,9 @@ Any app that connects is detected from its client name and gets its own column a
 Every app or agent that connects runs `skills_onboard`, which hands it a routine to create with its own scheduler
 (Claude routine, Gemini scheduled action, Grok Task, ChatGPT or Perplexity Task, or cron for Grok Bot and Muse).
 The routine calls `skills_checkin` once a week. Check-ins are logged per client in Supabase `skill_syncs`, and
-`skills_status` shows each client's last check-in; no check-in for 8 days shows as behind. Agents without MCP at
+`skills_status` shows each client's last check-in; no check-in for 8 days shows as behind. Setup: apply
+`supabase/migrations/20261215200000_skill_syncs.sql` to the queue's Supabase project first; until then check-ins
+answer but are not stored. Agents without MCP at
 run time use `GET /api/checkin?client=<id>&held=<names>`.
 
 ## Omitted, redacted and categories
@@ -51,7 +53,7 @@ run time use `GET /api/checkin?client=<id>&held=<names>`.
 - Omitted: `"sync": "omitted"` in a skill's `skill.json`. The files stay in the repo; no app, sync or plugin gets them.
   `python tools/registry.py omit <skill> --note TEXT` / `include <skill>`.
 - Redacted: `python tools/registry.py redact <skill> --reason TEXT` deletes the folder. `redacted.json` keeps only a
-  SHA-256 of the name, so intake refuses a re-submission and `skills_checkin` tells apps to delete their copy.
+  SHA-256 of the name (the `--reason` text is committed in plain text, so keep it generic), so intake refuses a re-submission and `skills_checkin` tells apps to delete their copy.
   Git history still holds anything that was ever committed.
 - Categories: `"category"` in `skill.json`, defined in `categories.json`. `python tools/registry.py category <skill> <slug>`.
   A skill whose only or canonical copy is Grok Bot files under `grok-bot` by default.

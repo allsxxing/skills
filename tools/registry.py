@@ -187,6 +187,8 @@ def category_of(data):
 def last_updated(data):
     dates = [m.get("updated") for m in data.get("platforms", {}).values() if m.get("updated")]
     dates.append(data.get("canonical", {}).get("updated"))
+    # A re-include must read as a change, or apps that deleted the skill never pull it back.
+    dates.append(data.get("sync_changed"))
     return max(d for d in dates if d) if any(dates) else None
 
 
@@ -263,7 +265,7 @@ def cmd_status(check=False):
         cp = label(c["platform"]) if c.get("platform") else "none"
         rows.append((cat, f"| [{data['name']}]({sd.name}/) | v{c['version']} ({cp}, {c['updated']}) | " + " | ".join(cells) + " |"))
 
-    order = list(cats) + [UNCATEGORIZED]
+    order = list(cats) + ([UNCATEGORIZED] if UNCATEGORIZED not in cats else [])
     members = {c: sorted(e["name"] for e in index if e["category"] == c) for c in order}
     bundle["categories"] = {c: {**cats.get(c, {"label": "Uncategorized",
                                                "description": "Not filed yet. Set one with skills_manage or tools/registry.py category."}),
@@ -419,6 +421,8 @@ def safe_rel(path):
 
 
 def set_sync(skill, omit, note=None):
+    if not NAME_RE.match(skill):
+        raise ValueError(f"invalid skill name {skill!r}")
     sd = REG / skill
     if not (sd / "skill.json").exists():
         raise ValueError(f"no skill named {skill!r}")
@@ -435,6 +439,8 @@ def set_sync(skill, omit, note=None):
 
 
 def set_category(skill, cat):
+    if not NAME_RE.match(skill):
+        raise ValueError(f"invalid skill name {skill!r}")
     sd = REG / skill
     if not (sd / "skill.json").exists():
         raise ValueError(f"no skill named {skill!r}")
@@ -452,6 +458,8 @@ def set_category(skill, cat):
 
 def redact(skill, reason):
     """Delete the skill's folder and record only a fingerprint of its name."""
+    if not NAME_RE.match(skill):
+        raise ValueError(f"invalid skill name {skill!r}")
     sd = REG / skill
     if not sd.exists():
         raise ValueError(f"no skill named {skill!r}")
