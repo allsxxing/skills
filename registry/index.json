@@ -2,6 +2,8 @@
   {
     "name": "ase-brainstorming",
     "summary": "Use before any creative or build work, including new features, tools, sites, prompts, content systems, or behavior changes. Triggers on /brainstorm.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -43,6 +45,8 @@
   {
     "name": "ase-debugging",
     "summary": "Use when hitting any bug, failing test, build error, performance problem, or unexpected behavior, before proposing a fix. Triggers on /debug.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -84,6 +88,8 @@
   {
     "name": "ase-diagnose-session",
     "summary": "Use when a Claude Code session went wrong and GJ wants to know why: repeated work, ignored plans, a skill that did not fire, slow or expensive runs, or a bug report is needed. Triggers on /diagnose.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -125,6 +131,8 @@
   {
     "name": "ase-executing-plans",
     "summary": "Use when a written implementation plan exists and is ready to be carried out task by task. Triggers on /execute.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -166,6 +174,8 @@
   {
     "name": "ase-parallel-agents",
     "summary": "Use when facing 2 or more independent tasks or failures that share no state and do not depend on each other. Triggers on /parallel.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -207,6 +217,8 @@
   {
     "name": "ase-superpowers-guide",
     "summary": "Use when unsure which ASE superpowers skill to run, or when GJ asks how to use them. Triggers on /sp, /superpowers, which skill, how do I use these.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -248,6 +260,8 @@
   {
     "name": "ase-tdd",
     "summary": "Use when implementing any feature or bug fix in testable code, before writing the implementation. Triggers on /tdd.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -289,6 +303,8 @@
   {
     "name": "ase-using-superpowers",
     "summary": "Use at the start of any conversation or task, before responding or asking clarifying questions, to check whether an ASE skill applies.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -330,6 +346,8 @@
   {
     "name": "ase-verify",
     "summary": "Use when about to claim work is complete, fixed, passing, or ready, and before any commit, PR, handoff, or move to the next task. Triggers on /verify.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -371,6 +389,8 @@
   {
     "name": "ase-writing-plans",
     "summary": "Use when an approved design or spec exists for a multi-step task and no implementation plan is written yet. Triggers on /plan.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -412,6 +432,8 @@
   {
     "name": "ase-writing-skills",
     "summary": "Use when creating a new skill, editing an existing skill, or checking that a skill works before it ships. Triggers on /newskill.",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -453,6 +475,8 @@
   {
     "name": "bardosmas-pitch",
     "summary": "Idea generation partner that brainstorms original gift, party theme, story and weekend activity ideas. Use when the user wants ideas, wants to brainstorm, greets the assistant, or asks what it can do.",
+    "category": "dos-mas",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -494,6 +518,8 @@
   {
     "name": "brainbooster",
     "summary": "Ingest links, documents, or guidelines (single or multi-source) to become a domain expert, master engineer, and dedicated knowledge base agent for the provided subject. Uses Firecrawl for web scraping and Context7 for technical/library documentation lookups, then outputs tailored next-step actions. Use when the user shares URLs, files, docs, or specs and asks to study, master, analyze, or become an expert on them.",
+    "category": "knowledge",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -535,6 +561,8 @@
   {
     "name": "codespaces-optimizer",
     "summary": "Optimizes responses for GitHub Codespaces workflows with direct commands, cloud-first approach, and zero local installs",
+    "category": "dev-workflow",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -576,6 +604,8 @@
   {
     "name": "dfs-parlaypro",
     "summary": "Use for live DFS player props and parlay builds (PrizePicks, Underdog, Betr) via /parlay, /props, or slate requests; runs verified de-vig +EV math, correlation checks, and tiered slip construction.",
+    "category": "dfs",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "3.1.0",
@@ -617,6 +647,8 @@
   {
     "name": "dos-mas-ai-agent",
     "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
+    "category": "dos-mas",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -658,6 +690,8 @@
   {
     "name": "dos-mas-all-purpose-ai-agent",
     "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
+    "category": "dos-mas",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -699,6 +733,8 @@
   {
     "name": "fantasy-football-expert",
     "summary": "Fantasy football expert and workflow engine for Sleeper leagues. Use when managing Sleeper teams, running live draft war rooms, analyzing start/sit decisions, sizing FAAB bids, evaluating trades, refreshing connector syncs, or integrating data across Sleeper, FantasyX, Flaim, LeagueLoom, FantasyCalc and expert feeds.",
+    "category": "fantasyx",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -740,6 +776,8 @@
   {
     "name": "fantasyfootball",
     "summary": "Professional-grade fantasy football assistant across all of the user's leagues with the 2025 Unified Championship Blueprint as core doctrine. Use for draft prep, draft picks, roster strategy, waivers, trades, weekly start/sit and playoff planning.",
+    "category": "fantasyx",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -781,6 +819,8 @@
   {
     "name": "focus-my-energy",
     "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
+    "category": "productivity",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -822,6 +862,8 @@
   {
     "name": "gemini-spark-instructions",
     "summary": "Core personal instructions, priorities, and background context for GJ Bordallo (ALL SEEING EYES).",
+    "category": "personal",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -863,6 +905,8 @@
   {
     "name": "generate-fresh-ideas",
     "summary": "Turns existing content into 5 new creative concepts. Use when the user shares an article, post, quote, transcript or notes and asks to remix it, find new angles, repurpose it, spin it into something new, or get a contrarian take.",
+    "category": "creative",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -904,6 +948,8 @@
   {
     "name": "gifx",
     "summary": "⚡️(GIF)PT, the animated boomerang GIF engine created by @allsxxing, built with Python. Use when the user says ⚡️GIF NOW!, ⚡️QuickGIF! [AUTO MODE] or ⚡️QuickGIF! [Custom Settings], or asks for an animated GIF loop from image assets.",
+    "category": "creative",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -945,6 +991,8 @@
   {
     "name": "handoff-fetch",
     "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
+    "category": "agent-ops",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "claude",
       "version": "1.0.1",
@@ -986,6 +1034,8 @@
   {
     "name": "handoff-push",
     "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
+    "category": "agent-ops",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "claude",
       "version": "1.0.1",
@@ -1027,6 +1077,8 @@
   {
     "name": "knowledge-base-generator",
     "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
+    "category": "knowledge",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -1068,6 +1120,8 @@
   {
     "name": "league-tone",
     "summary": "Draft all Sleeper / 10 FOR $10 / FantasyX league communication in GJ Bordallo exact H-Town trill tone. Use for recruitment DMs, run-it-back messages, commissioner notes, announcements, dues reminders, X Champion posts, weekly recaps, chat templates, and any league manager outreach. Triggers on league DM, recruit message, commissioner note, league announcement, dues note, X crowning, preseason tease, or any request to write league-related communication.",
+    "category": "fantasyx",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "2.0.0",
@@ -1107,49 +1161,10 @@
     }
   },
   {
-    "name": "mac-mini-shutdown",
-    "summary": "Safely quit all open apps and fully shut down GJ's Mac mini. Use when the user says \\\"shut down my Mac mini\\\", \\\"shut down the Mac\\\", \\\"power off the mini\\\", \\\"/shutdown\\\", or similar, including requests sent from the phone via Dispatch.",
-    "canonical": {
-      "platform": "claude",
-      "version": "1.0.0",
-      "updated": "2026-11-21"
-    },
-    "platforms": {
-      "claude": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-21",
-        "synced_from": null
-      },
-      "gemini": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-21",
-        "synced_from": "1.0.0"
-      },
-      "grok": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-21",
-        "synced_from": "1.0.0"
-      },
-      "perplexity": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-21",
-        "synced_from": "1.0.0"
-      },
-      "grok-bot": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
-      }
-    }
-  },
-  {
     "name": "master-knowledge-agent",
     "summary": "Ingest links, documents, or guidelines (single or multi-source) to become a domain expert, master engineer, and dedicated knowledge base agent for the provided subject. Uses Firecrawl for web scraping and Context7 for technical/library documentation lookups, then outputs tailored next-step actions. Use when the user shares URLs, files, docs, or specs and asks to study, master, analyze, or become an expert on them.",
+    "category": "knowledge",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.0",
@@ -1191,6 +1206,8 @@
   {
     "name": "match-my-writing-style",
     "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
+    "category": "productivity",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -1230,49 +1247,10 @@
     }
   },
   {
-    "name": "mom-casino-bus-protocol",
-    "summary": "Generates a fully personalized, date-specific Casino Bus Night schedule for Mom (Coco) using GG33 numerology, live lunar data, and current astrological transits. Outputs a shareable HTML card styled with the Coco design system — frosted glass cards on a vivid gradient background, animated color spectrum shimmer bars, all windows pre-expanded, download + share buttons included. Deploys automatically to https://casino.all-seeing-eyes.workers.dev/ via Cloudflare Workers Builds (Git-connected CI/CD). Cron triggers fire every Thu/Fri/Sat at noon CT to align with Mom's weekly bus schedule. Use this skill whenever the user says \"run the casino protocol\", \"casino bus\", \"Mom's schedule\", \"generate Coco's night\", or any similar phrase. Always trigger for casino, bus trip, or Mom's night-out scheduling requests.",
-    "canonical": {
-      "platform": "claude",
-      "version": "3.0.0",
-      "updated": "2026-10-31"
-    },
-    "platforms": {
-      "claude": {
-        "state": "current",
-        "version": "3.0.0",
-        "updated": "2026-10-31",
-        "synced_from": null
-      },
-      "gemini": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "grok": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "perplexity": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "grok-bot": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "3.0.0"
-      }
-    }
-  },
-  {
     "name": "prep-for-meetings",
     "summary": "Produces a short, action-oriented meeting brief with context, goals and danger zones. Use when the user says prep me for a meeting, asks what to know before one, has a 1:1, board or investor meeting coming up, wants a brief, or needs a glance card.",
+    "category": "productivity",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -1314,6 +1292,8 @@
   {
     "name": "promo-code-hunter",
     "summary": "Live promo code and deal finder for any app or subscription. Auto-runs web search across Reddit, X/Twitter, LinkedIn, AI aggregators, AppSumo, Product Hunt, and official brand pages to surface ACTIVE, verified discount codes and offers. Use this skill whenever the user asks about promo codes, discount codes, deals, coupons, or ways to save on any app, SaaS tool, subscription, or software. Also trigger when user says things like \"is there a deal for X\", \"how do I get X cheaper\", \"any codes for X\", \"save on X\", or \"lifetime deal for X\". ALWAYS trigger immediately when the user's message starts with or contains /promo, /promos, or /offers. If no app is specified, ask before searching.",
+    "category": "productivity",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -1355,6 +1335,8 @@
   {
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
+    "category": "creative",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "1.0.0",
@@ -1396,6 +1378,8 @@
   {
     "name": "skill-sync",
     "summary": "Keeps every skill GJ builds in sync across Claude, Gemini, Grok, and Perplexity through the allsxxing/skills GitHub registry. Use when a skill is created or updated in any app, when GJ pastes a skill from Gemini, Grok, or Perplexity, when he asks which platform copies are outdated, or wants a skill ported to another platform. Triggers on /skillsync, /skills, sync skill, save skill to repo, push skill, port skill to Gemini/Grok/Perplexity, skill status, what's outdated, or the end of any skill-creator session.",
+    "category": "agent-ops",
+    "updated": "2026-12-04",
     "canonical": {
       "platform": "claude",
       "version": "2.0.1",
@@ -1437,6 +1421,8 @@
   {
     "name": "trillipino",
     "summary": "Trillipino x Johnny Dang Production Architect: writes high-fidelity, motion-stable Veo 3 (FLOW) video prompts for Filipino trill culture concepts. Use when the user asks for a Veo 3 or FLOW prompt, a mascot and jewelry scene, a Jollibee scene, a slab scene, or gives a Scene ID such as COLLAB_002.",
+    "category": "creative",
+    "updated": "2026-12-13",
     "canonical": {
       "platform": "gemini",
       "version": "1.0.1",
@@ -1472,47 +1458,6 @@
         "version": "1.0.0",
         "updated": "2026-12-04",
         "synced_from": "1.0.0"
-      }
-    }
-  },
-  {
-    "name": "xai-assessment-protocol",
-    "summary": "Mobile-optimized quick reference for xAI Vision Assessment. Provides copy-paste ready content for career goals, inspiration pieces, personal portfolio, and combat protocols. Use when user says \"Run the xAI Assessment Cheat Sheet protocol\" or needs xAI assessment support during 90-minute assessment.",
-    "canonical": {
-      "platform": "claude",
-      "version": "3.0.0",
-      "updated": "2026-10-31"
-    },
-    "platforms": {
-      "claude": {
-        "state": "current",
-        "version": "3.0.0",
-        "updated": "2026-10-31",
-        "synced_from": null
-      },
-      "gemini": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "grok": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "perplexity": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "3.0.0"
-      },
-      "grok-bot": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "3.0.0"
       }
     }
   }

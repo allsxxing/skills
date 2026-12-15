@@ -1,6 +1,7 @@
 {
   "name": "ase-debugging",
   "summary": "Use when hitting any bug, failing test, build error, performance problem, or unexpected behavior, before proposing a fix. Triggers on /debug.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

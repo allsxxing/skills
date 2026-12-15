@@ -1,6 +1,7 @@
 {
   "name": "ase-tdd",
   "summary": "Use when implementing any feature or bug fix in testable code, before writing the implementation. Triggers on /tdd.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

@@ -17,6 +17,15 @@ Commands:
   ingest <submissions.json> apply submissions queued by the skills MCP server
   fill-hashes [--base REF]  record hashes for copies saved without one; refuses edits
                             that changed files but kept the version at REF
+  omit <skill> [--note]     keep a skill in the repo but out of every sync and app
+  include <skill>           put an omitted skill back into the sync
+  category <skill> <slug>   file a skill under a use-case category (registry/categories.json)
+  redact <skill> --reason   delete a skill from main and refuse it if any app re-submits it
+
+Exclusion lives on the skill itself: "sync": "omitted" in skill.json keeps the files but serves
+them nowhere. A redacted skill has no folder left; registry/redacted.json keeps only a SHA-256
+fingerprint of its name (never the name) so intake can refuse a re-submission. Git history still
+holds anything that was ever on main.
 """
 import argparse
 import datetime as dt
@@ -34,6 +43,10 @@ REG = ROOT / "registry"
 DIST = ROOT / "dist" / "claude"
 MARKET = ROOT / ".claude-plugin" / "marketplace.json"
 PLUGIN_NAME = "all-seeing-eyes"
+CATEGORIES = REG / "categories.json"
+REDACTED = REG / "redacted.json"
+ADMIN_PLATFORM = "registry-admin"
+UNCATEGORIZED = "uncategorized"
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 KNOWN = {
@@ -134,9 +147,52 @@ def skills():
     return sorted(d for d in REG.iterdir() if d.is_dir() and (d / "skill.json").exists())
 
 
+def is_omitted(data):
+    return data.get("sync") == "omitted"
+
+
+def active_skills():
+    """Skills that sync. Omitted ones stay in the repo but are served nowhere."""
+    return [sd for sd in skills() if not is_omitted(load(sd))]
+
+
+def categories():
+    return json.loads(CATEGORIES.read_text()) if CATEGORIES.exists() else {}
+
+
+def name_hash(name):
+    return hashlib.sha256(name.strip().lower().encode()).hexdigest()
+
+
+def redacted():
+    return json.loads(REDACTED.read_text()) if REDACTED.exists() else []
+
+
+def is_redacted(name):
+    h = name_hash(name)
+    return any(r.get("hash") == h for r in redacted())
+
+
+def category_of(data):
+    """The skill's own category, else grok-bot when Grok Bot is its only or canonical copy."""
+    c = data.get("category")
+    if c:
+        return c
+    plats = set(data.get("platforms", {}))
+    if data.get("canonical", {}).get("platform") == "grok-bot" or plats == {"grok-bot"}:
+        return "grok-bot"
+    return UNCATEGORIZED
+
+
+def last_updated(data):
+    dates = [m.get("updated") for m in data.get("platforms", {}).values() if m.get("updated")]
+    dates.append(data.get("canonical", {}).get("updated"))
+    return max(d for d in dates if d) if any(dates) else None
+
+
 def all_platforms():
     found = set(CORE)
-    for sd in skills():
+    for sd in active_skills():
         found.update(load(sd).get("platforms", {}).keys())
         pdir = sd / "platforms"
         if pdir.exists():
@@ -171,11 +227,22 @@ ICON = {"current": "🟢 current", "behind": "🟠 behind", "missing": "⚪ miss
 
 def cmd_status(check=False):
     plats = all_platforms()
-    rows, index, problems, bundle = [], [], [], {"generated": today(), "platforms": plats, "skills": {}}
+    cats = categories()
+    rows, index, problems = [], [], []
+    bundle = {"generated": today(), "platforms": plats, "skills": {}}
+    omitted = []
     for sd in skills():
+        d = load(sd)
+        if is_omitted(d):
+            omitted.append({"name": d["name"], "category": category_of(d),
+                            "since": d.get("sync_changed"), "note": d.get("sync_note", "")})
+    for sd in active_skills():
         data = load(sd)
-        entry_ = {"name": data["name"], "summary": data.get("summary", ""),
-                  "canonical": data["canonical"], "platforms": {}}
+        cat = category_of(data)
+        if cat != UNCATEGORIZED and cat not in cats:
+            problems.append(f"{data['name']}: category {cat!r} is not in registry/categories.json")
+        entry_ = {"name": data["name"], "summary": data.get("summary", ""), "category": cat,
+                  "updated": last_updated(data), "canonical": data["canonical"], "platforms": {}}
         files = {}
         cells = []
         for p in plats:
@@ -194,7 +261,25 @@ def cmd_status(check=False):
         bundle["skills"][data["name"]] = {**entry_, "changelog": data.get("changelog", [])[:10], "files": files}
         c = data["canonical"]
         cp = label(c["platform"]) if c.get("platform") else "none"
-        rows.append(f"| [{data['name']}]({sd.name}/) | v{c['version']} ({cp}, {c['updated']}) | " + " | ".join(cells) + " |")
+        rows.append((cat, f"| [{data['name']}]({sd.name}/) | v{c['version']} ({cp}, {c['updated']}) | " + " | ".join(cells) + " |"))
+
+    order = list(cats) + [UNCATEGORIZED]
+    members = {c: sorted(e["name"] for e in index if e["category"] == c) for c in order}
+    bundle["categories"] = {c: {**cats.get(c, {"label": "Uncategorized",
+                                               "description": "Not filed yet. Set one with skills_manage or tools/registry.py category."}),
+                                "skills": members[c]} for c in order if members[c] or c in cats}
+    bundle["omitted"] = omitted
+    bundle["redacted"] = [{"hash": r["hash"], "date": r.get("date")} for r in redacted()]
+    header = "| Skill | Canonical | " + " | ".join(label(p) for p in plats) + " |"
+    rule = "|---|---|" + "---|" * len(plats)
+    table = []
+    for c in order:
+        group = [r for cc, r in rows if cc == c]
+        if not group:
+            continue
+        info = cats.get(c, {"label": "Uncategorized"})
+        mcp = f" (pairs with the {info['mcp']})" if info.get("mcp") else ""
+        table += [f"### {info['label']}{mcp}", "", header, rule, *group, ""]
 
     queue = [(e["name"], p) for e in index for p, s in e["platforms"].items()
              if s["state"] in ("behind", "missing") and p in CORE or s["state"] == "behind"]
@@ -203,11 +288,12 @@ def cmd_status(check=False):
         "# Skill Registry Status", "",
         "Generated by `tools/registry.py`. Do not edit by hand.", "",
         f"Skills tracked: {len(index)}  |  Platforms: {', '.join(label(p) for p in plats)}  |  Copies needing work: {len(queue)}", "",
-        "| Skill | Canonical | " + " | ".join(label(p) for p in plats) + " |",
-        "|---|---|" + "---|" * len(plats),
-        *rows, "", "## Port queue", "",
+        *table, "## Port queue", "",
     ]
     lines += [f"- `{n}` to {label(p)}" for n, p in queue] or ["Nothing to port. Every platform is current."]
+    lines += ["", "## Omitted from sync", ""]
+    lines += [f"- `{o['name']}`" + (f": {o['note']}" if o["note"] else "") for o in omitted] or ["None."]
+    lines += ["", f"Redacted (removed from main, refused on re-submission): {len(bundle['redacted'])}"]
     lines += ["", "## Legend", "",
               "- 🟢 current: canonical copy, or ported from the current canonical version",
               "- 🟠 behind: exists but predates the canonical version",
@@ -228,7 +314,7 @@ def build_claude_mirror():
     if DIST.exists():
         shutil.rmtree(DIST)
     names = []
-    for sd in skills():
+    for sd in active_skills():
         src = sd / "platforms" / "claude"
         if (src / "SKILL.md").exists():
             shutil.copytree(src, DIST / sd.name)
@@ -332,6 +418,72 @@ def safe_rel(path):
     return p
 
 
+def set_sync(skill, omit, note=None):
+    sd = REG / skill
+    if not (sd / "skill.json").exists():
+        raise ValueError(f"no skill named {skill!r}")
+    d = load(sd)
+    if omit:
+        d["sync"] = "omitted"
+        d["sync_note"] = (note or "").strip()[:200]
+    else:
+        d.pop("sync", None)
+        d.pop("sync_note", None)
+    d["sync_changed"] = today()
+    save(sd, d)
+    return "omitted from sync" if omit else "back in the sync"
+
+
+def set_category(skill, cat):
+    sd = REG / skill
+    if not (sd / "skill.json").exists():
+        raise ValueError(f"no skill named {skill!r}")
+    if not NAME_RE.match(cat):
+        raise ValueError(f"invalid category {cat!r}")
+    cats = categories()
+    if cat not in cats:
+        cats[cat] = {"label": cat.replace("-", " ").title(), "description": ""}
+        CATEGORIES.write_text(json.dumps(cats, indent=2, ensure_ascii=False) + "\n")
+    d = load(sd)
+    d["category"] = cat
+    save(sd, d)
+    return f"filed under {cat}"
+
+
+def redact(skill, reason):
+    """Delete the skill's folder and record only a fingerprint of its name."""
+    sd = REG / skill
+    if not sd.exists():
+        raise ValueError(f"no skill named {skill!r}")
+    shutil.rmtree(sd)
+    for extra in (ROOT / "skills" / skill, DIST / skill):
+        if extra.exists():
+            shutil.rmtree(extra)
+    recs = [r for r in redacted() if r.get("hash") != name_hash(skill)]
+    recs.append({"hash": name_hash(skill), "date": today(), "reason": (reason or "").strip()[:120]})
+    REDACTED.write_text(json.dumps(recs, indent=2, ensure_ascii=False) + "\n")
+    return "redacted"
+
+
+def apply_admin(s):
+    """A registry-admin submission from skills_manage: one action on one skill's metadata."""
+    op = json.loads(s["files"]["manage.json"])
+    action, skill = op.get("action"), op.get("skill", "")
+    if not NAME_RE.match(skill):
+        raise ValueError("bad skill name")
+    if action == "omit":
+        return set_sync(skill, True, op.get("note"))
+    if action == "include":
+        return set_sync(skill, False)
+    if action == "category":
+        return set_category(skill, op.get("category", ""))
+    if action == "redact":
+        if op.get("confirm") != f"redact {skill}":
+            raise ValueError("redact needs confirm 'redact <name>'")
+        return redact(skill, op.get("note") or "redacted from an app")
+    raise ValueError(f"unknown action {action!r}")
+
+
 def cmd_ingest(path):
     """Apply submissions queued by the MCP server. Prints JSON of applied ids."""
     subs = json.loads(Path(path).read_text())
@@ -350,6 +502,15 @@ def cmd_ingest(path):
             skill, platform = s["skill"], s["platform"]
             if not (NAME_RE.match(skill) and NAME_RE.match(platform)):
                 raise ValueError("bad skill or platform name")
+            if platform == ADMIN_PLATFORM:
+                applied.append({"id": sid, "skill": skill, "platform": platform, "version": apply_admin(s)})
+                continue
+            if is_redacted(skill):
+                skipped.append({"id": sid, "reason": "skill was redacted from the registry"})
+                continue
+            if (REG / skill / "skill.json").exists() and is_omitted(load(REG / skill)):
+                skipped.append({"id": sid, "reason": "skill is omitted from sync"})
+                continue
             files = s["files"]
             if not files or len(files) > 60:
                 raise ValueError("submission needs 1 to 60 files")
@@ -420,6 +581,10 @@ def main():
     i.add_argument("--note"); i.add_argument("--canonical", action="store_true"); i.add_argument("--version")
     n = sub.add_parser("ingest"); n.add_argument("path")
     f = sub.add_parser("fill-hashes"); f.add_argument("--base")
+    o = sub.add_parser("omit"); o.add_argument("skill"); o.add_argument("--note")
+    inc = sub.add_parser("include"); inc.add_argument("skill")
+    c = sub.add_parser("category"); c.add_argument("skill"); c.add_argument("slug")
+    r = sub.add_parser("redact"); r.add_argument("skill"); r.add_argument("--reason", required=True)
     a = ap.parse_args()
     if a.cmd == "status":
         cmd_status(a.check)
@@ -431,6 +596,19 @@ def main():
         cmd_ingest(a.path)
     elif a.cmd == "fill-hashes":
         cmd_fill_hashes(a.base)
+    elif a.cmd in ("omit", "include", "category", "redact"):
+        try:
+            if a.cmd == "omit":
+                msg = set_sync(a.skill, True, a.note)
+            elif a.cmd == "include":
+                msg = set_sync(a.skill, False)
+            elif a.cmd == "category":
+                msg = set_category(a.skill, a.slug)
+            else:
+                msg = redact(a.skill, a.reason)
+        except ValueError as e:
+            sys.exit(str(e))
+        print(f"{a.skill}: {msg}. Run: python tools/registry.py status")
 
 
 if __name__ == "__main__":

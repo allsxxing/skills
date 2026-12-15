@@ -1,6 +1,7 @@
 {
   "name": "dos-mas-ai-agent",
   "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
+  "category": "dos-mas",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

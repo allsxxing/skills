@@ -1,6 +1,7 @@
 {
   "name": "handoff-push",
   "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
+  "category": "agent-ops",
   "canonical": {
     "platform": "claude",
     "version": "1.0.1",

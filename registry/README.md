@@ -20,6 +20,9 @@ https://skills.allsxxing.com/api/mcp?key=...    read + save
 | `skills_status` | Port queue, pending saves, connected apps |
 | `skills_port_task` | Brief to tailor the canonical copy to an app's format |
 | `skills_whoami` | Which app is connected and what it is missing |
+| `skills_onboard` | First-run report, plus the exact weekly routine this app should create for itself |
+| `skills_checkin` | Weekly sync: what changed since this app's last check-in, what to delete, and records the check-in |
+| `skills_manage` | Omit, re-include, categorize or redact a skill, on GJ's word (key required) |
 | `skills_submit` | Save a new or updated skill (key required) |
 | `skills_sync_platform` | Push every skill an app holds in one call (key required) |
 | `handoff_push` | Save a Markdown handoff for other agents to the private Vercel Blob store (key required) |
@@ -34,6 +37,24 @@ Any app that connects is detected from its client name and gets its own column a
 2. The `Skill Intake` Action runs on a schedule (GitHub fires it every few hours) and on every push to main, commits queued skills into `registry/<skill>/platforms/<app>/`, versions them, and records their ids in `applied.json` (which prunes the queue).
 3. The `Skill Registry` Action and the intake run rebuild `STATUS.md`, `index.json`, `bundle.json`, and the Claude Code plugin in `dist/claude/`.
 4. Vercel redeploys on every push; reads also pull `bundle.json` live from `main`, so every app sees changes within a minute.
+
+## Weekly sync
+
+Every app or agent that connects runs `skills_onboard`, which hands it a routine to create with its own scheduler
+(Claude routine, Gemini scheduled action, Grok Task, ChatGPT or Perplexity Task, or cron for Grok Bot and Muse).
+The routine calls `skills_checkin` once a week. Check-ins are logged per client in Supabase `skill_syncs`, and
+`skills_status` shows each client's last check-in; no check-in for 8 days shows as behind. Agents without MCP at
+run time use `GET /api/checkin?client=<id>&held=<names>`.
+
+## Omitted, redacted and categories
+
+- Omitted: `"sync": "omitted"` in a skill's `skill.json`. The files stay in the repo; no app, sync or plugin gets them.
+  `python tools/registry.py omit <skill> --note TEXT` / `include <skill>`.
+- Redacted: `python tools/registry.py redact <skill> --reason TEXT` deletes the folder. `redacted.json` keeps only a
+  SHA-256 of the name, so intake refuses a re-submission and `skills_checkin` tells apps to delete their copy.
+  Git history still holds anything that was ever committed.
+- Categories: `"category"` in `skill.json`, defined in `categories.json`. `python tools/registry.py category <skill> <slug>`.
+  A skill whose only or canonical copy is Grok Bot files under `grok-bot` by default.
 
 ## Layout
 

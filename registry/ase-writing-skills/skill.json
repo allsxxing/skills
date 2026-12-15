@@ -1,6 +1,7 @@
 {
   "name": "ase-writing-skills",
   "summary": "Use when creating a new skill, editing an existing skill, or checking that a skill works before it ships. Triggers on /newskill.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

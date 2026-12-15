@@ -1,6 +1,7 @@
 {
   "name": "ase-parallel-agents",
   "summary": "Use when facing 2 or more independent tasks or failures that share no state and do not depend on each other. Triggers on /parallel.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

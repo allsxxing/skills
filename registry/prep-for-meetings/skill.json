@@ -1,6 +1,7 @@
 {
   "name": "prep-for-meetings",
   "summary": "Produces a short, action-oriented meeting brief with context, goals and danger zones. Use when the user says prep me for a meeting, asks what to know before one, has a 1:1, board or investor meeting coming up, wants a brief, or needs a glance card.",
+  "category": "productivity",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

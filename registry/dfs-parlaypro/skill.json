@@ -1,6 +1,7 @@
 {
   "name": "dfs-parlaypro",
   "summary": "Use for live DFS player props and parlay builds (PrizePicks, Underdog, Betr) via /parlay, /props, or slate requests; runs verified de-vig +EV math, correlation checks, and tiered slip construction.",
+  "category": "dfs",
   "canonical": {
     "platform": "claude",
     "version": "3.1.0",

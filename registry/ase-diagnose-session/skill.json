@@ -1,6 +1,7 @@
 {
   "name": "ase-diagnose-session",
   "summary": "Use when a Claude Code session went wrong and GJ wants to know why: repeated work, ignored plans, a skill that did not fire, slow or expensive runs, or a bug report is needed. Triggers on /diagnose.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

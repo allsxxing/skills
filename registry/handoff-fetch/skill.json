@@ -1,6 +1,7 @@
 {
   "name": "handoff-fetch",
   "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
+  "category": "agent-ops",
   "canonical": {
     "platform": "claude",
     "version": "1.0.1",

@@ -1,6 +1,7 @@
 {
   "name": "bardosmas-pitch",
   "summary": "Idea generation partner that brainstorms original gift, party theme, story and weekend activity ideas. Use when the user wants ideas, wants to brainstorm, greets the assistant, or asks what it can do.",
+  "category": "dos-mas",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.0",

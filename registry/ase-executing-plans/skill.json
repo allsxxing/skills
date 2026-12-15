@@ -1,6 +1,7 @@
 {
   "name": "ase-executing-plans",
   "summary": "Use when a written implementation plan exists and is ready to be carried out task by task. Triggers on /execute.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

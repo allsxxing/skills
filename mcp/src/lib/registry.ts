@@ -13,16 +13,33 @@ export interface PlatformState {
 export interface SkillRecord {
   name: string;
   summary: string;
+  /** Use-case category slug from registry/categories.json. */
+  category?: string;
+  /** Newest date any copy of this skill changed (YYYY-MM-DD). */
+  updated?: string | null;
   canonical: { platform: string | null; version: string; updated: string };
   platforms: Record<string, PlatformState>;
   changelog: Array<{ version: string; date: string; platform: string; note: string }>;
   files: Record<string, Record<string, string>>;
 }
 
+export interface CategoryInfo {
+  label: string;
+  description?: string;
+  mcp?: string;
+  skills: string[];
+}
+
 export interface Bundle {
   generated: string | null;
   platforms: string[];
   skills: Record<string, SkillRecord>;
+  /** Use-case groups, in display order. Older bundles have none. */
+  categories?: Record<string, CategoryInfo>;
+  /** Kept in the repo, served nowhere. Names only. */
+  omitted?: Array<{ name: string; category?: string; since?: string | null; note?: string }>;
+  /** Removed from main. Only a SHA-256 of each name is published. */
+  redacted?: Array<{ hash: string; date?: string | null }>;
 }
 
 export const REPO = "allsxxing/skills";
@@ -58,6 +75,17 @@ export async function appliedIds(): Promise<Set<string>> {
   } catch {
     return new Set();
   }
+}
+
+/** SHA-256 hex of a skill name, the form redacted skills are published in. */
+export async function nameHash(name: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(name.trim().toLowerCase()));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export function categoryLabel(bundle: Bundle, slug?: string): string {
+  if (!slug) return "Uncategorized";
+  return bundle.categories?.[slug]?.label ?? slug;
 }
 
 export function findSkill(bundle: Bundle, name: string): SkillRecord | undefined {

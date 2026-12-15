@@ -1,6 +1,7 @@
 {
   "name": "trillipino",
   "summary": "Trillipino x Johnny Dang Production Architect: writes high-fidelity, motion-stable Veo 3 (FLOW) video prompts for Filipino trill culture concepts. Use when the user asks for a Veo 3 or FLOW prompt, a mascot and jewelry scene, a Jollibee scene, a slab scene, or gives a Scene ID such as COLLAB_002.",
+  "category": "creative",
   "canonical": {
     "platform": "gemini",
     "version": "1.0.1",

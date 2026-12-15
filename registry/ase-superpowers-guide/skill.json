@@ -1,6 +1,7 @@
 {
   "name": "ase-superpowers-guide",
   "summary": "Use when unsure which ASE superpowers skill to run, or when GJ asks how to use them. Triggers on /sp, /superpowers, which skill, how do I use these.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",

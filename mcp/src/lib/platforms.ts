@@ -98,6 +98,7 @@ const KNOWN: Array<[RegExp, string]> = [
   [/grok|xai|x\.ai/, "grok"],
   [/gemini|google|bard/, "gemini"],
   [/perplexity/, "perplexity"],
+  [/muse/, "muse"],
   [/cursor/, "cursor"],
   [/codex/, "codex"],
   [/copilot/, "copilot"],

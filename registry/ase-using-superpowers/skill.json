@@ -1,6 +1,7 @@
 {
   "name": "ase-using-superpowers",
   "summary": "Use at the start of any conversation or task, before responding or asking clarifying questions, to check whether an ASE skill applies.",
+  "category": "dev-workflow",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",
