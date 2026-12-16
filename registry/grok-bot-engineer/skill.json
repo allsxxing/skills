@@ -1,0 +1,25 @@
+{
+  "name": "grok-bot-engineer",
+  "summary": "Analyze xAI Grok Bot docs and Dr. Eggbot-style templates to engineer precise, production-ready Grok Bots. Use when designing a new bot, refining a bot description, converting docs into a bot profile, or when the user pastes bot guidelines and a purpose.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "342f061f97d2",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok; references available separately if needed"
+    }
+  ]
+}

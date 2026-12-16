@@ -1,0 +1,25 @@
+{
+  "name": "sleeper-draft-kit",
+  "summary": "Prepare a personalized Sleeper fantasy football draft strategy and pick-ordered cheat sheet using live LeagueLoom league data plus consensus projections and ADP. Triggers on draft prep, draft strategy, draft cheat sheet, pre-draft plan, keepers and ADP, positional tiers for my league, my draft slot plan, or similar.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "4c0243baf9db",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok instance"
+    }
+  ]
+}

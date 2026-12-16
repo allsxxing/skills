@@ -1,0 +1,25 @@
+{
+  "name": "weekly-fantasy-newsletter",
+  "summary": "Write the user's weekly fantasy football newsletter from live LeagueLoom data across every team. Triggers on weekly newsletter, fantasy rundown, my week, league digest, weekly recap, or similar. Always pull fresh data via LeagueLoom tools. Never answer from memory or prior knowledge.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "10c73733d4d8",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok instance"
+    }
+  ]
+}

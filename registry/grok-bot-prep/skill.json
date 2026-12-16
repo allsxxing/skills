@@ -1,0 +1,25 @@
+{
+  "name": "grok-bot-prep",
+  "summary": "Extract and structure user memory, conversation context, and project history into a clean handoff package for the grok-bot-engineer skill. Use as preliminary prep before designing a new Grok Bot, when user requests context extraction, memory handoff, or bot prep workflow.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "4e052d43c03a",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok instance"
+    }
+  ]
+}

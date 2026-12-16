@@ -22,11 +22,10 @@
       "synced_from": "2.0.0"
     },
     "grok": {
-      "version": "1.0.0",
-      "updated": "2026-11-15",
-      "hash": "440cd96ac9ee",
-      "entry": "PROJECT.md",
-      "synced_from": "2.0.0"
+      "version": "1.0.1",
+      "updated": "2026-12-16",
+      "hash": "a426171c828b",
+      "entry": "PROJECT.md"
     },
     "perplexity": {
       "version": "1.0.0",
@@ -44,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok; full references and evals exist locally"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

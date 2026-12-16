@@ -1,0 +1,25 @@
+{
+  "name": "start-sit-lineup",
+  "summary": "Recommend optimal start/sit lineups and moves across all user fantasy leagues using live LeagueLoom roster, injury, matchup, and projection data. Triggers on best lineup, start sit, who should I start, lineup recommendations, set my lineup, start/sit advice, optimal lineup, or similar. Always pull fresh LeagueLoom data. Never answer from memory.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "ab0f4ba6f6b8",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok instance"
+    }
+  ]
+}

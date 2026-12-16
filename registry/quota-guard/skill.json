@@ -1,0 +1,25 @@
+{
+  "name": "quota-guard",
+  "summary": "Auto-switch Grok into lean lower-tier behavior when usage limits are approaching, hit, or the user wants to conserve the weekly pool. Triggers on usage limit, quota, weekly pool, approaching limit, limit exceeded, rate limited, conserve usage, lean mode, save tokens, drop to lower tier, switch to cheaper model, Mini mode, or any request to throttle compute until reset.",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-16"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "f176f3107be7",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "grok",
+      "note": "Pushed from Grok instance"
+    }
+  ]
+}
