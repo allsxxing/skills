@@ -94,6 +94,16 @@ export function agentGuide(): string {
     "2. Follow that routine and stop where it says to wait for GJ.",
     "3. When GJ names a skill, protocol or slash command, fetch it with `skills_get` before answering instead of improvising.",
     "",
+    "## Platform labels and auto-adaptation",
+    "",
+    "- Every skill is labeled with the platform it is optimized for (`optimized_for` in the bundle; `built for` in `skills_list`).",
+    "- `skills_get` serves your own copy when one exists. Otherwise it serves the copy for the platform the skill is built for and, " +
+      "unless your platform runs it as-is (`compatible_with`) or GJ turned adaptation off, puts an `ADAPT BEFORE USE` preamble in front.",
+    "- Follow that preamble: apply the skill adapted to your platform for the conversation. Do not submit the adaptation. " +
+      "For a permanent copy, call `skills_port_task` (a read-only brief), write the port, and save it with `skills_submit` (write key).",
+    "- Agents with a generic user-agent (Muse, Dots and others) pass `platform` with their own id, or connect with " +
+      "`?platform=<id>`, so the skill is adapted to them. Pass `raw: true` for the stored files with no preamble.",
+    "",
     "## Tools",
     "",
     `- No key: ${READ_TOOLS.map((t) => "`" + t + "`").join(", ")}`,

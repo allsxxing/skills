@@ -8,6 +8,8 @@ export interface PlatformSpec {
   unit: string;
   format: string;
   install: string;
+  /** What a skill written for this platform leans on, so another platform knows what to translate. */
+  traits: string;
 }
 
 export const PLATFORMS: Record<string, PlatformSpec> = {
@@ -20,6 +22,8 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "SKILL.md with YAML frontmatter (name: kebab-case, description: what it does AND when to trigger, under 1024 chars). " +
       "Markdown body under 500 lines. Long reference material goes in references/*.md, executable helpers in scripts/.",
     install: "Claude.ai: Settings > Capabilities > Skills > upload. Claude Code: /plugin install all-seeing-eyes@anthropic-agent-skills",
+    traits:
+      "Written for Claude: YAML frontmatter (name, description) is metadata, not instructions. references/*.md and scripts/ are side files loaded or run on demand; Claude tool names (Bash, Read, artifacts, Skill) may appear.",
   },
   gemini: {
     id: "gemini",
@@ -30,6 +34,8 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "GEM.md with three sections: '## Name', '## Description' (one line), '## Instructions'. " +
       "Instructions are second-person directives, fully self-contained: inline any reference material, no file paths, no tool names Gemini lacks.",
     install: "Gemini: Gems > New Gem (or edit) > paste Name, Description, Instructions.",
+    traits:
+      "Written for Gemini: a Gem with Name, Description and second-person Instructions, all self-contained. May assume Google apps (Docs, Drive, Gmail) and Gemini extensions.",
   },
   grok: {
     id: "grok",
@@ -40,6 +46,8 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "PROJECT.md with '## Project name' and '## Custom instructions'. Directive and compact. " +
       "State slash-command triggers at the top. Inline essentials; Grok projects cannot load side files on demand.",
     install: "Grok: Projects > New Project (or edit) > Custom instructions.",
+    traits:
+      "Written for a grok.com Project: compact custom instructions, slash-command triggers stated at the top, no side files. May assume X search and Grok's live web.",
   },
   "grok-bot": {
     id: "grok-bot",
@@ -51,6 +59,8 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "Markdown body holds the instructions. Helper files may sit beside SKILL.md. " +
       "This is a Grok Bot skill. It is separate from a grok.com Project, which stays platform id grok and PROJECT.md.",
     install: "Grok Bot: put SKILL.md, and any helper files beside it, where the bot loads its skills.",
+    traits:
+      "Written for Grok Bot: SKILL.md with frontmatter, markdown body, optional helper files beside it.",
   },
   chatgpt: {
     id: "chatgpt",
@@ -61,6 +71,8 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
       "GPT.md with '## Name', '## Description', '## Instructions', '## Conversation starters'. " +
       "Instructions under 8000 characters; move overflow into a knowledge file section '## Knowledge'.",
     install: "ChatGPT: Explore GPTs > Create (or a Project's instructions).",
+    traits:
+      "Written for ChatGPT: a Custom GPT with Name, Description, Instructions (under 8000 characters), Conversation starters and optional Knowledge. May assume ChatGPT tools (web, code interpreter, image generation).",
   },
   perplexity: {
     id: "perplexity",
@@ -70,6 +82,30 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
     format:
       "SPACE.md with '## Space name', '## Instructions', '## Sources to prioritize'. Search-first: tell it what to look up and how to cite.",
     install: "Perplexity: Spaces > New Space > Instructions.",
+    traits:
+      "Written for a Perplexity Space: search-first instructions with sources to prioritize and citation rules.",
+  },
+  muse: {
+    id: "muse",
+    label: "Muse",
+    entry: "SKILL.md",
+    unit: "agent skill",
+    format:
+      "Muse agent over MCP. Its native skill file layout is not recorded in this registry yet, so use SKILL.md with YAML " +
+      "frontmatter (name, description saying when to use it) and self-contained markdown instructions.",
+    install: "Muse: load the skill wherever this Muse agent keeps its reusable instructions or skills.",
+    traits: "Written for Muse, an MCP agent: plain markdown instructions; may assume the tools Muse is connected to.",
+  },
+  dots: {
+    id: "dots",
+    label: "Dots",
+    entry: "SKILL.md",
+    unit: "agent skill",
+    format:
+      "Dots agent over MCP. Its native skill file layout is not recorded in this registry yet, so use SKILL.md with YAML " +
+      "frontmatter (name, description saying when to use it) and self-contained markdown instructions.",
+    install: "Dots: load the skill wherever this Dots agent keeps its reusable instructions or skills.",
+    traits: "Written for Dots, an MCP agent: plain markdown instructions; may assume the tools Dots is connected to.",
   },
 };
 
@@ -99,6 +135,7 @@ const KNOWN: Array<[RegExp, string]> = [
   [/gemini|google|bard/, "gemini"],
   [/perplexity/, "perplexity"],
   [/muse/, "muse"],
+  [/\bdots\b/, "dots"],
   [/cursor/, "cursor"],
   [/codex/, "codex"],
   [/copilot/, "copilot"],
@@ -145,6 +182,26 @@ export function spec(id: string): PlatformSpec {
       format:
         "SKILL.md: '## Name', '## Description' (what it does and when to use it), '## Instructions' (self-contained directives).",
       install: "Paste the Instructions section wherever this app stores reusable custom instructions.",
+      traits: `Written for ${id}: read its instructions for anything specific to that app.`,
     }
   );
+}
+
+/**
+ * Preamble skills_get puts in front of a skill fetched by an agent on another platform, so the agent
+ * runs it adapted to itself without a stored port. Built from the two platforms' specs.
+ */
+export function adaptationPreamble(skill: string, source: string, target: string): string {
+  const s = spec(source);
+  const t = spec(target);
+  return [
+    `ADAPT BEFORE USE: ${skill} is optimized for ${s.label}. You are ${t.label}. Apply it adapted to your platform for this conversation:`,
+    `1. Keep every trigger, step, rule, guardrail and output format. Change shape, not substance.`,
+    `2. Source conventions to translate. ${s.traits}`,
+    `3. Your native shape (${t.unit}): ${t.format}`,
+    `4. Where it names a tool, app or file you do not have, use your nearest equivalent. If none exists: skip an optional step and tell GJ which one; ` +
+      `for a required step, verification or stop point, do not skip it or claim it passed. Stop there and tell GJ what you need.`,
+    `5. Do not submit this adaptation to the registry. For a permanent ${t.label} copy: call skills_port_task with platform "${target}", ` +
+      `write the port, then save it with skills_submit (write key needed).`,
+  ].join("\n");
 }

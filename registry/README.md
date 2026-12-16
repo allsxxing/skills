@@ -16,13 +16,13 @@ https://skills.allsxxing.com/api/mcp?key=...    read + save
 | Tool | What it does |
 |---|---|
 | `skills_list` | Every skill and each app's copy state |
-| `skills_get` | One skill's files for the calling app (or canonical if it has none) |
+| `skills_get` | One skill's files for the calling app; with no copy for it, the built-for copy plus an adaptation preamble |
 | `skills_status` | Port queue, pending saves, connected apps |
 | `skills_port_task` | Brief to tailor the canonical copy to an app's format |
 | `skills_whoami` | Which app is connected and what it is missing |
 | `skills_onboard` | First-run report, plus the exact weekly routine this app should create for itself |
 | `skills_checkin` | Weekly sync: what changed since this app's last check-in, what to delete, and records the check-in |
-| `skills_manage` | Omit, re-include, categorize or redact a skill, on GJ's word (key required) |
+| `skills_manage` | Omit, re-include, categorize, set built-for platform or redact a skill, on GJ's word (key required) |
 | `skills_submit` | Save a new or updated skill (key required) |
 | `skills_sync_platform` | Push every skill an app holds in one call (key required) |
 | `handoff_push` | Save a Markdown handoff for other agents to the private Vercel Blob store (key required) |
@@ -47,6 +47,13 @@ The routine calls `skills_checkin` once a week. Check-ins are logged per client 
 `supabase/migrations/20261215200000_skill_syncs.sql` to the queue's Supabase project first; until then check-ins
 answer but are not stored. Agents without MCP at
 run time use `GET /api/checkin?client=<id>&held=<names>`.
+
+## Built for and auto-adaptation
+
+- `"optimized_for"` in `skill.json`: the platform the skill is written and tuned for. Defaults to the canonical platform, so it only needs setting when the two differ.
+- `"compatible_with"`: platforms that run the stored copy as-is. `"adapt": "off"`: never add an adaptation preamble.
+- `skills_get` from an agent with no copy of its own returns the built-for copy and, unless one of the above says otherwise, an `ADAPT BEFORE USE` preamble built from both platforms' specs in `mcp/src/lib/platforms.ts`. Nothing is submitted; a permanent copy is `skills_port_task`, then the agent writes the port and saves it with `skills_submit`.
+- `python tools/registry.py optimize <skill> [platform] [--compatible a,b] [--adapt auto|off]`, or `skills_manage` action `optimize`.
 
 ## Omitted, redacted and categories
 

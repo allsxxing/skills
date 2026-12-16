@@ -2,7 +2,7 @@
 // Read tools are public (the repo is public). Write tools register only on the key-gated handler.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { CORE_PLATFORMS, classifyClient, detectPlatform, isValidName, slugify, spec } from "@/lib/platforms";
+import { CORE_PLATFORMS, adaptationPreamble, classifyClient, detectPlatform, isValidName, slugify, spec } from "@/lib/platforms";
 import {
   clients,
   dispatchConfigured,
@@ -13,7 +13,7 @@ import {
   queueHealth,
   type Submission,
 } from "@/lib/queue";
-import { REPO, categoryLabel, findSkill, loadBundle, type SkillRecord } from "@/lib/registry";
+import { REPO, categoryLabel, findSkill, loadBundle, needsAdaptation, optimizedFor, type SkillRecord } from "@/lib/registry";
 import { LISTING } from "@/lib/listing";
 import { syncs } from "@/lib/queue";
 import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
@@ -67,7 +67,9 @@ function statusLine(s: SkillRecord, platforms: string[]): string {
     const from = st.synced_from ? ` from v${st.synced_from}` : "";
     return `${p}: ${st.state} v${st.version ?? "?"}${from}`;
   });
-  return `- ${s.name} (canonical ${s.canonical.platform ?? "none"} v${s.canonical.version}) | ${cells.join(" | ")}`;
+  const built = optimizedFor(s);
+  const asIs = s.compatible_with?.length ? `, runs as-is on ${s.compatible_with.join(", ")}` : "";
+  return `- ${s.name} (built for ${built ?? "none"}${asIs}; canonical ${s.canonical.platform ?? "none"} v${s.canonical.version}) | ${cells.join(" | ")}`;
 }
 
 const FilesSchema = z
@@ -99,15 +101,20 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
           .string()
           .optional()
           .describe("Only one use-case category, e.g. dos-mas, fantasyx, grok-bot, dev-workflow. skills_status lists them all."),
+        built_for: z
+          .string()
+          .optional()
+          .describe("Only skills optimized for this platform, e.g. gemini or claude. Any app can still fetch them: skills_get adapts them."),
         limit: z.number().int().min(1).max(100).default(25).describe("Skills per page. Hard cap 100."),
         offset: z.number().int().min(0).default(0).describe("Skip this many skills. Use next_offset from a previous call."),
       },
     },
-    async ({ platform, search, category, limit, offset }) => {
+    async ({ platform, search, category, built_for, limit, offset }) => {
       const { bundle, source } = await loadBundle();
       const plats = platform ? [slugify(platform)] : bundle.platforms;
       const q = search?.toLowerCase().trim();
       const cat = category ? slugify(category) : undefined;
+      const built = built_for ? slugify(built_for) : undefined;
       const order = Object.keys(bundle.categories ?? {});
       const rank = (c?: string) => {
         const i = order.indexOf(c ?? "");
@@ -117,6 +124,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const all = Object.values(bundle.skills)
         .filter((s) => !q || s.name.includes(q) || s.summary.toLowerCase().includes(q))
         .filter((s) => !cat || s.category === cat)
+        .filter((s) => !built || optimizedFor(s) === built)
         .sort((a, b) => rank(a.category) - rank(b.category) || a.name.localeCompare(b.name));
       const page = all.slice(offset, offset + limit);
       const lines: string[] = [];
@@ -132,7 +140,8 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const more = offset + page.length < all.length;
       return text(
         `Registry ${REPO} (${source}), showing ${page.length} of ${all.length} skills` +
-          `${q ? ` matching "${search}"` : ""}${cat ? ` in ${categoryLabel(bundle, cat)}` : ""}\n${lines.join("\n")}` +
+          `${q ? ` matching "${search}"` : ""}${cat ? ` in ${categoryLabel(bundle, cat)}` : ""}` +
+          `${built ? ` built for ${spec(built).label}` : ""}\n${lines.join("\n")}` +
           (more ? `\n\n${all.length - offset - page.length} more. Call again with offset ${offset + page.length}.` : ""),
       );
     },
@@ -144,35 +153,59 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       title: "Get a skill",
       description:
         "The full file contents of one skill, for one platform. Omit platform to get the calling app's own copy, falling back to " +
-        "the canonical copy when that app has none. Returns file text, which can be long. For names and versions only, use " +
-        "skills_list; for a conversion brief rather than raw files, use skills_port_task.",
+        "the copy for the platform the skill is optimized for when that app has none. A skill optimized for another platform comes " +
+        "with an ADAPT BEFORE USE preamble: follow the skill adapted to your platform, as it says. Returns file text, which can be " +
+        "long. For names and versions only, use skills_list; for a permanent port, use skills_port_task.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         name: z.string().min(1).max(64).describe("Skill name in kebab-case, e.g. dfs-parlaypro. Get names from skills_list."),
         platform: z
           .string()
           .optional()
-          .describe("claude, gemini, grok, grok-bot, chatgpt, perplexity, or any connected app id. Omit to use the calling app."),
+          .describe(
+            "claude, gemini, grok, grok-bot, chatgpt, perplexity, muse, dots, or any connected app id. Omit to use the calling app. " +
+              "Agents with a generic user-agent should pass their own id so the skill is adapted to them.",
+          ),
+        raw: z
+          .boolean()
+          .optional()
+          .describe("true returns the stored files with no adaptation preamble, e.g. when porting by hand."),
       },
     },
-    async ({ name, platform }, extra) => {
+    async ({ name, platform, raw }, extra) => {
       const { bundle } = await loadBundle();
       const s = findSkill(bundle, name);
       if (!s) return fail(`No skill named "${name}". Call skills_list.`);
-      const want = platform ? slugify(platform) : callerPlatform(extra) ?? s.canonical.platform ?? "claude";
-      const files = s.files[want];
-      if (files) {
-        const st = s.platforms[want];
+      const caller = platform ? slugify(platform) : callerPlatform(extra);
+      const built = optimizedFor(s);
+      const asIs = s.compatible_with?.length ? `; runs as-is on ${s.compatible_with.map((p) => spec(p).label).join(", ")}` : "";
+      const head = `Optimized for ${built ? spec(built).label : "no platform yet"}${asIs}.`;
+      const own = caller ? s.files[caller] : undefined;
+      if (caller && own) {
+        const st = s.platforms[caller];
         return text(
-          `${s.name} for ${spec(want).label} v${st?.version ?? "?"} (${st?.state ?? "unknown"}; canonical is ${s.canonical.platform} v${s.canonical.version})\n\n${renderFiles(files)}`,
+          `${s.name} for ${spec(caller).label} v${st?.version ?? "?"} (${st?.state ?? "unknown"}; canonical is ${s.canonical.platform} v${s.canonical.version}). ${head}\n\n${renderFiles(own)}`,
         );
       }
-      const canon = s.canonical.platform ? s.files[s.canonical.platform] : undefined;
-      if (!canon) return fail(`${s.name} has no stored files yet.`);
-      return text(
-        `${s.name} has no ${spec(want).label} copy yet. Canonical copy (${s.canonical.platform} v${s.canonical.version}) below. ` +
-          `Call skills_port_task with platform "${want}" to get the conversion brief.\n\n${renderFiles(canon)}`,
-      );
+      // No copy for the caller: serve the copy for the platform it is optimized for, else canonical.
+      const from = built && s.files[built] ? built : s.canonical.platform;
+      const files = from ? s.files[from] : undefined;
+      if (!from || !files) return fail(`${s.name} has no stored files yet.`);
+      const version = s.platforms[from]?.version ?? s.canonical.version;
+      if (!caller) {
+        return text(
+          `${s.name}, ${spec(from).label} copy v${version}. ${head} Could not tell which app is calling, so this is unadapted. ` +
+            `Pass platform with your own id (e.g. muse) to get it adapted to you.\n\n${renderFiles(files)}`,
+        );
+      }
+      const note = `${s.name} has no ${spec(caller).label} copy yet. Serving the ${spec(from).label} copy v${version}. ${head}`;
+      if (raw || !needsAdaptation(s, caller, from)) {
+        const why = raw ? "Raw files, no adaptation." : s.adapt === false ? "Auto-adaptation is off for this skill." : "Runs as-is on your platform.";
+        return text(
+          `${note} ${why} For a permanent ${spec(caller).label} copy, call skills_port_task, write the port, and save it with skills_submit.\n\n${renderFiles(files)}`,
+        );
+      }
+      return text(`${note}\n\n${adaptationPreamble(s.name, from, caller)}\n\n${renderFiles(files)}`);
     },
   );
 
@@ -579,18 +612,26 @@ export function registerWriteTools(server: McpServer): void {
   server.registerTool(
     "skills_manage",
     {
-      title: "Omit, include, file or redact a skill",
+      title: "Omit, include, file, optimize or redact a skill",
       description:
         "Changes how one skill is handled, on GJ's word only. omit: keep it in the repo but out of every app and every sync. include: " +
         "put an omitted skill back. category: file it under a use-case category (dos-mas, fantasyx, grok-bot, dev-workflow, " +
-        "agent-ops, creative, knowledge, productivity, personal, or a new slug). redact: delete it from the repo's main branch and " +
+        "agent-ops, creative, knowledge, productivity, personal, or a new slug). optimize: set the platform the skill is built for " +
+        "(platform), the platforms that run it as-is (compatible_with), and whether other platforms get it auto-adapted (adapt). redact: delete it from the repo's main branch and " +
         "refuse any app that re-submits it; needs confirm set to \"redact <name>\". Lands through intake like a save. To edit a " +
         "skill's text, use skills_submit instead.",
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
       inputSchema: {
-        action: z.enum(["omit", "include", "category", "redact"]),
+        action: z.enum(["omit", "include", "category", "optimize", "redact"]),
         name: z.string().min(1).max(64).describe("Skill name in kebab-case, from skills_list."),
         category: z.string().max(64).optional().describe("For action category: the category slug."),
+        platform: z.string().max(64).optional().describe("For action optimize: the platform the skill is built for, e.g. gemini."),
+        compatible_with: z
+          .array(z.string().max(64))
+          .max(20)
+          .optional()
+          .describe("For action optimize: platforms that run the skill as-is with no adaptation. An empty list clears it."),
+        adapt: z.enum(["auto", "off"]).optional().describe("For action optimize: auto (default) or off to never adapt this skill."),
         note: z.string().max(200).optional().describe("One line on why. Shown in STATUS.md for omitted skills."),
         confirm: z.string().optional().describe("For redact only: exactly \"redact <name>\"."),
       },
@@ -603,12 +644,21 @@ export function registerWriteTools(server: McpServer): void {
       if (!known) return fail(`No skill named "${name}". Call skills_list; omitted skills are listed in skills_status.`);
       if (args.action === "category" && !(args.category && isValidName(slugify(args.category))))
         return fail("Pass category, e.g. dos-mas.");
+      if (args.action === "optimize" && !args.platform && !args.compatible_with && !args.adapt)
+        return fail("Pass platform, compatible_with or adapt.");
+      if (args.action === "optimize" && args.platform && !isValidName(slugify(args.platform)))
+        return fail(`Invalid platform "${args.platform}".`);
+      const badCompat = (args.compatible_with ?? []).filter((p) => !isValidName(slugify(p)));
+      if (args.action === "optimize" && badCompat.length) return fail(`Invalid platform in compatible_with: ${badCompat.join(", ")}.`);
       if (args.action === "redact" && args.confirm !== `redact ${name}`)
         return fail(`Redacting deletes ${name} from main. Ask GJ, then pass confirm "redact ${name}".`);
       const op = {
         action: args.action,
         skill: name,
         ...(args.category ? { category: slugify(args.category) } : {}),
+        ...(args.action === "optimize" && args.platform ? { platform: slugify(args.platform) } : {}),
+        ...(args.action === "optimize" && args.compatible_with ? { compatible_with: args.compatible_with.map(slugify) } : {}),
+        ...(args.action === "optimize" && args.adapt ? { adapt: args.adapt } : {}),
         ...(args.note ? { note: args.note } : {}),
         ...(args.confirm ? { confirm: args.confirm } : {}),
       };

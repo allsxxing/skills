@@ -20,6 +20,10 @@ Commands:
   omit <skill> [--note]     keep a skill in the repo but out of every sync and app
   include <skill>           put an omitted skill back into the sync
   category <skill> <slug>   file a skill under a use-case category (registry/categories.json)
+  optimize <skill> <platform> [--compatible a,b] [--adapt auto|off]
+                            set the platform a skill is optimized for (defaults to its canonical
+                            platform), the platforms that run it as-is, and whether agents on
+                            other platforms get an adaptation preamble from skills_get
   redact <skill> --reason   delete a skill from main and refuse it if any app re-submits it
 
 Exclusion lives on the skill itself: "sync": "omitted" in skill.json keeps the files but serves
@@ -184,11 +188,25 @@ def category_of(data):
     return UNCATEGORIZED
 
 
+def optimized_for(data):
+    """The platform a skill is built for: its own optimized_for, else its canonical platform."""
+    return data.get("optimized_for") or data.get("canonical", {}).get("platform")
+
+
+def adapt_meta(data):
+    """Bundle fields that drive skills_get's auto-adaptation."""
+    return {"optimized_for": optimized_for(data),
+            "compatible_with": sorted(set(data.get("compatible_with") or [])),
+            "adapt": data.get("adapt", "auto") != "off"}
+
+
 def last_updated(data):
     dates = [m.get("updated") for m in data.get("platforms", {}).values() if m.get("updated")]
     dates.append(data.get("canonical", {}).get("updated"))
     # A re-include must read as a change, or apps that deleted the skill never pull it back.
     dates.append(data.get("sync_changed"))
+    # So must a change to optimized_for, compatible_with or adapt, or check-ins miss it.
+    dates.append(data.get("meta_changed"))
     return max(d for d in dates if d) if any(dates) else None
 
 
@@ -244,7 +262,8 @@ def cmd_status(check=False):
         if cat != UNCATEGORIZED and cat not in cats:
             problems.append(f"{data['name']}: category {cat!r} is not in registry/categories.json")
         entry_ = {"name": data["name"], "summary": data.get("summary", ""), "category": cat,
-                  "updated": last_updated(data), "canonical": data["canonical"], "platforms": {}}
+                  "updated": last_updated(data), **adapt_meta(data),
+                  "canonical": data["canonical"], "platforms": {}}
         files = {}
         cells = []
         for p in plats:
@@ -456,6 +475,44 @@ def set_category(skill, cat):
     return f"filed under {cat}"
 
 
+def set_optimized(skill, platform, compatible=None, adapt=None):
+    """Set optimized_for, and optionally compatible_with and adapt, on one skill."""
+    if not NAME_RE.match(skill):
+        raise ValueError(f"invalid skill name {skill!r}")
+    sd = REG / skill
+    if not (sd / "skill.json").exists():
+        raise ValueError(f"no skill named {skill!r}")
+    d = load(sd)
+    if platform:
+        if not NAME_RE.match(platform):
+            raise ValueError(f"invalid platform {platform!r}")
+        if platform == d.get("canonical", {}).get("platform"):
+            d.pop("optimized_for", None)
+        else:
+            d["optimized_for"] = platform
+    if compatible is not None:
+        plats = sorted({c.strip() for c in compatible if c.strip()})
+        for c in plats:
+            if not NAME_RE.match(c):
+                raise ValueError(f"invalid platform {c!r}")
+        if plats:
+            d["compatible_with"] = plats
+        else:
+            d.pop("compatible_with", None)
+    if adapt is not None:
+        if adapt not in ("auto", "off"):
+            raise ValueError("adapt must be auto or off")
+        if adapt == "off":
+            d["adapt"] = "off"
+        else:
+            d.pop("adapt", None)
+    d["meta_changed"] = today()
+    save(sd, d)
+    m = adapt_meta(d)
+    extra = f", runs as-is on {', '.join(m['compatible_with'])}" if m["compatible_with"] else ""
+    return f"optimized for {m['optimized_for']}{extra}, adapt {'auto' if m['adapt'] else 'off'}"
+
+
 def redact(skill, reason):
     """Delete the skill's folder and record only a fingerprint of its name."""
     if not NAME_RE.match(skill):
@@ -485,6 +542,8 @@ def apply_admin(s):
         return set_sync(skill, False)
     if action == "category":
         return set_category(skill, op.get("category", ""))
+    if action == "optimize":
+        return set_optimized(skill, op.get("platform"), op.get("compatible_with"), op.get("adapt"))
     if action == "redact":
         if op.get("confirm") != f"redact {skill}":
             raise ValueError("redact needs confirm 'redact <name>'")
@@ -593,6 +652,9 @@ def main():
     inc = sub.add_parser("include"); inc.add_argument("skill")
     c = sub.add_parser("category"); c.add_argument("skill"); c.add_argument("slug")
     r = sub.add_parser("redact"); r.add_argument("skill"); r.add_argument("--reason", required=True)
+    op = sub.add_parser("optimize"); op.add_argument("skill"); op.add_argument("platform", nargs="?")
+    op.add_argument("--compatible", help="comma-separated platforms that run it as-is; empty string clears")
+    op.add_argument("--adapt", choices=["auto", "off"])
     a = ap.parse_args()
     if a.cmd == "status":
         cmd_status(a.check)
@@ -604,7 +666,7 @@ def main():
         cmd_ingest(a.path)
     elif a.cmd == "fill-hashes":
         cmd_fill_hashes(a.base)
-    elif a.cmd in ("omit", "include", "category", "redact"):
+    elif a.cmd in ("omit", "include", "category", "redact", "optimize"):
         try:
             if a.cmd == "omit":
                 msg = set_sync(a.skill, True, a.note)
@@ -612,6 +674,9 @@ def main():
                 msg = set_sync(a.skill, False)
             elif a.cmd == "category":
                 msg = set_category(a.skill, a.slug)
+            elif a.cmd == "optimize":
+                comp = None if a.compatible is None else a.compatible.split(",")
+                msg = set_optimized(a.skill, a.platform, comp, a.adapt)
             else:
                 msg = redact(a.skill, a.reason)
         except ValueError as e:

@@ -8,6 +8,13 @@ export interface SkillRow {
   name: string;
   summary: string;
   version: string;
+  /** Platform the skill is optimized for. */
+  builtFor: string;
+  /** Platforms that run it as-is. */
+  asIs: string[];
+  /** false when auto-adaptation is off for this skill. */
+  adapt: boolean;
+  category: string;
   platforms: Record<string, { state: string; version: string | null }>;
 }
 
@@ -103,7 +110,26 @@ function Clock() {
   return <span className="clock">{now ?? " "}</span>;
 }
 
-export default function Desktop({ skills, platforms, live }: { skills: SkillRow[]; platforms: string[]; live: boolean }) {
+type GroupBy = "platform" | "category";
+
+export default function Desktop({
+  skills,
+  platforms,
+  builtFor,
+  labels,
+  categories,
+  live,
+}: {
+  skills: SkillRow[];
+  platforms: string[];
+  builtFor: string[];
+  labels: Record<string, string>;
+  categories: { slug: string; label: string }[];
+  live: boolean;
+}) {
+  const [groupBy, setGroupBy] = useState<GroupBy>("platform");
+  // null is the synthetic "All" tab, so no platform id can collide with it.
+  const [only, setOnly] = useState<string | null>(null);
   const [open, setOpen] = useState<WinId[]>([]);
   const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({});
   const [app, setApp] = useState<string>(APPS[0].id);
@@ -146,6 +172,7 @@ export default function Desktop({ skills, platforms, live }: { skills: SkillRow[
 
   const behind = skills.reduce((n, s) => n + Object.values(s.platforms).filter((p) => p.state !== "current").length, 0);
   const steps = APPS.find((a) => a.id === app)!.steps;
+  const shown = only === null ? skills : skills.filter((s) => s.builtFor === only);
 
   const body: Record<WinId, React.ReactNode> = {
     connect: (
@@ -217,38 +244,93 @@ export default function Desktop({ skills, platforms, live }: { skills: SkillRow[
     skills: (
       <>
         <p>
-          {skills.length} skills, read {live ? "live from GitHub" : "from the last deploy"}. Each column is one app&apos;s copy.
+          {skills.length} skills, read {live ? "live from GitHub" : "from the last deploy"}. Each skill is labeled with the app it is
+          built for. Any connected agent can still use it: the server adapts it to the agent that fetches it.
+        </p>
+        <div className="tabs" role="tablist" aria-label="Built for">
+          {[null, ...builtFor].map((p) => {
+            const n = p === null ? skills.length : skills.filter((s) => s.builtFor === p).length;
+            return (
+              <button
+                key={p ?? "__all__"}
+                role="tab"
+                aria-selected={only === p}
+                className={only === p ? "tab on" : "tab"}
+                onClick={() => setOnly(p)}
+              >
+                {p === null ? "All" : labels[p] ?? p} {n}
+              </button>
+            );
+          })}
+        </div>
+        <p className="note groupby">
+          Group by{" "}
+          {(["platform", "category"] as GroupBy[]).map((g) => (
+            <button key={g} className={groupBy === g ? "chip on" : "chip"} aria-pressed={groupBy === g} onClick={() => setGroupBy(g)}>
+              {g === "platform" ? "built for" : "use case"}
+            </button>
+          ))}
         </p>
         <div className="tablewrap">
           <table>
             <thead>
               <tr>
                 <th>Skill</th>
+                <th>Built for</th>
                 <th>Newest</th>
                 {platforms.map((p) => (
-                  <th key={p}>{p}</th>
+                  <th key={p}>{labels[p] ?? p}</th>
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {skills.map((s) => (
-                <tr key={s.name}>
-                  <td title={s.summary}>{s.name}</td>
-                  <td>{s.version}</td>
-                  {platforms.map((p) => {
-                    const st = s.platforms[p];
-                    return (
-                      <td key={p} className={`st ${st.state}`} title={st.state}>
-                        <span aria-hidden="true">{STATE_MARK[st.state] ?? "○"}</span> {st.version ?? <span className="sr">{st.state}</span>}
+            {(groupBy === "platform"
+              ? builtFor.map((p) => ({ key: p, label: `Built for ${labels[p] ?? p}`, rows: shown.filter((s) => s.builtFor === p) }))
+              : categories.map((c) => ({ key: c.slug, label: c.label, rows: shown.filter((s) => s.category === c.slug) }))
+            )
+              .filter((g) => g.rows.length)
+              .map((g) => (
+                <tbody key={g.key}>
+                  <tr className="grp">
+                    <th colSpan={platforms.length + 3} scope="colgroup">
+                      {g.label} <span>{g.rows.length}</span>
+                    </th>
+                  </tr>
+                  {g.rows.map((s) => (
+                    <tr key={s.name}>
+                      <td title={s.summary}>{s.name}</td>
+                      <td
+                        title={
+                          s.asIs.length
+                            ? `Runs as-is on ${s.asIs.map((p) => labels[p] ?? p).join(", ")}`
+                            : s.adapt
+                              ? "Other agents get it adapted on fetch"
+                              : "Auto-adaptation off"
+                        }
+                      >
+                        <span className={`pf pf-${s.builtFor}`}>{labels[s.builtFor] ?? s.builtFor}</span>
+                        {s.asIs.length ? <span className="asis"> +{s.asIs.length}</span> : null}
                       </td>
-                    );
-                  })}
-                </tr>
+                      <td>{s.version}</td>
+                      {platforms.map((p) => {
+                        const st = s.platforms[p];
+                        return (
+                          <td key={p} className={`st ${st.state}`} title={st.state}>
+                            <span aria-hidden="true">{STATE_MARK[st.state] ?? "○"}</span> {st.version ?? <span className="sr">{st.state}</span>}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
               ))}
-            </tbody>
           </table>
         </div>
         <p className="note">● current&nbsp;&nbsp; ◐ behind&nbsp;&nbsp; ○ not ported yet&nbsp;&nbsp; ◆ edited without a version bump</p>
+        <p className="note">
+          Built for is the app a skill is written and tuned for. When another agent (Muse, Dots, ChatGPT or any app) fetches it with
+          skills_get, the server adds a preamble telling that agent how to apply it in its own format. Nothing is saved; a permanent
+          copy still goes through skills_port_task.
+        </p>
       </>
     ),
     resources: (
