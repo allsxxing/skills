@@ -22,5 +22,8 @@
       "platform": "gemini",
       "note": "Initial push from Gemini"
     }
-  ]
+  ],
+  "sync": "omitted",
+  "sync_note": "Personal context; kept out of every app per GJ (Dec 16)",
+  "sync_changed": "2026-12-16"
 }
