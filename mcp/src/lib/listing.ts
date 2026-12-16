@@ -8,5 +8,5 @@ export const LISTING = {
   icon: "https://skills.allsxxing.com/brand/xx-circle.gif",
   website: "https://skills.allsxxing.com",
   tagline: "ALL SEEING. ALL SYNCED.",
-  version: "1.5.0",
+  version: "1.6.0",
 } as const;

@@ -36,7 +36,7 @@ export const PROMPTS_MENU = [
 
 export const TOOLS = [
   { name: "skills_list", access: "read", does: "Lists every skill with its newest version and how each app's copy compares." },
-  { name: "skills_get", access: "read", does: "Returns the full files of one skill for the app you name." },
+  { name: "skills_get", access: "read", does: "Returns one skill for the app asking. A skill built for another app comes with steps to adapt it on the spot." },
   { name: "skills_status", access: "read", does: "Shows which copies are current, behind or missing." },
   { name: "skills_port_task", access: "read", does: "Hands the app a ready brief for rewriting a skill in its own format." },
   { name: "skills_whoami", access: "read", does: "Tells the app which platform it is and what it is missing." },

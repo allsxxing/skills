@@ -17,6 +17,12 @@ export interface SkillRecord {
   category?: string;
   /** Newest date any copy of this skill changed (YYYY-MM-DD). */
   updated?: string | null;
+  /** Platform this skill is built for. Older bundles have none; use optimizedFor(). */
+  optimized_for?: string | null;
+  /** Platforms that run the stored copy as-is, with no adaptation. */
+  compatible_with?: string[];
+  /** false when GJ turned auto-adaptation off for this skill. */
+  adapt?: boolean;
   canonical: { platform: string | null; version: string; updated: string };
   platforms: Record<string, PlatformState>;
   changelog: Array<{ version: string; date: string; platform: string; note: string }>;
@@ -86,6 +92,18 @@ export async function nameHash(name: string): Promise<string> {
 export function categoryLabel(bundle: Bundle, slug?: string): string {
   if (!slug) return "Uncategorized";
   return bundle.categories?.[slug]?.label ?? slug;
+}
+
+/** The platform a skill is optimized for: its own field, else its canonical platform. */
+export function optimizedFor(s: SkillRecord): string | null {
+  return s.optimized_for ?? s.canonical.platform ?? null;
+}
+
+/** Whether an agent on `target` should get an adaptation preamble with this skill's files. */
+export function needsAdaptation(s: SkillRecord, target: string | undefined, servedFrom: string): boolean {
+  if (!target || s.adapt === false) return false;
+  if (target === servedFrom || target === optimizedFor(s)) return false;
+  return !(s.compatible_with ?? []).includes(target);
 }
 
 export function findSkill(bundle: Bundle, name: string): SkillRecord | undefined {

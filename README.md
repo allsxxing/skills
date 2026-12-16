@@ -128,14 +128,18 @@ Most apps read the server instructions and start onboarding themselves. If yours
 | --- | --- |
 | `skills_onboard` | First run: which app this is, what it is missing, what to sync |
 | `skills_list` | List skills in the registry |
-| `skills_get` | Load one skill into the conversation |
+| `skills_get` | Load one skill into the conversation, auto-adapted when it was built for another platform |
 | `skills_status` | What is behind, missing, or waiting to land |
 | `skills_checkin` | Record an agent check-in and pull changes |
 | `skills_port_task` | Rewrite a skill in the connecting app's native format |
 | `skills_submit` | Save a new or edited skill back to the registry (write key) |
 | `skills_sync_platform` | Push every skill an app holds into the registry (write key) |
-| `skills_manage` | Omit, re-include, file or redact a skill (write key) |
+| `skills_manage` | Omit, re-include, file, set the built-for platform of, or redact a skill (write key) |
 | `handoff_push`, `handoff_fetch`, `handoff_delete` | Private agent-to-agent handoffs (handoff or write key) |
+
+### Built-for labels and auto-adaptation
+
+Every skill carries the platform it is optimized for (`optimized_for` in `skill.json`, defaulting to its canonical platform). The homepage groups and filters skills by it. When an agent fetches a skill built for another platform, `skills_get` adds an `ADAPT BEFORE USE` preamble generated from both platforms' format rules (`mcp/src/lib/platforms.ts`), so a Gemini skill works in Muse, Dots, ChatGPT or Claude with no stored port. `compatible_with` lists platforms that run a skill as-is, and `"adapt": "off"` turns adaptation off for one skill. Set them with `python tools/registry.py optimize <skill> <platform> [--compatible a,b] [--adapt auto|off]` or `skills_manage` action `optimize`. Adaptations are never saved; `skills_port_task` still makes permanent copies.
 
 Apps that support MCP prompts also get slash commands: `/skills-onboard`, `/skills-status`, `/skills-sync`, `/skills-get`, and `/skills-port`.
 
