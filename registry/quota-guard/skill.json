@@ -12,9 +12,22 @@
       "updated": "2026-12-16",
       "hash": "f176f3107be7",
       "entry": "PROJECT.md"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-16",
+      "hash": "fbf2a82b99ae",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "platform": "gemini",
+      "note": "Ported quota-guard v1.0.0 from Grok canonical to Gemini Gem format"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-16",

@@ -1584,10 +1584,10 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-16",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
