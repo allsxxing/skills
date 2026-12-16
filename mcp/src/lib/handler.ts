@@ -20,12 +20,13 @@ import {
 } from "@/tools";
 
 import { LISTING } from "@/lib/listing";
+import { guideResponse, wantsGuide } from "@/lib/agent";
 
 // serverInfo is what every MCP client reads on connect. Listing copy lives in lib/listing.ts.
 const SERVER = {
   name: "allsxxing-skills",
   title: LISTING.title,
-  version: "1.4.0",
+  version: LISTING.version,
   description: LISTING.short,
   websiteUrl: LISTING.website,
   icons: [{ src: LISTING.icon, mimeType: "image/gif", sizes: ["any"] }],
@@ -129,6 +130,12 @@ export function withCors(response: Response): Response {
 
 /** Shared entry point for every MCP endpoint. */
 export async function serve(request: Request, opts: { chatgpt?: boolean; pathKey?: string } = {}): Promise<Response> {
+  // A plain GET (a browser, curl, or an agent handed only the URL) gets the connect guide instead of
+  // a bare 405. MCP clients opening a stream send Accept: text/event-stream and pass straight through.
+  const path = new URL(request.url).pathname;
+  if (path !== "/api/sse" && path !== "/api/message" && wantsGuide(request)) {
+    return withCors(guideResponse(request, LISTING.version));
+  }
   // Preflight and session teardown are free; only real work costs a token.
   if (request.method === "POST") {
     const verdict = consume(request);

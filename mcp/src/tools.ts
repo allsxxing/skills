@@ -865,7 +865,11 @@ export const READ_INSTRUCTIONS =
   "command, fetch it here before answering instead of improvising.\n\n" +
   "WEEKLY SYNC: every app keeps itself current. skills_onboard gives this app the exact weekly routine to create with its own " +
   "scheduler; the routine calls skills_checkin, which returns what changed and records the check-in. Skills are grouped by use " +
-  "case (skills_list category). Omitted and redacted skills are never served; delete any local copy skills_checkin lists under remove.";
+  "case (skills_list category). Omitted and redacted skills are never served; delete any local copy skills_checkin lists under remove.\n\n" +
+  "KEYS: reading needs none. A handoff key adds handoff_push/fetch/delete; a write key adds skills_submit, skills_sync_platform and " +
+  "skills_manage too. Only GJ issues keys; you cannot create one. If you need one, ask GJ (or email connect@allsxxing.com) and ask him " +
+  "to set it as an Authorization: Bearer header in your connector. Never print, log, store or share a key. Full guide: " +
+  "https://skills.allsxxing.com/llms.txt";
 
 export const WRITE_INSTRUCTIONS =
   READ_INSTRUCTIONS +

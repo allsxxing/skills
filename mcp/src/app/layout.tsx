@@ -6,6 +6,9 @@ export const metadata = {
   description: LISTING.short,
   icons: { icon: "/brand/xx-circle.gif" },
   openGraph: { title: LISTING.title, description: LISTING.short, images: [LISTING.icon] },
+  // Agent discovery: the Markdown guide and the MCP server card.
+  alternates: { types: { "text/markdown": "/llms.txt", "application/json": "/.well-known/mcp.json" } },
+  other: { "mcp-server": "https://skills.allsxxing.com/api/mcp" },
 };
 
 export const viewport = { width: "device-width", initialScale: 1 };

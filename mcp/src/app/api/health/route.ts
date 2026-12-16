@@ -4,6 +4,7 @@ import { SSE_AVAILABLE } from "@/lib/handler";
 import { dispatchTokenHealth, pending, queueHealth } from "@/lib/queue";
 import { REPO, loadBundle } from "@/lib/registry";
 import { handoffHealth } from "@/lib/handoffs";
+import { LISTING } from "@/lib/listing";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export async function GET(): Promise<Response> {
 
   const body = {
     service: "allsxxing-skills",
-    version: "1.4.0",
+    version: LISTING.version,
     status: registry.ok && storage === "ready" ? "ok" : "degraded",
     checked_in_ms: Date.now() - started,
     registry,
@@ -42,10 +43,13 @@ export async function GET(): Promise<Response> {
       legacy_sse: SSE_AVAILABLE ? "/api/sse" : "disabled (set REDIS_URL or KV_URL)",
       queue_json: "/api/queue",
       handoffs: "/api/handoffs (key required)",
+      agent_guide: "/llms.txt",
+      server_card: "/.well-known/mcp.json",
       weekly_checkin: "/api/checkin?client=<id>&held=<names> (plain HTTP form of skills_checkin)",
     },
     auth: {
-      mode: "no sign-in; the write key is optional and only unlocks the two save tools",
+      mode: "no sign-in; a key is optional and only unlocks the handoff tools (handoff key) or the save and handoff tools (write key)",
+      how_to_get_a_key: "Only GJ issues keys; agents cannot create one. See the Keys section of /llms.txt or keys.request in /.well-known/mcp.json.",
       key_accepted_as: [
         "Authorization: Bearer <key>   (preferred: connector UIs store headers encrypted)",
         "X-Skills-Key: <key>           (use when the UI reserves Authorization)",
