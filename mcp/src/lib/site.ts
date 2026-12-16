@@ -18,9 +18,9 @@ export const CONTACT = [
 export const HEALTH_URL = "https://skills.allsxxing.com/api/health";
 
 export const ENDPOINTS = [
-  { id: "main", label: "Any app", url: "/api/mcp", note: "The normal URL. Add ?key=… to the end to let the app save skills back." },
-  { id: "path", label: "Key in the path", url: "/api/mcp/k/<key>", note: "Same server, for apps that drop or mangle a ?key= query string when saving a URL." },
-  { id: "chatgpt", label: "ChatGPT", url: "/api/chatgpt", note: "Adds the search and fetch tools ChatGPT connectors look for." },
+  { id: "main", label: "Any app", url: "/api/mcp", note: "The normal URL. Reads every skill with no key." },
+  { id: "path", label: "Key in the path", url: "/api/mcp/k/<key>", note: "Same server with a handoff or write key. Works in apps with no header field." },
+  { id: "chatgpt", label: "ChatGPT", url: "/api/chatgpt", note: "Adds the search and fetch tools ChatGPT connectors look for. There is no /api/chatgpt/k/ form: with a key, use /api/mcp/k/<key>?platform=chatgpt." },
   { id: "agents", label: "For AI agents", url: "/llms.txt", note: "Plain-text connect guide and key instructions. The server card is at /.well-known/mcp.json." },
   { id: "health", label: "Health check", url: "/api/health", note: "Open it in a browser to see whether the server and registry are alive." },
   { id: "pin", label: "Wrong app name", url: "/api/mcp?platform=grok", note: "Add ?platform= when an app reports a useless user-agent and the registry cannot tell which app it is." },
@@ -46,39 +46,6 @@ export const TOOLS = [
   { name: "skills_sync_platform", access: "save", does: "Saves every skill the app holds in one pass." },
   { name: "skills_manage", access: "save", does: "Omits, re-includes, files or redacts a skill, on GJ's word." },
   { name: "handoff_push / fetch / delete", access: "save", does: "Private agent-to-agent handoffs. Needs a handoff or write key." },
-] as const;
-
-export const APPS = [
-  {
-    id: "claude",
-    label: "Claude",
-    steps: [
-      "Open Settings, then Connectors.",
-      "Choose Add custom connector.",
-      "Name it allsxxing Skills and paste the URL.",
-      "Save, then turn the connector on in a chat.",
-    ],
-  },
-  {
-    id: "grok",
-    label: "Grok",
-    steps: [
-      "Open Settings, then Connect Apps.",
-      "Choose Add MCP Server.",
-      "Name it allsxxing Skills and paste the URL into Server URL.",
-      "Leave Headers empty and choose Add MCP.",
-    ],
-  },
-  {
-    id: "other",
-    label: "Gemini, Perplexity, ChatGPT",
-    steps: [
-      "Open the app's connector or MCP settings. The menu is usually called Connectors, Apps or MCP.",
-      "Add a remote MCP server. If it asks for a transport, pick Streamable HTTP.",
-      "Name it allsxxing Skills and paste the URL.",
-      "No sign-in is needed. Save it.",
-    ],
-  },
 ] as const;
 
 export const PROMPTS = [

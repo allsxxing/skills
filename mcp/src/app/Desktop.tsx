@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { siGiphy, siGithub, siInstagram, siX } from "simple-icons";
-import { APPS, CONTACT, ENDPOINTS, HEALTH_URL, MCP_URL, PROMPTS_MENU, PROMPTS, REPO_URL, SOCIALS, TOOLS } from "@/lib/site";
+import { CONTACT, ENDPOINTS, HEALTH_URL, PROMPTS_MENU, PROMPTS, REPO_URL, SOCIALS, TOOLS } from "@/lib/site";
+import { AGENTS, GROKBOTS_URL, KEY_EMAIL, KEY_HEADER, KEYED_SKILLS, KEYED_URL, REFERRALS, type Referral } from "@/lib/connect";
+import { HANDOFF_TOOLS, WRITE_TOOLS } from "@/lib/agent";
 
 export interface SkillRow {
   name: string;
@@ -78,6 +80,72 @@ function DeskIcon({ id }: { id: WinId }) {
   );
 }
 
+/** GJ's Grok Bot directory profile, drawn in the same pixel style as the window icons. */
+function GrokBotsIcon() {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "miter" as const };
+  return (
+    <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+      <path d="M22 4v6" {...common} />
+      <rect x="19" y="2" width="6" height="4" fill="var(--bolt)" stroke="currentColor" strokeWidth="2" />
+      <rect x="8" y="10" width="28" height="22" {...common} />
+      <path d="M4 17v8M40 17v8" {...common} />
+      <rect x="13" y="16" width="6" height="6" fill="currentColor" />
+      <rect x="25" y="16" width="6" height="6" fill="var(--bolt)" stroke="currentColor" strokeWidth="2" />
+      <path d="M15 27h14" {...common} />
+      <path d="M14 32v6h16v-6" {...common} />
+    </svg>
+  );
+}
+
+/** Original pixel avatars for the referral badges. Not the companies' logos. */
+function AgentAvatar({ id }: { id: Referral["avatar"] }) {
+  return (
+    <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" className={`avatar av-${id}`}>
+      <rect x="1" y="1" width="30" height="30" fill="var(--av)" stroke="currentColor" strokeWidth="2" />
+      {id === "grok-bot" ? (
+        <>
+          <rect x="15" y="4" width="2" height="4" fill="currentColor" />
+          <rect x="8" y="8" width="16" height="13" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
+          <rect x="11" y="12" width="3" height="3" fill="currentColor" />
+          <rect x="18" y="12" width="3" height="3" fill="currentColor" />
+          <rect x="12" y="17" width="8" height="2" fill="currentColor" />
+          <rect x="10" y="23" width="12" height="5" fill="currentColor" />
+        </>
+      ) : (
+        <>
+          <rect x="14" y="5" width="4" height="22" fill="currentColor" />
+          <rect x="5" y="14" width="22" height="4" fill="currentColor" />
+          <rect x="11" y="11" width="10" height="10" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
+          <rect x="14" y="14" width="4" height="4" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ReferralBadge({ r }: { r: Referral }) {
+  return (
+    <div className="referral">
+      <AgentAvatar id={r.avatar} />
+      <div>
+        <a href={r.href} target="_blank" rel="noreferrer">
+          {r.cta}
+        </a>
+        {r.code && (
+          <span className="refcode">
+            Code <code>{r.code}</code> <CopyButton text={r.code} />
+          </span>
+        )}
+        {r.extra && (
+          <a className="refextra" href={r.extra.href} target="_blank" rel="noreferrer">
+            {r.extra.label}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);
   return (
@@ -132,7 +200,7 @@ export default function Desktop({
   const [only, setOnly] = useState<string | null>(null);
   const [open, setOpen] = useState<WinId[]>([]);
   const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({});
-  const [app, setApp] = useState<string>(APPS[0].id);
+  const [app, setApp] = useState<string>(AGENTS[0].id);
 
   const show = useCallback((id: WinId) => setOpen((o) => [...o.filter((w) => w !== id), id]), []);
   const close = useCallback((id: WinId) => setOpen((o) => o.filter((w) => w !== id)), []);
@@ -171,36 +239,87 @@ export default function Desktop({
   };
 
   const behind = skills.reduce((n, s) => n + Object.values(s.platforms).filter((p) => p.state !== "current").length, 0);
-  const steps = APPS.find((a) => a.id === app)!.steps;
+  const agent = AGENTS.find((a) => a.id === app)!;
   const shown = only === null ? skills : skills.filter((s) => s.builtFor === only);
 
   const body: Record<WinId, React.ReactNode> = {
     connect: (
       <>
-        <p>Paste this address into any AI app that accepts a custom MCP connector. No sign-in.</p>
-        <div className="urlrow">
-          <input readOnly value={MCP_URL} aria-label="Connector URL" onFocus={(e) => e.currentTarget.select()} />
-          <CopyButton text={MCP_URL} label="Copy URL" />
-        </div>
-        <div className="tabs" role="tablist" aria-label="App">
-          {APPS.map((a) => (
+        <p>Pick your agent, then paste its address into a custom MCP connector. Reading needs no sign-in and no key.</p>
+        <div className="tabs" role="tablist" aria-label="Agent">
+          {AGENTS.map((a) => (
             <button key={a.id} role="tab" aria-selected={app === a.id} className={app === a.id ? "tab on" : "tab"} onClick={() => setApp(a.id)}>
               {a.label}
             </button>
           ))}
         </div>
         <ol className="steps">
-          {steps.map((s) => (
+          {agent.steps.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ol>
+        <div className="urlrow">
+          <input readOnly value={agent.url} aria-label={`${agent.label} connector address`} onFocus={(e) => e.currentTarget.select()} />
+          <CopyButton text={agent.url} label="Copy URL" />
+        </div>
+        <p className="note">
+          <b>With a key:</b> {agent.key} <code>{agent.keyedUrl}</code>
+        </p>
+        {agent.note && <p className="note">{agent.note}</p>}
         <p className="note">
           To check it worked, ask the app: <b>Run skills_whoami.</b>
         </p>
+        {agent.referral && <ReferralBadge r={agent.referral} />}
+
+        <h3>Keys: what each tier unlocks</h3>
+        <ul className="tiers">
+          <li>
+            <span className="tier t-read">Read</span>
+            <p>No key. Every skill and every read tool, in any app. This is the plain address.</p>
+          </li>
+          <li>
+            <span className="tier t-handoff">Handoff</span>
+            <p>
+              Adds <code>{HANDOFF_TOOLS.join(", ")}</code>: GJ&apos;s private super brain for agent-to-agent handoffs. Cannot change the
+              registry.
+            </p>
+          </li>
+          <li>
+            <span className="tier t-write">Write</span>
+            <p>
+              Adds <code>{WRITE_TOOLS.join(", ")}</code> plus the handoff tools: save skills back and manage them. Saves still wait for
+              GJ&apos;s yes.
+            </p>
+          </li>
+        </ul>
+        <p className="note">Add a key one of two ways. Swap &lt;key&gt; for the key GJ gave that app.</p>
+        <div className="urlrow">
+          <input readOnly value={KEYED_URL} aria-label="Key-in-path address template" onFocus={(e) => e.currentTarget.select()} />
+          <CopyButton text={KEYED_URL} label="Copy" />
+        </div>
         <p className="note">
-          The address above can read the registry. Saving skills back needs a private write key added to the end as{" "}
-          <code>?key=…</code>. Keep that version of the address to yourself.
+          Key in the path works in every app. If the app has a header field, <code>{KEY_HEADER}</code> is safer: the key stays hidden.
+          Muse, Dots and ChatGPT keep their <code>?platform=</code> on the end.
         </p>
+        <p className="note">
+          To check the tier, reconnect and ask the app to list its tools. <code>handoff_push</code> means the handoff key works.{" "}
+          <code>skills_submit</code> means the write key works. Neither means the key is wrong.
+        </p>
+        <p className="note">
+          Only GJ issues keys, one per app. Ask at <a href={`mailto:${KEY_EMAIL}`}>{KEY_EMAIL}</a>. Never paste a key into a chat, a
+          skill or a screenshot.
+        </p>
+
+        <h3>Skills that need a key</h3>
+        <ul className="tools">
+          {KEYED_SKILLS.map((k) => (
+            <li key={k.name}>
+              <code>{k.name}</code>
+              <span className={k.tier === "write" ? "tag save" : "tag hand"}>{k.tier} key</span>
+              <p>{k.does}</p>
+            </li>
+          ))}
+        </ul>
 
         <h3>Once connected, the app shows these commands</h3>
         <ul className="tools">
@@ -369,7 +488,27 @@ export default function Desktop({
               </a>
             </li>
           ))}
+          <li>
+            <a href={GROKBOTS_URL} target="_blank" rel="noreferrer me">
+              <svg viewBox="0 0 44 44" width="26" height="26" aria-hidden="true">
+                <rect x="8" y="10" width="28" height="22" fill="none" stroke="currentColor" strokeWidth="3" />
+                <rect x="13" y="16" width="6" height="6" fill="currentColor" />
+                <rect x="25" y="16" width="6" height="6" fill="currentColor" />
+                <path d="M22 4v6M15 27h14" stroke="currentColor" strokeWidth="3" />
+              </svg>
+              <span>
+                <b>GrokBots</b>
+                ALLSXXING
+              </span>
+            </a>
+          </li>
         </ul>
+        <h3>Invites</h3>
+        <div className="invites">
+          {Object.values(REFERRALS).map((r) => (
+            <ReferralBadge key={r.agent} r={r} />
+          ))}
+        </div>
       </>
     ),
   };
@@ -424,6 +563,12 @@ export default function Desktop({
               </button>
             </li>
           ))}
+          <li>
+            <a href={GROKBOTS_URL} target="_blank" rel="noreferrer me" aria-label="GrokBots: GJ's Grok Bot directory profile">
+              <GrokBotsIcon />
+              <span>GrokBots</span>
+            </a>
+          </li>
         </ul>
 
         <img className="sticker" src="/brand/htown.gif" alt="HTOWN spray sticker" width={400} height={400} loading="lazy" />
