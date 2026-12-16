@@ -19,7 +19,17 @@ import {
   registerWriteTools,
 } from "@/tools";
 
-const SERVER = { name: "allsxxing-skills", version: "1.3.0" };
+import { LISTING } from "@/lib/listing";
+
+// serverInfo is what every MCP client reads on connect. Listing copy lives in lib/listing.ts.
+const SERVER = {
+  name: "allsxxing-skills",
+  title: LISTING.title,
+  version: "1.4.0",
+  description: LISTING.short,
+  websiteUrl: LISTING.website,
+  icons: [{ src: LISTING.icon, mimeType: "image/gif", sizes: ["any"] }],
+};
 const CONFIG = { basePath: "/api", maxDuration: 60, verboseLogs: process.env.NODE_ENV !== "production" };
 const CAPS = { capabilities: { tools: {}, prompts: {} } };
 

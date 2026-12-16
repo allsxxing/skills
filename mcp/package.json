@@ -1,8 +1,8 @@
 {
   "name": "allsxxing-skills-mcp",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "private": true,
-  "description": "ALL SEEING EYES skill registry served as a remote MCP server: every skill, every AI platform, one source of truth.",
+  "description": "⚡@allsxxing (Skills): the ALL SEEING EYES skill registry. One source of truth for every skill @allsxxing runs across Grok Bot, Gemini Agents, Muse, Dots, Claude and more.",
   "scripts": {
     "prebuild": "node scripts/bundle-registry.mjs",
     "build": "next build",

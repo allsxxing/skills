@@ -1,10 +1,11 @@
 import "./globals.css";
+import { LISTING } from "@/lib/listing";
 
 export const metadata = {
-  title: "allsxxing Skills MCP",
-  description:
-    "One registry for every skill @allsxxing runs across Claude, Grok, Gemini, Perplexity and ChatGPT. Connect an app in a minute.",
+  title: LISTING.title,
+  description: LISTING.short,
   icons: { icon: "/brand/xx-circle.gif" },
+  openGraph: { title: LISTING.title, description: LISTING.short, images: [LISTING.icon] },
 };
 
 export const viewport = { width: "device-width", initialScale: 1 };

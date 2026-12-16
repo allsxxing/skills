@@ -11,6 +11,43 @@ takes new ones back.
 | Server health | https://skills.allsxxing.com/api/health |
 | How the registry works | [`registry/README.md`](./registry/README.md) |
 
+## Listing copy
+
+Use this when submitting the server to Grok Bot, Gemini Agents, Muse, Dots or any MCP marketplace.
+The title, short description and icon are also served by the server itself in `serverInfo` and its
+instructions (source: [`mcp/src/lib/listing.ts`](./mcp/src/lib/listing.ts)).
+
+| | |
+| --- | --- |
+| Title | ⚡@allsxxing (Skills) |
+| Icon | https://skills.allsxxing.com/brand/xx-circle.gif |
+| Server URL | https://skills.allsxxing.com/api/mcp |
+
+**Short description**
+
+The ALL SEEING EYES skill registry. One source of truth for every skill @allsxxing runs across Grok Bot, Gemini Agents, Muse, Dots, Claude and more.
+
+**Full description**
+
+⚡@allsxxing (Skills) is the skill registry behind ALL SEEING EYES (@allsxxingeyes), the creative studio of GJ Bordallo (@allsxxing). It is the single source of truth for every skill, protocol, Gem, Project, GPT and Space he runs across Claude, Grok, Gemini, Perplexity and ChatGPT.
+
+Built for the new wave of personal agents. Grok Bot, Agents (Gemini), Muse, Dots and any MCP client connect in a minute, onboard themselves and set their own weekly sync. Every agent runs the same playbook, in its own format.
+
+What it does:
+
+- Self-onboarding: each agent learns what it is, what the registry holds and what it's missing
+- Weekly auto-sync: every connected agent schedules its own check-in and pulls what changed
+- 34 skills grouped by use case: VFX and GIFs, AI prompt architecture, brand, Dos Más, FantasyX, Grok Bot and more
+- Drift dashboard: see which agents are current and which are behind
+- Skill porting: rewrite any skill in the connecting app's native format
+- Private by design: personal and retired skills are redacted and never served
+
+Tools: `skills_onboard`, `skills_list`, `skills_get`, `skills_status`, `skills_checkin`, `skills_port_task`
+
+ALL SEEING. ALL SYNCED.
+
+The skill count (34) is from the Dec 15, 2026 registry build. Live count: `skills_status` or [`registry/STATUS.md`](./registry/STATUS.md).
+
 ## 1. Connect the app
 
 Add a custom connector (sometimes called an MCP server) in the app, and paste one of these URLs.
