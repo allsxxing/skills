@@ -203,3 +203,7 @@ td:first-child { font-family: var(--mono); }
   .foot { animation: none; }
   .eye i { transition: none; }
 }
+
+/* visually hidden, still read by screen readers and HTML-to-text agents */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }

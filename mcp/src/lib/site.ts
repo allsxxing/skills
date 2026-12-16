@@ -21,6 +21,7 @@ export const ENDPOINTS = [
   { id: "main", label: "Any app", url: "/api/mcp", note: "The normal URL. Add ?key=… to the end to let the app save skills back." },
   { id: "path", label: "Key in the path", url: "/api/mcp/k/<key>", note: "Same server, for apps that drop or mangle a ?key= query string when saving a URL." },
   { id: "chatgpt", label: "ChatGPT", url: "/api/chatgpt", note: "Adds the search and fetch tools ChatGPT connectors look for." },
+  { id: "agents", label: "For AI agents", url: "/llms.txt", note: "Plain-text connect guide and key instructions. The server card is at /.well-known/mcp.json." },
   { id: "health", label: "Health check", url: "/api/health", note: "Open it in a browser to see whether the server and registry are alive." },
   { id: "pin", label: "Wrong app name", url: "/api/mcp?platform=grok", note: "Add ?platform= when an app reports a useless user-agent and the registry cannot tell which app it is." },
 ] as const;
@@ -40,8 +41,11 @@ export const TOOLS = [
   { name: "skills_port_task", access: "read", does: "Hands the app a ready brief for rewriting a skill in its own format." },
   { name: "skills_whoami", access: "read", does: "Tells the app which platform it is and what it is missing." },
   { name: "skills_onboard", access: "read", does: "First-run routine: greets you, reports what this app is missing, hands over the sync steps." },
+  { name: "skills_checkin", access: "read", does: "Weekly check-in: what changed since this app last synced, and what to delete." },
   { name: "skills_submit", access: "save", does: "Saves a new or updated skill from the app back to the registry." },
   { name: "skills_sync_platform", access: "save", does: "Saves every skill the app holds in one pass." },
+  { name: "skills_manage", access: "save", does: "Omits, re-includes, files or redacts a skill, on GJ's word." },
+  { name: "handoff_push / fetch / delete", access: "save", does: "Private agent-to-agent handoffs. Needs a handoff or write key." },
 ] as const;
 
 export const APPS = [

@@ -91,7 +91,7 @@ If an app refuses to connect, open the [health endpoint](https://skills.allsxxin
 <details>
 <summary><strong>Authentication and saving skills</strong></summary>
 
-Reading is open. Saving needs a write key, supplied by the connector owner.
+Reading is open. Saving needs a write key and handoffs need a handoff or write key. GJ issues both; see [mcp/KEYS.md](mcp/KEYS.md).
 
 Preferred: send the key as an `Authorization: Bearer <key>` request header. `X-Skills-Key: <key>` and `X-API-Key: <key>` also work for connector UIs that reserve the Authorization field.
 
@@ -100,6 +100,19 @@ Never put a real write key in a public README, issue, screenshot, or shared conn
 OAuth is not implemented, so clients correctly detect **No sign-in** for read access.
 
 </details>
+
+### For AI agents
+
+Give an agent only `https://skills.allsxxing.com/` and it can find everything:
+
+| URL | What it returns |
+| --- | --- |
+| [`/llms.txt`](https://skills.allsxxing.com/llms.txt) | Plain-text connect guide, tool tiers and key instructions |
+| [`/.well-known/mcp.json`](https://skills.allsxxing.com/.well-known/mcp.json) | MCP server card (JSON). Also at `/.well-known/mcp` and `/.well-known/mcp/server-card.json` |
+| `GET /api/mcp` | The same guide when opened without `Accept: text/event-stream` (JSON with `?format=json`) |
+| `/` | A hidden "For AI agents" block plus the card as `<script id="mcp-server-card">`, and `Link: rel="describedby"` headers |
+
+Keys: reading needs none. A handoff key unlocks `handoff_*`; a write key also unlocks `skills_submit`, `skills_sync_platform` and `skills_manage`. Only GJ issues keys. Agents ask him, or email connect@allsxxing.com. Issuing and revoking: [mcp/KEYS.md](mcp/KEYS.md).
 
 ### First run
 
@@ -119,8 +132,10 @@ Most apps read the server instructions and start onboarding themselves. If yours
 | `skills_status` | What is behind, missing, or waiting to land |
 | `skills_checkin` | Record an agent check-in and pull changes |
 | `skills_port_task` | Rewrite a skill in the connecting app's native format |
-| `skills_submit` | Save a new or edited skill back to the registry |
-| `skills_sync_platform` | Push every skill an app holds into the registry |
+| `skills_submit` | Save a new or edited skill back to the registry (write key) |
+| `skills_sync_platform` | Push every skill an app holds into the registry (write key) |
+| `skills_manage` | Omit, re-include, file or redact a skill (write key) |
+| `handoff_push`, `handoff_fetch`, `handoff_delete` | Private agent-to-agent handoffs (handoff or write key) |
 
 Apps that support MCP prompts also get slash commands: `/skills-onboard`, `/skills-status`, `/skills-sync`, `/skills-get`, and `/skills-port`.
 
