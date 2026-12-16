@@ -201,7 +201,9 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const note = `${s.name} has no ${spec(caller).label} copy yet. Serving the ${spec(from).label} copy v${version}. ${head}`;
       if (raw || !needsAdaptation(s, caller, from)) {
         const why = raw ? "Raw files, no adaptation." : s.adapt === false ? "Auto-adaptation is off for this skill." : "Runs as-is on your platform.";
-        return text(`${note} ${why} For a permanent ${spec(caller).label} copy, call skills_port_task.\n\n${renderFiles(files)}`);
+        return text(
+          `${note} ${why} For a permanent ${spec(caller).label} copy, call skills_port_task, write the port, and save it with skills_submit.\n\n${renderFiles(files)}`,
+        );
       }
       return text(`${note}\n\n${adaptationPreamble(s.name, from, caller)}\n\n${renderFiles(files)}`);
     },
@@ -646,6 +648,8 @@ export function registerWriteTools(server: McpServer): void {
         return fail("Pass platform, compatible_with or adapt.");
       if (args.action === "optimize" && args.platform && !isValidName(slugify(args.platform)))
         return fail(`Invalid platform "${args.platform}".`);
+      const badCompat = (args.compatible_with ?? []).filter((p) => !isValidName(slugify(p)));
+      if (args.action === "optimize" && badCompat.length) return fail(`Invalid platform in compatible_with: ${badCompat.join(", ")}.`);
       if (args.action === "redact" && args.confirm !== `redact ${name}`)
         return fail(`Redacting deletes ${name} from main. Ask GJ, then pass confirm "redact ${name}".`);
       const op = {
@@ -653,7 +657,7 @@ export function registerWriteTools(server: McpServer): void {
         skill: name,
         ...(args.category ? { category: slugify(args.category) } : {}),
         ...(args.action === "optimize" && args.platform ? { platform: slugify(args.platform) } : {}),
-        ...(args.action === "optimize" && args.compatible_with ? { compatible_with: args.compatible_with.map(slugify).filter(isValidName) } : {}),
+        ...(args.action === "optimize" && args.compatible_with ? { compatible_with: args.compatible_with.map(slugify) } : {}),
         ...(args.action === "optimize" && args.adapt ? { adapt: args.adapt } : {}),
         ...(args.note ? { note: args.note } : {}),
         ...(args.confirm ? { confirm: args.confirm } : {}),

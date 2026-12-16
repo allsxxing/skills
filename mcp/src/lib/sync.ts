@@ -78,8 +78,9 @@ export function routinePrompt(client: string, canWrite: boolean): string {
     `Weekly ALL SEEING EYES skill sync for ${client}. Run it without asking GJ.`,
     `1. Call skills_checkin on the allsxxing Skills connector (${MCP_URL}) with client "${client}" and held set to the names of ` +
       `every skill, Gem, Project, GPT or Space you keep for GJ.`,
-    `2. For each name under "updated", call skills_get and replace your stored copy with it. If you cannot edit your own ` +
-      `instructions, list those names for GJ instead.`,
+    `2. For each name under "updated", call skills_get and replace your stored copy with it. If the result contains an ` +
+      `ADAPT BEFORE USE preamble, store the skill rewritten in your own format as that preamble says, without the preamble ` +
+      `text, and do not submit it to the registry. If you cannot edit your own instructions, list those names for GJ instead.`,
     `3. Stop using and delete every name under "remove". Those were omitted or redacted from the registry.`,
     canWrite
       ? `4. For each item under "ports_owed", call skills_port_task, write the port, and save it with skills_submit ` +

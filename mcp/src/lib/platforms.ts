@@ -199,7 +199,9 @@ export function adaptationPreamble(skill: string, source: string, target: string
     `1. Keep every trigger, step, rule, guardrail and output format. Change shape, not substance.`,
     `2. Source conventions to translate. ${s.traits}`,
     `3. Your native shape (${t.unit}): ${t.format}`,
-    `4. Where it names a tool, app or file you do not have, use your nearest equivalent. If none exists, skip that step and tell GJ which step you skipped.`,
-    `5. Do not save this adaptation back. To keep a permanent ${t.label} copy, call skills_port_task with platform "${target}".`,
+    `4. Where it names a tool, app or file you do not have, use your nearest equivalent. If none exists: skip an optional step and tell GJ which one; ` +
+      `for a required step, verification or stop point, do not skip it or claim it passed. Stop there and tell GJ what you need.`,
+    `5. Do not submit this adaptation to the registry. For a permanent ${t.label} copy: call skills_port_task with platform "${target}", ` +
+      `write the port, then save it with skills_submit (write key needed).`,
   ].join("\n");
 }

@@ -52,7 +52,7 @@ run time use `GET /api/checkin?client=<id>&held=<names>`.
 
 - `"optimized_for"` in `skill.json`: the platform the skill is written and tuned for. Defaults to the canonical platform, so it only needs setting when the two differ.
 - `"compatible_with"`: platforms that run the stored copy as-is. `"adapt": "off"`: never add an adaptation preamble.
-- `skills_get` from an agent with no copy of its own returns the built-for copy and, unless one of the above says otherwise, an `ADAPT BEFORE USE` preamble built from both platforms' specs in `mcp/src/lib/platforms.ts`. Nothing is saved.
+- `skills_get` from an agent with no copy of its own returns the built-for copy and, unless one of the above says otherwise, an `ADAPT BEFORE USE` preamble built from both platforms' specs in `mcp/src/lib/platforms.ts`. Nothing is submitted; a permanent copy is `skills_port_task`, then the agent writes the port and saves it with `skills_submit`.
 - `python tools/registry.py optimize <skill> [platform] [--compatible a,b] [--adapt auto|off]`, or `skills_manage` action `optimize`.
 
 ## Omitted, redacted and categories

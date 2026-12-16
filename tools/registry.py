@@ -205,6 +205,8 @@ def last_updated(data):
     dates.append(data.get("canonical", {}).get("updated"))
     # A re-include must read as a change, or apps that deleted the skill never pull it back.
     dates.append(data.get("sync_changed"))
+    # So must a change to optimized_for, compatible_with or adapt, or check-ins miss it.
+    dates.append(data.get("meta_changed"))
     return max(d for d in dates if d) if any(dates) else None
 
 
@@ -504,6 +506,7 @@ def set_optimized(skill, platform, compatible=None, adapt=None):
             d["adapt"] = "off"
         else:
             d.pop("adapt", None)
+    d["meta_changed"] = today()
     save(sd, d)
     m = adapt_meta(d)
     extra = f", runs as-is on {', '.join(m['compatible_with'])}" if m["compatible_with"] else ""

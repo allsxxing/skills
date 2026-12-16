@@ -128,7 +128,8 @@ export default function Desktop({
   live: boolean;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("platform");
-  const [only, setOnly] = useState<string>("all");
+  // null is the synthetic "All" tab, so no platform id can collide with it.
+  const [only, setOnly] = useState<string | null>(null);
   const [open, setOpen] = useState<WinId[]>([]);
   const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({});
   const [app, setApp] = useState<string>(APPS[0].id);
@@ -171,7 +172,7 @@ export default function Desktop({
 
   const behind = skills.reduce((n, s) => n + Object.values(s.platforms).filter((p) => p.state !== "current").length, 0);
   const steps = APPS.find((a) => a.id === app)!.steps;
-  const shown = only === "all" ? skills : skills.filter((s) => s.builtFor === only);
+  const shown = only === null ? skills : skills.filter((s) => s.builtFor === only);
 
   const body: Record<WinId, React.ReactNode> = {
     connect: (
@@ -247,11 +248,17 @@ export default function Desktop({
           built for. Any connected agent can still use it: the server adapts it to the agent that fetches it.
         </p>
         <div className="tabs" role="tablist" aria-label="Built for">
-          {["all", ...builtFor].map((p) => {
-            const n = p === "all" ? skills.length : skills.filter((s) => s.builtFor === p).length;
+          {[null, ...builtFor].map((p) => {
+            const n = p === null ? skills.length : skills.filter((s) => s.builtFor === p).length;
             return (
-              <button key={p} role="tab" aria-selected={only === p} className={only === p ? "tab on" : "tab"} onClick={() => setOnly(p)}>
-                {p === "all" ? "All" : labels[p] ?? p} {n}
+              <button
+                key={p ?? "__all__"}
+                role="tab"
+                aria-selected={only === p}
+                className={only === p ? "tab on" : "tab"}
+                onClick={() => setOnly(p)}
+              >
+                {p === null ? "All" : labels[p] ?? p} {n}
               </button>
             );
           })}

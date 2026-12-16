@@ -102,7 +102,8 @@ export function optimizedFor(s: SkillRecord): string | null {
 /** Whether an agent on `target` should get an adaptation preamble with this skill's files. */
 export function needsAdaptation(s: SkillRecord, target: string | undefined, servedFrom: string): boolean {
   if (!target || s.adapt === false) return false;
-  if (target === servedFrom || target === optimizedFor(s)) return false;
+  // Decide on the files actually served: a skill optimized for the caller may still only have another platform's copy.
+  if (target === servedFrom) return false;
   return !(s.compatible_with ?? []).includes(target);
 }
 
