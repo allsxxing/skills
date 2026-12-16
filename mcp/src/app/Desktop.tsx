@@ -201,6 +201,7 @@ export default function Desktop({
   const [open, setOpen] = useState<WinId[]>([]);
   const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({});
   const [app, setApp] = useState<string>(AGENTS[0].id);
+  const [plus, setPlus] = useState<string>(AGENTS.find((a) => a.group)!.id);
 
   const show = useCallback((id: WinId) => setOpen((o) => [...o.filter((w) => w !== id), id]), []);
   const close = useCallback((id: WinId) => setOpen((o) => o.filter((w) => w !== id)), []);
@@ -239,7 +240,7 @@ export default function Desktop({
   };
 
   const behind = skills.reduce((n, s) => n + Object.values(s.platforms).filter((p) => p.state !== "current").length, 0);
-  const agent = AGENTS.find((a) => a.id === app)!;
+  const agent = AGENTS.find((a) => a.id === (app === "ai-plus" ? plus : app))!;
   const shown = only === null ? skills : skills.filter((s) => s.builtFor === only);
 
   const body: Record<WinId, React.ReactNode> = {
@@ -247,12 +248,21 @@ export default function Desktop({
       <>
         <p>Pick your agent, then paste its address into a custom MCP connector. Reading needs no sign-in and no key.</p>
         <div className="tabs" role="tablist" aria-label="Agent">
-          {AGENTS.map((a) => (
+          {[...AGENTS.filter((a) => !a.group), { id: "ai-plus", label: "AI+" }].map((a) => (
             <button key={a.id} role="tab" aria-selected={app === a.id} className={app === a.id ? "tab on" : "tab"} onClick={() => setApp(a.id)}>
               {a.label}
             </button>
           ))}
         </div>
+        {app === "ai-plus" && (
+          <div className="tabs sub" role="tablist" aria-label="More agents">
+            {AGENTS.filter((a) => a.group).map((a) => (
+              <button key={a.id} role="tab" aria-selected={plus === a.id} className={plus === a.id ? "tab on" : "tab"} onClick={() => setPlus(a.id)}>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
         <ol className="steps">
           {agent.steps.map((s) => (
             <li key={s}>{s}</li>
