@@ -57,6 +57,8 @@ export interface AgentConnect {
   key: string;
   note?: string;
   referral?: Referral;
+  /** Listed under the AI+ tab instead of as its own top tab. */
+  group?: "ai-plus";
 }
 
 const GENERIC = (name: string) =>
@@ -85,7 +87,7 @@ export const AGENTS: readonly AgentConnect[] = [
   },
   {
     id: "grok",
-    label: "Grok / Grok Bot",
+    label: "Grok",
     steps: [
       "Open Settings, then Connect Apps.",
       "Choose Add MCP Server.",
@@ -96,7 +98,6 @@ export const AGENTS: readonly AgentConnect[] = [
     keyedUrl: KEYED_URL,
     key: `Add the header ${KEY_HEADER} under Headers, or paste the key-in-path address.`,
     note: "Grok and Grok Bot share this one connector. Do not add a second one for Grok Bot.",
-    referral: REFERRALS["grok-bot"],
   },
   {
     id: "gemini",
@@ -131,8 +132,47 @@ export const AGENTS: readonly AgentConnect[] = [
     referral: REFERRALS.muse,
   },
   {
+    id: "duet",
+    label: "Duet",
+    group: "ai-plus",
+    steps: [
+      "In Claude Duet, open Settings, then Plugins (some versions say Connections).",
+      "Choose Add custom connector at the bottom.",
+      "Name it allsxxing Skills and paste the address below. No sign-in.",
+      "On a work account, an owner may need to add it, in the Mac app or on the web.",
+    ],
+    url: MCP,
+    keyedUrl: KEYED_URL,
+    key: "Paste the key-in-path address instead of the plain one.",
+  },
+  {
+    id: "grok-bot",
+    label: "Grok Bot",
+    group: "ai-plus",
+    steps: [
+      "Grok Bot uses the Grok connector. Add it once on the Grok tab: Settings, then Connect Apps, then Add MCP Server.",
+      "Do not add a second connector for Grok Bot.",
+      "In Grok Bot, ask it to run skills_whoami to confirm it sees the registry.",
+    ],
+    url: MCP,
+    keyedUrl: KEYED_URL,
+    key: `Same key as Grok: the header ${KEY_HEADER}, or the key-in-path address.`,
+    referral: REFERRALS["grok-bot"],
+  },
+  {
+    id: "dots",
+    label: "Dots",
+    group: "ai-plus",
+    steps: GENERIC("Dots"),
+    url: `${MCP}?platform=dots`,
+    keyedUrl: `${KEYED_URL}?platform=dots`,
+    key: PATH_KEY,
+    note: "Keep ?platform=dots on the end so skills come adapted to Dots.",
+  },
+  {
     id: "perplexity",
     label: "Perplexity",
+    group: "ai-plus",
     steps: [
       "Open Plugins in the sidebar (or Customize, then Connectors).",
       "Choose Add custom, then Connector, then Add MCP connector, then Remote.",
@@ -142,15 +182,6 @@ export const AGENTS: readonly AgentConnect[] = [
     url: MCP,
     keyedUrl: KEYED_URL,
     key: "Paste the key-in-path address and keep Authentication on None.",
-  },
-  {
-    id: "dots",
-    label: "Dots",
-    steps: GENERIC("Dots"),
-    url: `${MCP}?platform=dots`,
-    keyedUrl: `${KEYED_URL}?platform=dots`,
-    key: PATH_KEY,
-    note: "Keep ?platform=dots on the end so skills come adapted to Dots.",
   },
 ];
 
