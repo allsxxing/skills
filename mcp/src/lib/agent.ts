@@ -7,6 +7,7 @@
 //   the landing page                   a server-rendered "For AI agents" block and the card as JSON
 // Keys: agents are told which tools need one and that only GJ issues them. Nothing here can create,
 // reveal or validate a key; keys live only as SHA-256 fingerprints on the server.
+import { AGENTS, KEYED_SKILLS, KEYED_URL } from "@/lib/connect";
 import { LISTING } from "@/lib/listing";
 
 export const BASE = LISTING.website;
@@ -88,6 +89,20 @@ export function agentGuide(): string {
     "",
     "Then send `notifications/initialized`, `tools/list`, and `tools/call`.",
     "",
+    "## Connect by app",
+    "",
+    "Same steps as the Connect window on the landing page. Each address works with no key; the keyed address adds a handoff or write key.",
+    "",
+    ...AGENTS.flatMap((a) => [
+      `### ${a.label}`,
+      "",
+      ...a.steps.map((st, i) => `${i + 1}. ${st}`),
+      "",
+      `- Address: ${a.url}`,
+      `- With a key: ${a.keyedUrl}. ${a.key}`,
+      ...(a.note ? [`- ${a.note}`] : []),
+      "",
+    ]),
     "## First run",
     "",
     "1. Call `skills_onboard`. It reports which app you are, what the registry holds, what you are missing, and the exact routine to follow.",
@@ -111,6 +126,10 @@ export function agentGuide(): string {
     `- Write key only: ${WRITE_TOOLS.map((t) => "`" + t + "`").join(", ")}`,
     "",
     "Key-gated tools do not appear in `tools/list` until a valid key is presented. That is how you tell which tier a connection has.",
+    "",
+    "Registry skills that need a key:",
+    "",
+    ...KEYED_SKILLS.map((k) => `- \`${k.name}\` (${k.tier} key): ${k.does}`),
     "",
     "## Keys",
     "",
@@ -188,8 +207,11 @@ export function serverCard(version: string) {
       first_call: "skills_onboard",
       guide: `${BASE}${GUIDE_PATH}`,
       health: `${BASE}/api/health`,
+      keyed_url_template: KEYED_URL,
+      apps: AGENTS.map((a) => ({ id: a.id, label: a.label, url: a.url, keyed_url: a.keyedUrl, steps: a.steps, key: a.key, note: a.note })),
     },
     tools: { no_key: READ_TOOLS, handoff_or_write_key: HANDOFF_TOOLS, write_key_only: WRITE_TOOLS },
+    keyed_skills: KEYED_SKILLS,
     keys: {
       issuer: "GJ Bordallo (@allsxxing). Keys are created by hand; agents cannot create, derive or recover one.",
       tiers: KEY_TIERS,
