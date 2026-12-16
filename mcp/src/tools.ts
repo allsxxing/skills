@@ -14,6 +14,7 @@ import {
   type Submission,
 } from "@/lib/queue";
 import { REPO, categoryLabel, findSkill, loadBundle, type SkillRecord } from "@/lib/registry";
+import { LISTING } from "@/lib/listing";
 import { syncs } from "@/lib/queue";
 import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
 import { handoffKeyValid } from "@/lib/queue";
@@ -853,7 +854,8 @@ export function registerHandoffTools(server: McpServer): void {
 }
 
 export const READ_INSTRUCTIONS =
-  "ALL SEEING EYES skill registry for GJ Bordallo (@allsxxing): the single source of truth for every skill, Gem, Project, custom GPT " +
+  `${LISTING.title}: ${LISTING.short}\n\n` +
+  "This is GJ Bordallo's (@allsxxing) skill registry: the single source of truth for every skill, protocol, Gem, Project, custom GPT " +
   "and Space he uses across Claude, Gemini, Grok, Grok Bot, ChatGPT, Perplexity and any other app he connects.\n\n" +
   "FIRST RUN: the first time you touch this server in a conversation, call skills_onboard before answering anything about skills, " +
   "syncing or setup. It tells you which app you are, what the registry holds, what this app is missing, and the exact greeting to " +

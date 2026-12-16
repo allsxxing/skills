@@ -28,7 +28,7 @@ export async function GET(): Promise<Response> {
 
   const body = {
     service: "allsxxing-skills",
-    version: "1.3.0",
+    version: "1.4.0",
     status: registry.ok && storage === "ready" ? "ok" : "degraded",
     checked_in_ms: Date.now() - started,
     registry,
