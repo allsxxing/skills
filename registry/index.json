@@ -860,49 +860,6 @@
     }
   },
   {
-    "name": "gemini-spark-instructions",
-    "summary": "Core personal instructions, priorities, and background context for GJ Bordallo (ALL SEEING EYES).",
-    "category": "personal",
-    "updated": "2026-12-13",
-    "canonical": {
-      "platform": "gemini",
-      "version": "1.0.0",
-      "updated": "2026-12-13"
-    },
-    "platforms": {
-      "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
-      },
-      "gemini": {
-        "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-12-13",
-        "synced_from": null
-      },
-      "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
-      },
-      "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
-      },
-      "grok-bot": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
-      }
-    }
-  },
-  {
     "name": "generate-fresh-ideas",
     "summary": "Turns existing content into 5 new creative concepts. Use when the user shares an article, post, quote, transcript or notes and asks to remix it, find new angles, repurpose it, spin it into something new, or get a contrarian take.",
     "category": "creative",

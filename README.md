@@ -37,7 +37,7 @@ What it does:
 
 - Self-onboarding: each agent learns what it is, what the registry holds and what it's missing
 - Weekly auto-sync: every connected agent schedules its own check-in and pulls what changed
-- 34 skills grouped by use case: VFX and GIFs, AI prompt architecture, brand, Dos Más, FantasyX, Grok Bot and more
+- 33 skills grouped by use case: VFX and GIFs, AI prompt architecture, brand, Dos Más, FantasyX, Grok Bot and more
 - Drift dashboard: see which agents are current and which are behind
 - Skill porting: rewrite any skill in the connecting app's native format
 - Private by design: personal and retired skills are redacted and never served
@@ -46,7 +46,7 @@ Tools: `skills_onboard`, `skills_list`, `skills_get`, `skills_status`, `skills_c
 
 ALL SEEING. ALL SYNCED.
 
-The skill count (34) is from the Dec 15, 2026 registry build. Live count: `skills_status` or [`registry/STATUS.md`](./registry/STATUS.md).
+The skill count (33) is from the Dec 16, 2026 registry build. Live count: `skills_status` or [`registry/STATUS.md`](./registry/STATUS.md).
 
 ## 1. Connect the app
 
