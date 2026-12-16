@@ -27,4 +27,9 @@ if (tier === "handoff") {
   console.log(`  insert into skills_private.write_keys (key_hash, label) values ('${hash}', '${label}');\n`);
   console.log("Live within 5 minutes (the server caches key checks), no redeploy needed.");
 }
-console.log("\nThen put the key in the app's connector as an Authorization: Bearer header. Do not paste it in chat.\n");
+console.log("\nThen put the key in the app's connector as an Authorization: Bearer header. Do not paste it in chat.");
+console.log(`Save the fingerprint with the app name. To revoke later: ${
+  tier === "handoff"
+    ? "remove it from SKILLS_KEY_HASHES and redeploy."
+    : `delete from skills_private.write_keys where key_hash = '${hash}';`
+}\n`);

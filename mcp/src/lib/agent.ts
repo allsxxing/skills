@@ -213,6 +213,7 @@ export function guideResponse(request: Request, version: string, extraHeaders: R
   const json = url.searchParams.get("format") === "json" || (accept.includes("application/json") && !accept.includes("text/html"));
   const headers = {
     "Cache-Control": "public, max-age=300",
+    Vary: "Accept",
     Link: `<${BASE}${GUIDE_PATH}>; rel="describedby"; type="text/markdown", <${BASE}${CARD_PATH}>; rel="describedby"; type="application/json"`,
     ...extraHeaders,
   };

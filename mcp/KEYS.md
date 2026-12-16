@@ -24,7 +24,9 @@ One key per app, so one can be revoked without breaking the rest.
 ## Revoke a key
 
 - Handoff: remove its fingerprint from `SKILLS_KEY_HASHES`, then redeploy.
-- Write: `delete from skills_private.write_keys where label = '<app>';` Takes effect within 5 minutes.
+- Write: `delete from skills_private.write_keys where key_hash = '<fingerprint>';` Takes effect within 5 minutes. Revoke by fingerprint, not label: labels are not unique.
+
+Keep each key's fingerprint (not the key) next to its app name so you can revoke it later. The fingerprint is safe to store; it cannot be turned back into the key.
 
 ## Requests from agents
 

@@ -13,8 +13,8 @@ export function AgentBlock() {
         application/json and Accept: application/json, text/event-stream. First call skills_onboard.
       </p>
       <p>
-        Full guide: <a href={GUIDE_PATH}>{LISTING.website + GUIDE_PATH}</a>. Server card (JSON):{" "}
-        <a href={CARD_PATH}>{LISTING.website + CARD_PATH}</a>.
+        Full guide: <a href={GUIDE_PATH} tabIndex={-1}>{LISTING.website + GUIDE_PATH}</a>. Server card (JSON):{" "}
+        <a href={CARD_PATH} tabIndex={-1}>{LISTING.website + CARD_PATH}</a>.
       </p>
       <p>
         Keys: reading needs none. A handoff key unlocks handoff_push, handoff_fetch and handoff_delete; a write key also unlocks
