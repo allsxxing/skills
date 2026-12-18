@@ -22,10 +22,11 @@
       "synced_from": "2.0.0"
     },
     "grok": {
-      "version": "1.0.1",
-      "updated": "2026-12-16",
-      "hash": "a426171c828b",
-      "entry": "PROJECT.md"
+      "version": "1.0.2",
+      "updated": "2026-12-18",
+      "hash": "1618db73c344",
+      "entry": "PROJECT.md",
+      "synced_from": "2.0.0"
     },
     "perplexity": {
       "version": "1.0.0",
@@ -43,6 +44,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-18",
+      "platform": "grok",
+      "note": "Ported from canonical claude v2.0.0"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-16",

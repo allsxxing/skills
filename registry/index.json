@@ -693,7 +693,7 @@
     "name": "dfs-protocol",
     "summary": "Unified DFS betting protocol for today's sports slate. Combines full /PARLAY and /PROPS workflows with live data verification, Universal +EV framework, and AGENTS.md table formats. Activate on /parlay, /props, parlay protocol, props protocol, today's props, DFS slate, player props, build a slip, or similar requests for +EV analysis and picks.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -704,16 +704,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -722,10 +722,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -739,7 +739,7 @@
     "name": "dos-mas-ai-agent",
     "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
     "category": "dos-mas",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -750,10 +750,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -762,22 +762,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -785,7 +785,7 @@
     "name": "dos-mas-all-purpose-ai-agent",
     "summary": "All-purpose agent for DOS MAS, a Houston East End hospitality and lifestyle brand (318 Sampson St). Use for DOS MAS brand voice, events, menus and cocktails, content and marketing, partnerships, growth and ops, or general assistance.",
     "category": "dos-mas",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -796,10 +796,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -808,22 +808,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -831,7 +831,7 @@
     "name": "fantasy-football-expert",
     "summary": "Fantasy football expert and workflow engine for Sleeper leagues. Use when managing Sleeper teams, running live draft war rooms, analyzing start/sit decisions, sizing FAAB bids, evaluating trades, refreshing connector syncs, or integrating data across Sleeper, FantasyX, Flaim, LeagueLoom, FantasyCalc and expert feeds.",
     "category": "fantasyx",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -842,10 +842,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -854,22 +854,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -877,7 +877,7 @@
     "name": "fantasyfootball",
     "summary": "Professional-grade fantasy football assistant across all of the user's leagues with the 2025 Unified Championship Blueprint as core doctrine. Use for draft prep, draft picks, roster strategy, waivers, trades, weekly start/sit and playoff planning.",
     "category": "fantasyx",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -888,10 +888,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -900,22 +900,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -923,7 +923,7 @@
     "name": "focus-my-energy",
     "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
     "category": "productivity",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -934,10 +934,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -946,22 +946,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -969,7 +969,7 @@
     "name": "generate-fresh-ideas",
     "summary": "Turns existing content into 5 new creative concepts. Use when the user shares an article, post, quote, transcript or notes and asks to remix it, find new angles, repurpose it, spin it into something new, or get a contrarian take.",
     "category": "creative",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -980,10 +980,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -992,22 +992,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1015,7 +1015,7 @@
     "name": "gifx",
     "summary": "⚡️(GIF)PT, the animated boomerang GIF engine created by @allsxxing, built with Python. Use when the user says ⚡️GIF NOW!, ⚡️QuickGIF! [AUTO MODE] or ⚡️QuickGIF! [Custom Settings], or asks for an animated GIF loop from image assets.",
     "category": "creative",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1026,10 +1026,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -1038,22 +1038,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1061,7 +1061,7 @@
     "name": "grok-bot-engineer",
     "summary": "Analyze xAI Grok Bot docs and Dr. Eggbot-style templates to engineer precise, production-ready Grok Bots. Use when designing a new bot, refining a bot description, converting docs into a bot profile, or when the user pastes bot guidelines and a purpose.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1072,16 +1072,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -1090,10 +1090,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1107,7 +1107,7 @@
     "name": "grok-bot-prep",
     "summary": "Extract and structure user memory, conversation context, and project history into a clean handoff package for the grok-bot-engineer skill. Use as preliminary prep before designing a new Grok Bot, when user requests context extraction, memory handoff, or bot prep workflow.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1118,16 +1118,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -1136,10 +1136,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1153,7 +1153,7 @@
     "name": "handoff-fetch",
     "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
     "category": "agent-ops",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1182,10 +1182,10 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
         "state": "current",
@@ -1199,7 +1199,7 @@
     "name": "handoff-push",
     "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
     "category": "agent-ops",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1228,10 +1228,10 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
         "state": "current",
@@ -1245,7 +1245,7 @@
     "name": "knowledge-base-generator",
     "summary": "Turns raw source files, links and documents into a master prompt and architecture for a self-updating Gemini Notebook knowledge base, with Firecrawl monitoring and Context7 lookups. Use when the user provides sources and wants a knowledge base, a Notebook prompt, or update routines.",
     "category": "knowledge",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1256,10 +1256,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -1268,22 +1268,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1291,7 +1291,7 @@
     "name": "league-tone",
     "summary": "Draft all Sleeper / 10 FOR $10 / FantasyX league communication in GJ Bordallo exact H-Town trill tone. Use for recruitment DMs, run-it-back messages, commissioner notes, announcements, dues reminders, X Champion posts, weekly recaps, chat templates, and any league manager outreach. Triggers on league DM, recruit message, commissioner note, league announcement, dues note, X crowning, preseason tease, or any request to write league-related communication.",
     "category": "fantasyx",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1314,10 +1314,10 @@
         "synced_from": "2.0.0"
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.1",
-        "updated": "2026-12-16",
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.2",
+        "updated": "2026-12-18",
+        "synced_from": "2.0.0"
       },
       "perplexity": {
         "state": "current",
@@ -1337,7 +1337,7 @@
     "name": "master-knowledge-agent",
     "summary": "Ingest links, documents, or guidelines (single or multi-source) to become a domain expert, master engineer, and dedicated knowledge base agent for the provided subject. Uses Firecrawl for web scraping and Context7 for technical/library documentation lookups, then outputs tailored next-step actions. Use when the user shares URLs, files, docs, or specs and asks to study, master, analyze, or become an expert on them.",
     "category": "knowledge",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1348,10 +1348,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -1360,16 +1360,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1383,7 +1383,7 @@
     "name": "match-my-writing-style",
     "summary": "Learns the user's voice from their real writing and applies it to every draft. Use on ANY writing request: emails, messages, posts, docs, memos, replies, summaries, announcements or any other written output.",
     "category": "productivity",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1394,10 +1394,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -1406,22 +1406,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1429,7 +1429,7 @@
     "name": "prep-for-meetings",
     "summary": "Produces a short, action-oriented meeting brief with context, goals and danger zones. Use when the user says prep me for a meeting, asks what to know before one, has a 1:1, board or investor meeting coming up, wants a brief, or needs a glance card.",
     "category": "productivity",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1440,10 +1440,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -1452,22 +1452,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1521,7 +1521,7 @@
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
     "category": "creative",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1544,10 +1544,10 @@
         "synced_from": "1.0.0"
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.1",
-        "updated": "2026-12-16",
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.2",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
         "state": "current",
@@ -1567,7 +1567,7 @@
     "name": "quota-guard",
     "summary": "Auto-switch Grok into lean lower-tier behavior when usage limits are approaching, hit, or the user wants to conserve the weekly pool. Triggers on usage limit, quota, weekly pool, approaching limit, limit exceeded, rate limited, conserve usage, lean mode, save tokens, drop to lower tier, switch to cheaper model, Mini mode, or any request to throttle compute until reset.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1578,10 +1578,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -1596,10 +1596,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1659,7 +1659,7 @@
     "name": "sleeper-draft-kit",
     "summary": "Prepare a personalized Sleeper fantasy football draft strategy and pick-ordered cheat sheet using live LeagueLoom league data plus consensus projections and ADP. Triggers on draft prep, draft strategy, draft cheat sheet, pre-draft plan, keepers and ADP, positional tiers for my league, my draft slot plan, or similar.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1670,16 +1670,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -1688,10 +1688,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1705,7 +1705,7 @@
     "name": "start-sit-lineup",
     "summary": "Recommend optimal start/sit lineups and moves across all user fantasy leagues using live LeagueLoom roster, injury, matchup, and projection data. Triggers on best lineup, start sit, who should I start, lineup recommendations, set my lineup, start/sit advice, optimal lineup, or similar. Always pull fresh LeagueLoom data. Never answer from memory.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1716,16 +1716,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -1734,10 +1734,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1751,7 +1751,7 @@
     "name": "trillipino",
     "summary": "Trillipino x Johnny Dang Production Architect: writes high-fidelity, motion-stable Veo 3 (FLOW) video prompts for Filipino trill culture concepts. Use when the user asks for a Veo 3 or FLOW prompt, a mascot and jewelry scene, a Jollibee scene, a slab scene, or gives a Scene ID such as COLLAB_002.",
     "category": "creative",
-    "updated": "2026-12-13",
+    "updated": "2026-12-18",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1762,10 +1762,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "gemini": {
         "state": "current",
@@ -1774,22 +1774,22 @@
         "synced_from": null
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-27",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.1"
       }
     }
   },
@@ -1797,7 +1797,7 @@
     "name": "weekly-fantasy-newsletter",
     "summary": "Write the user's weekly fantasy football newsletter from live LeagueLoom data across every team. Triggers on weekly newsletter, fantasy rundown, my week, league digest, weekly recap, or similar. Always pull fresh data via LeagueLoom tools. Never answer from memory or prior knowledge.",
     "category": "uncategorized",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1808,16 +1808,16 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
@@ -1826,10 +1826,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-18",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",

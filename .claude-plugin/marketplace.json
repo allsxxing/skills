@@ -89,6 +89,7 @@
         "./dist/claude/brainbooster",
         "./dist/claude/codespaces-optimizer",
         "./dist/claude/dfs-parlaypro",
+        "./dist/claude/dfs-protocol",
         "./dist/claude/dos-mas-ai-agent",
         "./dist/claude/dos-mas-all-purpose-ai-agent",
         "./dist/claude/fantasy-football-expert",
@@ -96,16 +97,23 @@
         "./dist/claude/focus-my-energy",
         "./dist/claude/generate-fresh-ideas",
         "./dist/claude/gifx",
+        "./dist/claude/grok-bot-engineer",
+        "./dist/claude/grok-bot-prep",
         "./dist/claude/handoff-fetch",
         "./dist/claude/handoff-push",
         "./dist/claude/knowledge-base-generator",
         "./dist/claude/league-tone",
+        "./dist/claude/master-knowledge-agent",
         "./dist/claude/match-my-writing-style",
         "./dist/claude/prep-for-meetings",
         "./dist/claude/promo-code-hunter",
         "./dist/claude/prompt-engineer",
+        "./dist/claude/quota-guard",
         "./dist/claude/skill-sync",
-        "./dist/claude/trillipino"
+        "./dist/claude/sleeper-draft-kit",
+        "./dist/claude/start-sit-lineup",
+        "./dist/claude/trillipino",
+        "./dist/claude/weekly-fantasy-newsletter"
       ]
     }
   ]

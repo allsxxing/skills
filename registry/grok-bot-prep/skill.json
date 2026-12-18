@@ -12,9 +12,48 @@
       "updated": "2026-12-16",
       "hash": "4e052d43c03a",
       "entry": "PROJECT.md"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-18",
+      "hash": "18c8cd2ecb8d",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-18",
+      "hash": "7686b1e2c439",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-12-18",
+      "hash": "7804e9308445",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "platform": "perplexity",
+      "note": "Ported from canonical grok v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "platform": "gemini",
+      "note": "Ported from canonical grok v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "platform": "claude",
+      "note": "Ported from canonical grok v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-16",

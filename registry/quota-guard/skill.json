@@ -19,9 +19,35 @@
       "hash": "fbf2a82b99ae",
       "entry": "GEM.md",
       "synced_from": "1.0.0"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-18",
+      "hash": "f8efd5c1cb04",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-12-18",
+      "hash": "527c2d15175a",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "platform": "perplexity",
+      "note": "Ported from canonical grok v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "platform": "claude",
+      "note": "Ported from canonical grok v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-16",
