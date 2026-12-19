@@ -1602,10 +1602,10 @@
         "synced_from": "1.0.0"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-19",
+        "synced_from": "1.0.3"
       }
     }
   },
@@ -1889,7 +1889,7 @@
     "name": "weekly-fantasy-newsletter",
     "summary": "Write the user's weekly fantasy football newsletter from live LeagueLoom data across every team. Triggers on weekly newsletter, fantasy rundown, my week, league digest, weekly recap, or similar. Always pull fresh data via LeagueLoom tools. Never answer from memory or prior knowledge.",
     "category": "uncategorized",
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1924,10 +1924,10 @@
         "synced_from": "1.0.0"
       },
       "grok-bot": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-19",
+        "synced_from": "1.0.0"
       }
     }
   }
