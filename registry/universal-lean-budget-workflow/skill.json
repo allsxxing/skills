@@ -1,0 +1,25 @@
+{
+  "name": "universal-lean-budget-workflow",
+  "summary": "",
+  "canonical": {
+    "platform": "grok",
+    "version": "1.0.0",
+    "updated": "2026-12-19"
+  },
+  "platforms": {
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-19",
+      "hash": "45852243c8d9",
+      "entry": "PROJECT.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "platform": "grok",
+      "note": "New: Universal Lean Coding & Workflow on a Budget (/lean), 2026-12-19 CT"
+    }
+  ]
+}

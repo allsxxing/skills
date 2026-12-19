@@ -1840,6 +1840,52 @@
     }
   },
   {
+    "name": "universal-lean-budget-workflow",
+    "summary": "",
+    "category": "uncategorized",
+    "updated": "2026-12-19",
+    "optimized_for": "grok",
+    "compatible_with": [],
+    "adapt": true,
+    "canonical": {
+      "platform": "grok",
+      "version": "1.0.0",
+      "updated": "2026-12-19"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-19",
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "weekly-fantasy-newsletter",
     "summary": "Write the user's weekly fantasy football newsletter from live LeagueLoom data across every team. Triggers on weekly newsletter, fantasy rundown, my week, league digest, weekly recap, or similar. Always pull fresh data via LeagueLoom tools. Never answer from memory or prior knowledge.",
     "category": "uncategorized",
