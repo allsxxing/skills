@@ -66,7 +66,7 @@ Skills tracked: 42  |  Platforms: Claude, Gemini, Grok, Perplexity, Grok Bot  | 
 |---|---|---|---|---|---|---|
 | [brainbooster](brainbooster/) | v1.0.0 (Gemini, 2026-11-29) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
 | [knowledge-base-generator](knowledge-base-generator/) | v1.0.1 (Gemini, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 |
-| [master-knowledge-agent](master-knowledge-agent/) | v1.0.0 (Gemini, 2026-12-13) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
+| [master-knowledge-agent](master-knowledge-agent/) | v1.0.0 (Gemini, 2026-12-13) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
 
 ### Productivity and writing
 
@@ -82,13 +82,13 @@ Skills tracked: 42  |  Platforms: Claude, Gemini, Grok, Perplexity, Grok Bot  | 
 | Skill | Canonical | Claude | Gemini | Grok | Perplexity | Grok Bot |
 |---|---|---|---|---|---|---|
 | [dfs-protocol](dfs-protocol/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [grok-bot-engineer](grok-bot-engineer/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [grok-bot-prep](grok-bot-prep/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [onboard-bardosmas-email](onboard-bardosmas-email/) | v1.0.0 (Gemini, 2026-12-19) | ⚪ missing | 🟢 current v1.0.0 | ⚪ missing | ⚪ missing | ⚪ missing |
-| [quota-guard](quota-guard/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [sleeper-draft-kit](sleeper-draft-kit/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [start-sit-lineup](start-sit-lineup/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
-| [universal-lean-budget-workflow](universal-lean-budget-workflow/) | v1.0.0 (Grok, 2026-12-19) | ⚪ missing | ⚪ missing | 🟢 current v1.0.0 | ⚪ missing | ⚪ missing |
+| [grok-bot-engineer](grok-bot-engineer/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
+| [grok-bot-prep](grok-bot-prep/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
+| [onboard-bardosmas-email](onboard-bardosmas-email/) | v1.0.0 (Gemini, 2026-12-19) | ⚪ missing | 🟢 current v1.0.0 | ⚪ missing | ⚪ missing | 🟢 current v1.0.0 |
+| [quota-guard](quota-guard/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
+| [sleeper-draft-kit](sleeper-draft-kit/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
+| [start-sit-lineup](start-sit-lineup/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 |
+| [universal-lean-budget-workflow](universal-lean-budget-workflow/) | v1.0.0 (Grok, 2026-12-19) | ⚪ missing | ⚪ missing | 🟢 current v1.0.0 | ⚪ missing | 🟢 current v1.0.0 |
 | [weekly-fantasy-newsletter](weekly-fantasy-newsletter/) | v1.0.0 (Grok, 2026-12-16) | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | 🟢 current v1.0.0 | ⚪ missing |
 
 ## Port queue

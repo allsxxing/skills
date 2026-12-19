@@ -1,6 +1,6 @@
 {
   "name": "universal-lean-budget-workflow",
-  "summary": "",
+  "summary": "Universal Lean Coding & Workflow on a Budget. Use for any coding session, multi-step maintenance, or workflow when running on a tight usage/token budget (/lean). Works in Grok Bot, Claude Code, Codex, Cursor, Gemini, and other coding agents.",
   "canonical": {
     "platform": "grok",
     "version": "1.0.0",
@@ -12,9 +12,22 @@
       "updated": "2026-12-19",
       "hash": "45852243c8d9",
       "entry": "PROJECT.md"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-19",
+      "hash": "980f49580a08",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "platform": "grok-bot",
+      "note": "Ported from canonical grok v1.0.0 to grok-bot (xENGNR onboarding pass 2026-12-19)"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-19",
