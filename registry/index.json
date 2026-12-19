@@ -1567,42 +1567,42 @@
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
     "category": "creative",
-    "updated": "2026-12-18",
-    "optimized_for": "claude",
+    "updated": "2026-12-19",
+    "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
     "canonical": {
-      "platform": "claude",
-      "version": "1.0.0",
-      "updated": "2026-10-31"
+      "platform": "grok",
+      "version": "1.0.3",
+      "updated": "2026-12-19"
     },
     "platforms": {
       "claude": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-10-31",
         "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",
-        "version": "1.0.2",
-        "updated": "2026-12-18",
-        "synced_from": "1.0.0"
+        "version": "1.0.3",
+        "updated": "2026-12-19",
+        "synced_from": null
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "1.0.0"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-04",
         "synced_from": "1.0.0"

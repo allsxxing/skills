@@ -3,9 +3,9 @@
   "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
   "category": "creative",
   "canonical": {
-    "platform": "claude",
-    "version": "1.0.0",
-    "updated": "2026-10-31"
+    "platform": "grok",
+    "version": "1.0.3",
+    "updated": "2026-12-19"
   },
   "platforms": {
     "claude": {
@@ -22,11 +22,10 @@
       "synced_from": "1.0.0"
     },
     "grok": {
-      "version": "1.0.2",
-      "updated": "2026-12-18",
-      "hash": "cd1da01e466c",
-      "entry": "PROJECT.md",
-      "synced_from": "1.0.0"
+      "version": "1.0.3",
+      "updated": "2026-12-19",
+      "hash": "da77cecee873",
+      "entry": "PROJECT.md"
     },
     "perplexity": {
       "version": "1.0.0",
@@ -44,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-19",
+      "platform": "grok",
+      "note": "Upgrade: verified platform notes and connector playbooks, GJ brand/output rules, live docs verification rule, and agent provenance [LOG | ...] notation for appends to other AI agents."
+    },
     {
       "version": "1.0.2",
       "date": "2026-12-18",
