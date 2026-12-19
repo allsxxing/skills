@@ -664,25 +664,25 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "3.1.0"
       },
       "grok": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "3.1.0"
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "3.1.0"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-04",
         "synced_from": "3.1.0"
@@ -1182,7 +1182,7 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-18",
         "synced_from": "1.0.1"
@@ -1228,7 +1228,7 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-18",
         "synced_from": "1.0.1"
@@ -1308,25 +1308,25 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "2.0.0"
       },
       "grok": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.2",
         "updated": "2026-12-18",
         "synced_from": "2.0.0"
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "2.0.0"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-04",
         "synced_from": "2.0.0"
@@ -1602,7 +1602,7 @@
         "synced_from": "1.0.0"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.1",
         "updated": "2026-12-19",
         "synced_from": "1.0.3"
@@ -1676,25 +1676,25 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.1",
         "updated": "2026-11-15",
         "synced_from": "2.0.1"
       },
       "grok": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "2.0.1"
       },
       "perplexity": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-11-15",
         "synced_from": "2.0.1"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-04",
         "synced_from": "2.0.1"
