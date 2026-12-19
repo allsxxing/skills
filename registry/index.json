@@ -1426,6 +1426,52 @@
     }
   },
   {
+    "name": "onboard-bardosmas-email",
+    "summary": "Guides Bar Dos Mas shared email onboarding in desktop Gmail, including Bar Dos Mas label filter, Send Mail As aliases rsvp@bardosmas.co, hola@bardosmas.co, hola@dosmas.co via smtp.gmail.com username hola@dosmas.co, reply same address, and sender verification test. Use for Bar Dos Mas email setup or troubleshooting.",
+    "category": "uncategorized",
+    "updated": "2026-12-19",
+    "optimized_for": "gemini",
+    "compatible_with": [],
+    "adapt": true,
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-12-19"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-19",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "prep-for-meetings",
     "summary": "Produces a short, action-oriented meeting brief with context, goals and danger zones. Use when the user says prep me for a meeting, asks what to know before one, has a 1:1, board or investor meeting coming up, wants a brief, or needs a glance card.",
     "category": "productivity",
