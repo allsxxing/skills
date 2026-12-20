@@ -1578,10 +1578,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-10-31",
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.3",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.3"
       },
       "gemini": {
         "state": "current",
