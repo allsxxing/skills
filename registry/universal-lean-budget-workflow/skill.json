@@ -26,9 +26,22 @@
       "hash": "0ee663de4e34",
       "entry": "GEM.md",
       "synced_from": "1.0.0"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "hash": "b785fb47ff37",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "platform": "claude",
+      "note": "Claude port of grok v1.0.0; frontmatter moved to line 1 so Claude can load it, LOG header kept below it."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-20",
