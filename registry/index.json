@@ -1567,7 +1567,7 @@
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
     "category": "creative",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1584,10 +1584,10 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.3",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.3"
       },
       "grok": {
         "state": "current",
@@ -1843,7 +1843,7 @@
     "name": "universal-lean-budget-workflow",
     "summary": "Universal Lean Coding & Workflow on a Budget. Use for any coding session, multi-step maintenance, or workflow when running on a tight usage/token budget (/lean). Works in Grok Bot, Claude Code, Codex, Cursor, Gemini, and other coding agents.",
     "category": "uncategorized",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1860,10 +1860,10 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.0"
       },
       "grok": {
         "state": "current",

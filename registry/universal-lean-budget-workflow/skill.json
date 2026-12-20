@@ -19,9 +19,22 @@
       "hash": "980f49580a08",
       "entry": "SKILL.md",
       "synced_from": "1.0.0"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "hash": "0ee663de4e34",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "platform": "gemini",
+      "note": "Ported universal-lean-budget-workflow v1.0.0 from canonical grok to Gemini GEM.md."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-19",

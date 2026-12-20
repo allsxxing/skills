@@ -15,11 +15,11 @@
       "entry": "SKILL.md"
     },
     "gemini": {
-      "version": "1.0.0",
-      "updated": "2026-11-15",
-      "hash": "bd08dab4ab63",
+      "version": "1.0.3",
+      "updated": "2026-12-20",
+      "hash": "79b327702b0b",
       "entry": "GEM.md",
-      "synced_from": "1.0.0"
+      "synced_from": "1.0.3"
     },
     "grok": {
       "version": "1.0.3",
@@ -43,6 +43,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-20",
+      "platform": "gemini",
+      "note": "Ported prompt-engineer v1.0.3 from canonical grok to Gemini GEM.md with inlined platform notes, connector playbooks, GJ brand/output rules, live docs verification, and agent provenance notation."
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-19",
