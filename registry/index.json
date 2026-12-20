@@ -1452,16 +1452,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "current",
@@ -1596,10 +1596,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
-        "synced_from": "1.0.0"
+        "state": "current",
+        "version": "1.0.3",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.3"
       },
       "grok-bot": {
         "state": "behind",

@@ -29,11 +29,11 @@
       "entry": "PROJECT.md"
     },
     "perplexity": {
-      "version": "1.0.0",
-      "updated": "2026-11-15",
-      "hash": "d3ca4a74d412",
+      "version": "1.0.3",
+      "updated": "2026-12-20",
+      "hash": "7bcae40caf27",
       "entry": "SPACE.md",
-      "synced_from": "1.0.0"
+      "synced_from": "1.0.3"
     },
     "grok-bot": {
       "version": "1.0.1",
@@ -44,6 +44,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-20",
+      "platform": "perplexity",
+      "note": "Perplexity Space port of grok v1.0.3; references inlined as compact essentials with doc links kept."
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-20",
