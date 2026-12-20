@@ -19,9 +19,22 @@
       "hash": "0f56db27be06",
       "entry": "SKILL.md",
       "synced_from": "1.0.0"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "hash": "5358696a03f9",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "platform": "claude",
+      "note": "Claude port of gemini v1.0.0."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-19",

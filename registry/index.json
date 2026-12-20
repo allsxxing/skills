@@ -1429,7 +1429,7 @@
     "name": "onboard-bardosmas-email",
     "summary": "Guides Bar Dos Mas shared email onboarding in desktop Gmail, including Bar Dos Mas label filter, Send Mail As aliases rsvp@bardosmas.co, hola@bardosmas.co, hola@dosmas.co via smtp.gmail.com username hola@dosmas.co, reply same address, and sender verification test. Use for Bar Dos Mas email setup or troubleshooting.",
     "category": "uncategorized",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1440,10 +1440,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -1872,10 +1872,10 @@
         "synced_from": null
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-20",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "current",

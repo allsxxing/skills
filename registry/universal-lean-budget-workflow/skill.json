@@ -33,9 +33,22 @@
       "hash": "b785fb47ff37",
       "entry": "SKILL.md",
       "synced_from": "1.0.0"
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "hash": "817ff68ad05b",
+      "entry": "SPACE.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "platform": "perplexity",
+      "note": "Perplexity Space port of grok v1.0.0."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-20",

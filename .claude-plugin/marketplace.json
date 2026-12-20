@@ -105,6 +105,7 @@
         "./dist/claude/league-tone",
         "./dist/claude/master-knowledge-agent",
         "./dist/claude/match-my-writing-style",
+        "./dist/claude/onboard-bardosmas-email",
         "./dist/claude/prep-for-meetings",
         "./dist/claude/promo-code-hunter",
         "./dist/claude/prompt-engineer",
