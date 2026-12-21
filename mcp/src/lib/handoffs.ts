@@ -3,16 +3,34 @@
 // "allsxxing-handoffs" connected to this project (this registry repo is public, so handoffs never
 // go here):
 //   handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md
-// Each file opens with YAML frontmatter (title, agent, brand, day, tags, created). The SDK
-// authenticates with the project's OIDC token and BLOB_STORE_ID, so no secret is stored for it.
-// MCP and HTTP callers still need the write key.
+//   collections/<collection>/<file>.(md|json|txt)
+//   collections/<collection>/<slug>/<file>.(md|json|txt)
+// Dated files open with YAML frontmatter (title, agent, brand, day, tags, created). Collection
+// .md files keep that frontmatter plus collection. Collection .json and .txt files store raw
+// content. The SDK authenticates with the project's OIDC token and BLOB_STORE_ID, so no secret
+// is stored for it. MCP and HTTP callers still need the write key.
 import { BlobError, BlobNotFoundError, del, get, head, list, put } from "@vercel/blob";
 import { isValidName, slugify } from "./platforms";
 
 export const HANDOFF_STORE = "the private Vercel Blob store allsxxing-handoffs";
 const PREFIX = "handoffs/";
+export const COLLECTION_PREFIX = "collections/";
 const PATH_RE = /^handoffs\/\d{4}-\d{2}-\d{2}\/[^/]+\/[^/]+\.md$/;
+const COLLECTION_SLUG_RE = /^[a-z0-9-]+$/;
+const COLLECTION_FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(md|json|txt)$/;
+const COLLECTION_PATH_RE = /^collections\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?[A-Za-z0-9][A-Za-z0-9._-]*\.(md|json|txt)$/;
 export const MAX_HANDOFF_BYTES = 600_000;
+
+/** Test seam so unit tests can stub Blob without a live store. */
+export const handoffBlob = { put, get, list, del, head };
+
+export function resetHandoffBlob(): void {
+  handoffBlob.put = put;
+  handoffBlob.get = get;
+  handoffBlob.list = list;
+  handoffBlob.del = del;
+  handoffBlob.head = head;
+}
 
 export interface Handoff {
   id: string; // the repo path; stable, unique, and what handoff_delete takes
@@ -26,6 +44,7 @@ export interface Handoff {
   created: string;
   bytes: number;
   markdown?: string;
+  collection?: string;
 }
 
 export interface FetchQuery {
@@ -35,8 +54,21 @@ export interface FetchQuery {
   agent?: string | null;
   query?: string | null;
   id?: string | null;
+  collection?: string | null;
   withContent?: boolean;
   limit?: number;
+}
+
+export interface PushInput {
+  agent: string;
+  brand: string;
+  title: string;
+  markdown: string;
+  tags?: string[];
+  filename?: string;
+  day?: string;
+  collection?: string;
+  overwrite?: boolean;
 }
 
 function storageError(e: unknown): Error {
@@ -48,7 +80,7 @@ function storageError(e: unknown): Error {
 /** "ready" when the private Blob store answers, otherwise a short reason. Never throws. */
 export async function handoffHealth(): Promise<string> {
   try {
-    const r = await list({ prefix: PREFIX, limit: 1 });
+    const r = await handoffBlob.list({ prefix: PREFIX, limit: 1 });
     return `ready (${HANDOFF_STORE}${r.blobs.length ? "" : ", empty"})`;
   } catch (e) {
     return storageError(e).message;
@@ -92,10 +124,92 @@ export function handoffFilename(title: string, day: string, given?: string | nul
   return `${stem}_${m}${d}${y.slice(2)}.md`;
 }
 
+export function isValidCollectionSlug(slug: string): boolean {
+  return COLLECTION_SLUG_RE.test(slug);
+}
+
+export function isValidHandoffPath(path: string): boolean {
+  return PATH_RE.test(path) && !path.includes("..");
+}
+
+export function isValidCollectionPath(path: string): boolean {
+  return COLLECTION_PATH_RE.test(path) && !path.includes("..");
+}
+
+export function isCollectionPath(path: string): boolean {
+  return path.startsWith(COLLECTION_PREFIX);
+}
+
+function collectionExt(path: string): "md" | "json" | "txt" {
+  const ext = path.slice(path.lastIndexOf(".") + 1).toLowerCase();
+  return ext === "json" || ext === "txt" ? ext : "md";
+}
+
+function contentTypeFor(ext: "md" | "json" | "txt"): string {
+  if (ext === "json") return "application/json; charset=utf-8";
+  if (ext === "txt") return "text/plain; charset=utf-8";
+  return "text/markdown; charset=utf-8";
+}
+
+function titleStem(title: string): string {
+  return (
+    title
+      .replace(/[^A-Za-z0-9]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w[0].toUpperCase() + w.slice(1))
+      .join("")
+      .slice(0, 100) || "Handoff"
+  );
+}
+
+function safeFileStem(raw: string): string {
+  return raw.replace(/[^A-Za-z0-9_.-]+/g, "_").replace(/^[^A-Za-z0-9]+/, "").replace(/\.+$/, "").slice(0, 116);
+}
+
+/** Relative collection path: File.ext or slug/File.ext. Default extension is .md. */
+export function collectionRelPath(title: string, given?: string | null): string {
+  if (given) {
+    const raw = given.trim().replace(/\\/g, "/");
+    if (!raw || raw.includes("..") || raw.startsWith("/") || raw.includes("//")) {
+      throw new HandoffInputError("Invalid collection filename. Path traversal is not allowed.");
+    }
+    const parts = raw.split("/");
+    if (parts.length > 2) throw new HandoffInputError("Collection paths allow at most one subfolder.");
+    let folder = "";
+    let file = parts[0];
+    if (parts.length === 2) {
+      if (!isValidCollectionSlug(parts[0])) throw new HandoffInputError(`Invalid collection subfolder "${parts[0]}". Use a slug like notes.`);
+      folder = parts[0];
+      file = parts[1];
+    }
+    const extMatch = file.match(/\.(md|json|txt)$/i);
+    if (!extMatch && /\.[A-Za-z0-9]+$/.test(file)) {
+      throw new HandoffInputError("Collection files must use a .md, .json, or .txt extension.");
+    }
+    const ext = (extMatch?.[1] ?? "md").toLowerCase() as "md" | "json" | "txt";
+    const stem = safeFileStem(extMatch ? file.slice(0, -extMatch[0].length) : file);
+    if (!stem) throw new HandoffInputError("Invalid collection filename.");
+    const filename = `${stem}.${ext}`;
+    if (!COLLECTION_FILE_RE.test(filename)) throw new HandoffInputError("Invalid collection filename.");
+    return folder ? `${folder}/${filename}` : filename;
+  }
+  return `${titleStem(title)}.md`;
+}
+
+function suffixedRelPath(rel: string): string {
+  const slash = rel.lastIndexOf("/");
+  const folder = slash >= 0 ? rel.slice(0, slash + 1) : "";
+  const file = slash >= 0 ? rel.slice(slash + 1) : rel;
+  const next = file.replace(/(-[a-z0-9]{4})?(\.(?:md|json|txt))$/, `-${Math.random().toString(36).slice(2, 6)}$2`);
+  return `${folder}${next}`;
+}
+
 const q = (s: string) => JSON.stringify(s);
 
 function frontmatter(h: Omit<Handoff, "bytes" | "markdown" | "id" | "path" | "filename">): string {
-  return [
+  const lines = [
     "---",
     `title: ${q(h.title)}`,
     `agent: ${h.agent}`,
@@ -103,13 +217,13 @@ function frontmatter(h: Omit<Handoff, "bytes" | "markdown" | "id" | "path" | "fi
     `day: ${h.day}`,
     `tags: [${h.tags.map(q).join(", ")}]`,
     `created: ${h.created}`,
-    "---",
-    "",
-  ].join("\n");
+  ];
+  if (h.collection) lines.push(`collection: ${h.collection}`);
+  lines.push("---", "");
+  return lines.join("\n");
 }
 
-function parseFile(path: string, raw: string): Handoff {
-  const [, day = "", brand = "", filename = ""] = path.split("/");
+function parseMeta(raw: string): { meta: Record<string, string>; body: string } {
   const meta: Record<string, string> = {};
   let body = raw;
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
@@ -120,29 +234,75 @@ function parseFile(path: string, raw: string): Handoff {
       if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
     }
   }
-  const unq = (s?: string) => {
-    if (!s) return "";
-    try {
-      return s.startsWith('"') ? JSON.parse(s) : s;
-    } catch {
-      return s;
-    }
-  };
-  let tags: string[] = [];
+  return { meta, body };
+}
+
+function unquote(s?: string): string {
+  if (!s) return "";
   try {
-    tags = meta.tags ? JSON.parse(meta.tags) : [];
+    return s.startsWith('"') ? JSON.parse(s) : s;
   } catch {
-    tags = [];
+    return s;
   }
+}
+
+function parseTags(raw?: string): string[] {
+  try {
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseFile(path: string, raw: string): Handoff {
+  if (isCollectionPath(path)) {
+    const parts = path.split("/");
+    const collection = parts[1] ?? "";
+    const filename = parts[parts.length - 1] ?? "";
+    const ext = collectionExt(path);
+    if (ext !== "md") {
+      return {
+        id: path,
+        path,
+        day: "",
+        brand: collection,
+        agent: "unknown",
+        title: filename,
+        filename,
+        tags: [],
+        created: "",
+        bytes: new TextEncoder().encode(raw).length,
+        markdown: raw,
+        collection,
+      };
+    }
+    const { meta, body } = parseMeta(raw);
+    return {
+      id: path,
+      path,
+      day: meta.day || "",
+      brand: meta.brand || collection,
+      agent: meta.agent || "unknown",
+      title: unquote(meta.title) || filename.replace(/\.md$/, ""),
+      filename,
+      tags: parseTags(meta.tags),
+      created: meta.created || "",
+      bytes: new TextEncoder().encode(body).length,
+      markdown: body.replace(/^\n+/, ""),
+      collection: meta.collection || collection,
+    };
+  }
+  const [, day = "", brand = "", filename = ""] = path.split("/");
+  const { meta, body } = parseMeta(raw);
   return {
     id: path,
     path,
     day: meta.day || day,
     brand: meta.brand || brand,
     agent: meta.agent || "unknown",
-    title: unq(meta.title) || filename.replace(/\.md$/, ""),
+    title: unquote(meta.title) || filename.replace(/\.md$/, ""),
     filename,
-    tags,
+    tags: parseTags(meta.tags),
     created: meta.created || "",
     bytes: new TextEncoder().encode(body).length,
     markdown: body.replace(/^\n+/, ""),
@@ -152,9 +312,15 @@ function parseFile(path: string, raw: string): Handoff {
 /** Bad input from the caller, as opposed to a storage failure. */
 export class HandoffInputError extends Error {}
 
-export async function pushHandoff(
-  input: { agent: string; brand: string; title: string; markdown: string; tags?: string[]; filename?: string; day?: string },
-): Promise<Handoff> {
+function requireCollectionSlug(collection: string): string {
+  const slug = collection.trim();
+  if (!isValidCollectionSlug(slug)) {
+    throw new HandoffInputError(`Invalid collection "${collection}". Use a slug like chatgpt-plugins.`);
+  }
+  return slug;
+}
+
+export async function pushHandoff(input: PushInput): Promise<Handoff> {
   const agent = slugify(input.agent || "");
   const brand = slugify(input.brand || "general");
   if (!isValidName(agent)) throw new HandoffInputError(`Invalid agent "${input.agent}". Use a short name like claude-duet, grok-bot or muse.`);
@@ -167,13 +333,45 @@ export async function pushHandoff(
   const day = parseDay(input.day) ?? todayChicago();
   const tags = (input.tags ?? []).map((t) => t.trim().slice(0, 40)).filter(Boolean).slice(0, 20);
   const created = new Date().toISOString();
+  const collection = input.collection ? requireCollectionSlug(input.collection) : "";
+  const overwrite = Boolean(collection && input.overwrite);
+
+  if (collection) {
+    let rel = collectionRelPath(title, input.filename);
+    const ext = collectionExt(rel);
+    const content =
+      ext === "md"
+        ? frontmatter({ title, agent, brand, day, tags, created, collection }) + markdown.replace(/^\n+/, "") + (markdown.endsWith("\n") ? "" : "\n")
+        : markdown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const path = `${COLLECTION_PREFIX}${collection}/${rel}`;
+      if (!isValidCollectionPath(path)) throw new HandoffInputError("Invalid collection path.");
+      try {
+        await handoffBlob.put(path, content, {
+          access: "private",
+          addRandomSuffix: false,
+          allowOverwrite: overwrite,
+          contentType: contentTypeFor(ext),
+        });
+        return { ...parseFile(path, content), created };
+      } catch (e) {
+        if (!overwrite && e instanceof BlobError && /exist/i.test(e.message)) {
+          rel = suffixedRelPath(rel);
+          continue;
+        }
+        throw storageError(e);
+      }
+    }
+    throw new Error("Could not find a free filename for this collection file.");
+  }
+
   const content = frontmatter({ title, agent, brand, day, tags, created }) + markdown.replace(/^\n+/, "") + (markdown.endsWith("\n") ? "" : "\n");
   let filename = handoffFilename(title, day, input.filename);
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const path = `handoffs/${day}/${brand}/${filename}`;
     try {
-      await put(path, content, {
+      await handoffBlob.put(path, content, {
         access: "private",
         addRandomSuffix: false,
         allowOverwrite: false,
@@ -197,13 +395,13 @@ interface Listed {
   uploadedAt: number;
 }
 
-async function listAll(): Promise<Listed[]> {
+async function listPrefix(prefix: string, pathOk: (path: string) => boolean): Promise<Listed[]> {
   const out: Listed[] = [];
   let cursor: string | undefined;
   try {
     do {
-      const r = await list({ prefix: PREFIX, limit: 1000, cursor });
-      for (const b of r.blobs) if (PATH_RE.test(b.pathname)) out.push({ path: b.pathname, uploadedAt: new Date(b.uploadedAt).getTime() });
+      const r = await handoffBlob.list({ prefix, limit: 1000, cursor });
+      for (const b of r.blobs) if (pathOk(b.pathname)) out.push({ path: b.pathname, uploadedAt: new Date(b.uploadedAt).getTime() });
       cursor = r.hasMore ? r.cursor : undefined;
     } while (cursor && out.length < 5000);
   } catch (e) {
@@ -212,10 +410,14 @@ async function listAll(): Promise<Listed[]> {
   return out;
 }
 
+async function listAll(): Promise<Listed[]> {
+  return listPrefix(PREFIX, isValidHandoffPath);
+}
+
 async function readFile(path: string): Promise<Handoff> {
   let r;
   try {
-    r = await get(path, { access: "private", useCache: false });
+    r = await handoffBlob.get(path, { access: "private", useCache: false });
   } catch (e) {
     throw storageError(e);
   }
@@ -223,8 +425,57 @@ async function readFile(path: string): Promise<Handoff> {
   return parseFile(path, await new Response(r.stream).text());
 }
 
+async function readIfPresent(path: string): Promise<Handoff | null> {
+  try {
+    return await readFile(path);
+  } catch (e) {
+    if (/not found/i.test((e as Error).message)) return null;
+    throw e;
+  }
+}
+
+function applyTextFilters(rows: Handoff[], fq: FetchQuery, limit: number): Handoff[] {
+  const agent = fq.agent ? slugify(fq.agent) : null;
+  const needle = fq.query?.trim().toLowerCase();
+  const out = rows
+    .filter((h) => !agent || h.agent === agent)
+    .filter(
+      (h) =>
+        !needle ||
+        h.title.toLowerCase().includes(needle) ||
+        h.filename.toLowerCase().includes(needle) ||
+        h.tags.some((t) => t.toLowerCase() === needle) ||
+        (h.markdown ?? "").toLowerCase().includes(needle),
+    )
+    .slice(0, limit);
+  if (fq.withContent === false) for (const h of out) delete h.markdown;
+  return out;
+}
+
 export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
   const limit = Math.min(Math.max(fq.limit ?? 20, 1), 100);
+  const collection = fq.collection ? requireCollectionSlug(fq.collection) : "";
+
+  if (fq.id) {
+    const id = fq.id;
+    if (isCollectionPath(id)) {
+      if (!isValidCollectionPath(id)) return [];
+      if (collection && !id.startsWith(`${COLLECTION_PREFIX}${collection}/`)) return [];
+      const row = await readIfPresent(id);
+      if (!row) return [];
+      return applyTextFilters([row], fq, limit);
+    }
+  }
+
+  if (collection) {
+    let items = await listPrefix(`${COLLECTION_PREFIX}${collection}/`, isValidCollectionPath);
+    if (fq.id) items = items.filter((i) => i.path === fq.id);
+    items.sort((x, y) => y.uploadedAt - x.uploadedAt);
+    const needBodies = Boolean(fq.agent || fq.query);
+    const rows = await Promise.all(items.slice(0, needBodies ? 100 : limit).map((i) => readFile(i.path)));
+    return applyTextFilters(rows, fq, limit);
+  }
+
   const brand = fq.brand ? slugify(fq.brand) : null;
   const agent = fq.agent ? slugify(fq.agent) : null;
   let items = await listAll();
@@ -261,16 +512,25 @@ export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
   return out;
 }
 
-export async function deleteHandoff(id: string): Promise<boolean> {
-  if (!PATH_RE.test(id)) throw new HandoffInputError("id must be a handoff path like handoffs/2026-12-13/general/Note_121326.md.");
+export async function deleteHandoff(id: string, confirmArchive = false): Promise<boolean> {
+  if (isCollectionPath(id)) {
+    if (!isValidCollectionPath(id)) {
+      throw new HandoffInputError("id must be a collection path like collections/chatgpt-plugins/INDEX.md.");
+    }
+    if (confirmArchive !== true) {
+      throw new HandoffInputError("confirm_archive: true is required for archive/collection paths.");
+    }
+  } else if (!isValidHandoffPath(id)) {
+    throw new HandoffInputError("id must be a handoff path like handoffs/2026-12-13/general/Note_121326.md.");
+  }
   try {
-    await head(id);
+    await handoffBlob.head(id);
   } catch (e) {
     if (e instanceof BlobNotFoundError) return false;
     throw storageError(e);
   }
   try {
-    await del(id);
+    await handoffBlob.del(id);
   } catch (e) {
     throw storageError(e);
   }

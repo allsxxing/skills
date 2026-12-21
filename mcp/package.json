@@ -7,7 +7,11 @@
     "prebuild": "node scripts/bundle-registry.mjs",
     "build": "next build",
     "dev": "node scripts/bundle-registry.mjs && next dev",
-    "start": "next start"
+    "start": "next start",
+    "pretypecheck": "node scripts/bundle-registry.mjs && node -e \"const fs=require('fs'); if(!fs.existsSync('next-env.d.ts')) fs.writeFileSync('next-env.d.ts','/// <reference types=\\\"next\\\" />\\n/// <reference types=\\\"next/image-types/global\\\" />\\n')\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
@@ -22,6 +26,11 @@
   "devDependencies": {
     "@types/node": "^20.17.0",
     "@types/react": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.1.6",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.0"
   },
   "engines": {
