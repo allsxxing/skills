@@ -1846,6 +1846,52 @@
     }
   },
   {
+    "name": "trillipino-voice",
+    "summary": "Speak as Trillipino (@trillxpino), GJ's no-face Filipino American tito character, using the saved custom Gemini TTS voices. Use when asked for a Trillipino voiceover, VO, ad read, voice line, audio clip or TTS render, or when any agent needs the Trillipino voice. Recalls the same designed voice every time by its voice ID.",
+    "category": "uncategorized",
+    "updated": "2026-12-21",
+    "optimized_for": "gemini",
+    "compatible_with": [],
+    "adapt": true,
+    "canonical": {
+      "platform": "gemini",
+      "version": "1.0.0",
+      "updated": "2026-12-21"
+    },
+    "platforms": {
+      "claude": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-21",
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "universal-lean-budget-workflow",
     "summary": "Universal Lean Coding & Workflow on a Budget. Use for any coding session, multi-step maintenance, or workflow when running on a tight usage/token budget (/lean). Works in Grok Bot, Claude Code, Codex, Cursor, Gemini, and other coding agents.",
     "category": "uncategorized",
