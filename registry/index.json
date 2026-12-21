@@ -1567,7 +1567,7 @@
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
     "category": "creative",
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1603,9 +1603,9 @@
       },
       "grok-bot": {
         "state": "behind",
-        "version": "1.0.1",
-        "updated": "2026-12-19",
-        "synced_from": "1.0.3"
+        "version": "1.0.2",
+        "updated": "2026-12-21",
+        "synced_from": null
       }
     }
   },

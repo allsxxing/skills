@@ -36,14 +36,19 @@
       "synced_from": "1.0.3"
     },
     "grok-bot": {
-      "version": "1.0.1",
-      "updated": "2026-12-19",
-      "hash": "70d38ce2f2ce",
-      "entry": "SKILL.md",
-      "synced_from": "1.0.3"
+      "version": "1.0.2",
+      "updated": "2026-12-21",
+      "hash": "282dea63e3c0",
+      "entry": "SKILL.md"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-21",
+      "platform": "grok-bot",
+      "note": "Add missing references/platform-notes.md from canonical v1.0.3; other files unchanged"
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-20",

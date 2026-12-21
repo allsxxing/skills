@@ -57,7 +57,7 @@ Skills tracked: 42  |  Platforms: Claude, Gemini, Grok, Perplexity, Grok Bot  | 
 |---|---|---|---|---|---|---|
 | [generate-fresh-ideas](generate-fresh-ideas/) | v1.0.1 (Gemini, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 |
 | [gifx](gifx/) | v1.0.1 (Gemini, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 |
-| [prompt-engineer](prompt-engineer/) | v1.0.3 (Grok, 2026-12-19) | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟠 behind v1.0.1 |
+| [prompt-engineer](prompt-engineer/) | v1.0.3 (Grok, 2026-12-19) | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟢 current v1.0.3 | 🟠 behind v1.0.2 |
 | [trillipino](trillipino/) | v1.0.1 (Gemini, 2026-12-13) | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 | 🟢 current v1.0.1 |
 
 ### Knowledge base agents
