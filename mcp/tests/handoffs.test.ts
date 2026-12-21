@@ -4,6 +4,7 @@ import { BlobError, BlobNotFoundError } from "@vercel/blob";
 import {
   HandoffInputError,
   collectionRelPath,
+  copyHandoffToCollection,
   deleteHandoff,
   fetchHandoffs,
   handoffBlob,
@@ -383,5 +384,32 @@ describe("default handoffs behavior", () => {
     assert.equal(first.path, "handoffs/2026-12-13/general/Note_121326.md");
     assert.notEqual(second.path, first.path);
     assert.match(second.path, /^handoffs\/2026-12-13\/general\/Note_121326-[a-z0-9]{4}\.md$/);
+  });
+});
+
+describe("filing a dated handoff into a collection", () => {
+  let files: Map<string, Stored>;
+  beforeEach(() => {
+    files = memoryStore();
+  });
+  afterEach(() => {
+    resetHandoffBlob();
+  });
+
+  it("copies byte for byte, keeps the original and never overwrites", async () => {
+    const orig = await pushHandoff({ agent: "muse", brand: "trillipino", title: "Flow Credit Log", markdown: "# Log\n\n0 clips.\n", day: "2026-12-20" });
+    const before = files.get(orig.path)!.body;
+    const filed = await copyHandoffToCollection(orig.path, "ai-agents", "muse/FlowCreditLog_122026.md");
+    assert.equal(filed.path, "collections/ai-agents/muse/FlowCreditLog_122026.md");
+    assert.equal(files.get(filed.path)!.body, before);
+    assert.equal(files.get(orig.path)!.body, before);
+    assert.equal(filed.agent, "muse");
+    await assert.rejects(copyHandoffToCollection(orig.path, "ai-agents", "muse/FlowCreditLog_122026.md"), /Already filed/);
+    assert.equal(files.get(filed.path)!.body, before);
+  });
+
+  it("rejects collection paths and missing handoffs as sources", async () => {
+    await assert.rejects(copyHandoffToCollection("collections/x/A.md", "ai-agents"), HandoffInputError);
+    await assert.rejects(copyHandoffToCollection("handoffs/2026-12-20/general/Missing_122026.md", "ai-agents"), /not found/);
   });
 });

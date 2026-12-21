@@ -71,6 +71,44 @@ export interface PushInput {
   overwrite?: boolean;
 }
 
+/**
+ * Files an existing dated handoff into a collection, byte for byte, original frontmatter kept.
+ * The original stays where it is: this copies, it never moves or deletes.
+ */
+export async function copyHandoffToCollection(source: string, collection: string, filename?: string | null): Promise<Handoff> {
+  const slug = requireCollectionSlug(collection);
+  const src = source.trim();
+  if (!isValidHandoffPath(src) || isCollectionPath(src)) {
+    throw new HandoffInputError(`copy_from must be a dated handoff path like handoffs/2026-12-21/general/File_122126.md, not "${source}".`);
+  }
+  let r;
+  try {
+    r = await handoffBlob.get(src, { access: "private", useCache: false });
+  } catch (e) {
+    throw storageError(e);
+  }
+  if (!r || r.statusCode !== 200) throw new HandoffInputError(`Handoff not found: ${src}`);
+  const content = await new Response(r.stream).text();
+  const base = src.slice(src.lastIndexOf("/") + 1);
+  const rel = collectionRelPath(base.replace(/\.md$/i, ""), filename || base);
+  const path = `${COLLECTION_PREFIX}${slug}/${rel}`;
+  if (!isValidCollectionPath(path)) throw new HandoffInputError("Invalid collection path.");
+  try {
+    await handoffBlob.put(path, content, {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: false,
+      contentType: contentTypeFor(collectionExt(rel)),
+    });
+  } catch (e) {
+    if (e instanceof BlobError && /exist/i.test(e.message)) {
+      throw new HandoffInputError(`Already filed: ${path}. Nothing was changed.`);
+    }
+    throw storageError(e);
+  }
+  return { ...parseFile(path, content), collection: slug };
+}
+
 function storageError(e: unknown): Error {
   const m = (e as Error)?.message ?? String(e);
   if (/store.*not.*found|BLOB_STORE_ID|token/i.test(m)) return new Error(`Handoff storage is not reachable from this deployment: ${m.slice(0, 120)}`);

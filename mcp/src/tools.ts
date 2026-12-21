@@ -19,7 +19,7 @@ import { checkConnectors, connectorBlock, connectorReport } from "@/lib/connecto
 import { syncs } from "@/lib/queue";
 import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
 import { handoffKeyValid } from "@/lib/queue";
-import { HANDOFF_STORE, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
+import { HANDOFF_STORE, copyHandoffToCollection, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 
 type Result = { content: Array<{ type: "text"; text: string }>; isError?: boolean };
 const text = (t: string): Result => ({ content: [{ type: "text", text: t }] });
@@ -841,11 +841,16 @@ export function registerHandoffTools(server: McpServer): void {
         "Grok or Muse, push to the super brain, or at the end of work another agent should continue. Saved as " +
         "handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md in a private Vercel Blob store; never the public skills repo. " +
         "Pass collection to store a permanent archive under collections/<collection>/ with no date prefix. Collection .md files keep YAML " +
-        "frontmatter. Collection .json or .txt files store raw content. Pass overwrite true to replace INDEX.md or manifest.json.",
+        "frontmatter. Collection .json or .txt files store raw content. Pass overwrite true to replace INDEX.md or manifest.json. " +
+        "To file an existing dated handoff into a collection unchanged, pass collection plus copy_from (its handoffs/ path) and no " +
+        "markdown: the server copies it byte for byte and the original stays where it is.",
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
       inputSchema: {
         title: z.string().describe("Short title, e.g. \"Dos Mas Deliverables\". Becomes the filename, FileName_MMDDYY.md."),
-        markdown: z.string().describe("The full Markdown body. Self-contained: the reader has none of this conversation."),
+        markdown: z
+          .string()
+          .optional()
+          .describe("The full Markdown body. Self-contained: the reader has none of this conversation. Required unless copy_from is given."),
         brand: z
           .string()
           .optional()
@@ -856,13 +861,29 @@ export function registerHandoffTools(server: McpServer): void {
         day: z.string().optional().describe("YYYY-MM-DD the handoff belongs to. Default today (Central time)."),
         collection: z.string().optional().describe("Optional archive slug, e.g. chatgpt-plugins. Stores under collections/<collection>/ with no date prefix."),
         overwrite: z.boolean().optional().describe("Collection only. true replaces the exact path, for INDEX.md or manifest.json. Default false."),
+        copy_from: z
+          .string()
+          .optional()
+          .describe(
+            "Collection only. A dated handoff path, e.g. handoffs/2026-12-21/general/File_122126.md, to file into the collection " +
+              "unchanged. filename may add one subfolder, e.g. muse/File_122126.md. Never overwrites; the original is kept.",
+          ),
       },
     },
     async (args, extra) => {
       if (!(await keyOk(extra))) return fail(NO_KEY);
       const agent = args.agent ?? callerPlatform(extra) ?? "";
       try {
-        const h = await pushHandoff({ ...args, agent, brand: args.brand ?? "general" });
+        if (args.copy_from) {
+          if (!args.collection) return fail("copy_from needs collection.");
+          const c = await copyHandoffToCollection(args.copy_from, args.collection, args.filename);
+          return text(
+            `Filed ${args.copy_from.trim()} into ${c.path} (${c.bytes} bytes, from ${c.agent}). The original is unchanged. ` +
+              `Any connected agent gets it with handoff_fetch (collection "${c.collection}").`,
+          );
+        }
+        if (!args.markdown) return fail("markdown is required.");
+        const h = await pushHandoff({ ...args, markdown: args.markdown, agent, brand: args.brand ?? "general" });
         const where = h.collection
           ? `handoff_fetch (collection "${h.collection}")`
           : `handoff_fetch (date "${h.day}"${h.brand !== "general" ? `, brand "${h.brand}"` : ""})`;
