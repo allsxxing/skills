@@ -23,6 +23,8 @@ export interface SkillRecord {
   compatible_with?: string[];
   /** false when GJ turned auto-adaptation off for this skill. */
   adapt?: boolean;
+  /** Connector ids (keys of Bundle.connectors) an agent needs to run this skill. */
+  requires_connectors?: string[];
   canonical: { platform: string | null; version: string; updated: string };
   platforms: Record<string, PlatformState>;
   changelog: Array<{ version: string; date: string; platform: string; note: string }>;
@@ -36,12 +38,27 @@ export interface CategoryInfo {
   skills: string[];
 }
 
+export interface ConnectorInfo {
+  label: string;
+  kind?: string;
+  why?: string;
+  /** A tool whose name starts with one of these, or contains one after a server prefix, counts as having the connector. */
+  tool_prefixes?: string[];
+  tools?: string[];
+  setup?: string;
+  fallback?: string;
+  /** Skills that require it. */
+  skills?: string[];
+}
+
 export interface Bundle {
   generated: string | null;
   platforms: string[];
   skills: Record<string, SkillRecord>;
   /** Use-case groups, in display order. Older bundles have none. */
   categories?: Record<string, CategoryInfo>;
+  /** Connectors that at least one skill requires, from registry/connectors.json. */
+  connectors?: Record<string, ConnectorInfo>;
   /** Kept in the repo, served nowhere. Names only. */
   omitted?: Array<{ name: string; category?: string; since?: string | null; note?: string }>;
   /** Removed from main. Only a SHA-256 of each name is published. */

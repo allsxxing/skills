@@ -80,5 +80,9 @@
       "platform": "claude",
       "note": "Imported from GJ's Claude account"
     }
-  ]
+  ],
+  "requires_connectors": [
+    "firecrawl"
+  ],
+  "meta_changed": "2026-12-21"
 }

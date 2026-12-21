@@ -1,0 +1,25 @@
+{
+  "firecrawl": {
+    "label": "Firecrawl MCP",
+    "kind": "mcp",
+    "why": "Live web scraping for slates, pick'em lines, reference odds, game logs, injuries and weather.",
+    "tool_prefixes": ["firecrawl_"],
+    "tools": [
+      "firecrawl_search",
+      "firecrawl_map",
+      "firecrawl_scrape",
+      "firecrawl_crawl",
+      "firecrawl_interact",
+      "firecrawl_parse",
+      "firecrawl_job_create",
+      "firecrawl_job_status",
+      "firecrawl_job_export",
+      "firecrawl_agent",
+      "firecrawl_agent_status",
+      "firecrawl_monitor_create",
+      "firecrawl_credit_usage"
+    ],
+    "setup": "Connect the Firecrawl MCP server in this app's connector settings, then start a new conversation so its firecrawl_* tools load.",
+    "fallback": "Without it, say so to GJ in one line, use this app's own web search for the rest, and tag every line, odds or injury value you could not fetch as UNVERIFIED. Never invent one."
+  }
+}

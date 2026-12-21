@@ -55,6 +55,13 @@ run time use `GET /api/checkin?client=<id>&held=<names>`.
 - `skills_get` from an agent with no copy of its own returns the built-for copy and, unless one of the above says otherwise, an `ADAPT BEFORE USE` preamble built from both platforms' specs in `mcp/src/lib/platforms.ts`. Nothing is submitted; a permanent copy is `skills_port_task`, then the agent writes the port and saves it with `skills_submit`.
 - `python tools/registry.py optimize <skill> [platform] [--compatible a,b] [--adapt auto|off]`, or `skills_manage` action `optimize`.
 
+## Required connectors
+
+- `registry/connectors.json` is the catalog: each connector's label, the tool names or prefixes that show an agent has it (Firecrawl tools are `firecrawl_*`), setup and fallback text.
+- `"requires_connectors": ["firecrawl"]` in a skill's `skill.json` declares what it needs. Set it with `python tools/registry.py requires <skill> firecrawl` (no ids clears it). An id missing from the catalog fails `status --check`.
+- `skills_get` opens such a skill with a REQUIRED CONNECTORS block. `skills_onboard` lists every skill that needs one, and `skills_checkin` returns `required_connectors` for the skills the app holds. All three take an optional `connectors` list (connector ids or tool names); with it they say exactly which ones this app lacks, without it they tell the agent what to look for. `GET /api/checkin?connectors=firecrawl` does the same over HTTP.
+- Today: dfs-parlaypro and dfs-protocol require Firecrawl. The planned firecrawl-sports-scout will declare it when it lands.
+
 ## Omitted, redacted and categories
 
 - Omitted: `"sync": "omitted"` in a skill's `skill.json`. The files stay in the repo; no app, sync or plugin gets them.
