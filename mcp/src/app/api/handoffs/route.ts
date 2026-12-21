@@ -1,7 +1,7 @@
 // /api/handoffs: the same private handoff store the MCP handoff_push / handoff_fetch tools use, as
 // plain HTTP for agents that cannot call MCP tools but can fetch a URL.
-//   GET  ?date=today|yesterday|all|YYYY-MM-DD &since= &brand= &agent= &q= &id= &list=1 &format=md|json
-//   POST JSON {title, markdown, brand?, agent?, tags?, filename?, day?}
+//   GET  ?date=today|yesterday|all|YYYY-MM-DD &since= &brand= &agent= &q= &id= &collection= &list=1 &format=md|json
+//   POST JSON {title, markdown, brand?, agent?, tags?, filename?, day?, collection?, overwrite?}
 // Files live in the private Vercel Blob store allsxxing-handoffs. The write key is required for both, sent as "Authorization: Bearer <key>", an x-skills-key
 // header, or ?key= (least safe: it shows wherever the URL is shown).
 import { CORS_HEADERS, preflight, presentedKey } from "@/lib/handler";
@@ -33,24 +33,25 @@ export async function GET(request: Request): Promise<Response> {
   const date = (p.get("date") ?? "").trim().toLowerCase();
   const since = parseDay(p.get("since"));
   const id = p.get("id");
-  const day = id || since || date === "all" ? null : parseDay(date || "today");
-  if (date && date !== "all" && !day && !since && !id) return err(400, "date must be today, yesterday, all or YYYY-MM-DD.");
+  const collection = p.get("collection");
+  const day = id || collection || since || date === "all" ? null : parseDay(date || "today");
+  if (date && date !== "all" && !day && !since && !id && !collection) return err(400, "date must be today, yesterday, all or YYYY-MM-DD.");
   const list = p.get("list") === "1" || p.get("list") === "true";
   try {
     const rows = await fetchHandoffs(
-      { day, since, id, brand: p.get("brand"), agent: p.get("agent"), query: p.get("q"), withContent: !list, limit: Number(p.get("limit") ?? 20) || 20 },
+      { day, since, id, collection, brand: p.get("brand"), agent: p.get("agent"), query: p.get("q"), withContent: !list, limit: Number(p.get("limit") ?? 20) || 20 },
     );
     const cut = fitBodies(rows);
     const note = cut ? ` ${cut} more listed without bodies: fetch them by id.` : "";
     if (p.get("format") === "json") {
       return Response.json(rows, { headers: { ...NO_STORE, ...(cut ? { "X-Handoffs-Truncated": String(cut) } : {}) } });
     }
-    const scope = id ? `id ${id}` : since ? `since ${since}` : day ?? "all days";
+    const scope = id ? `id ${id}` : collection ? `collection ${collection}` : since ? `since ${since}` : day ?? "all days";
     return new Response(renderHandoffs(rows, `Handoffs: ${scope} (${rows.length}).${note}`), {
       headers: { "Content-Type": "text/markdown; charset=utf-8", ...NO_STORE },
     });
   } catch (e) {
-    return err(502, (e as Error).message.slice(0, 200));
+    return err(e instanceof HandoffInputError ? 400 : 502, (e as Error).message.slice(0, 200));
   }
 }
 
@@ -73,6 +74,8 @@ export async function POST(request: Request): Promise<Response> {
         tags: Array.isArray(body.tags) ? body.tags.map(String) : undefined,
         filename: body.filename ? String(body.filename) : undefined,
         day: body.day ? String(body.day) : undefined,
+        collection: body.collection ? String(body.collection) : undefined,
+        overwrite: body.overwrite === true,
       },
     );
     return Response.json({ saved: true, ...h }, { status: 201, headers: NO_STORE });
