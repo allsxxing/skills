@@ -647,10 +647,13 @@
     "name": "dfs-parlaypro",
     "summary": "Use for live DFS player props and parlay builds (PrizePicks, Underdog, Betr) via /parlay, /props, or slate requests; runs verified de-vig +EV math, correlation checks, and tiered slip construction.",
     "category": "dfs",
-    "updated": "2026-12-04",
+    "updated": "2026-12-21",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
+    "requires_connectors": [
+      "firecrawl"
+    ],
     "canonical": {
       "platform": "claude",
       "version": "3.1.0",
@@ -693,10 +696,13 @@
     "name": "dfs-protocol",
     "summary": "Unified DFS betting protocol for today's sports slate. Combines full /PARLAY and /PROPS workflows with live data verification, Universal +EV framework, and AGENTS.md table formats. Activate on /parlay, /props, parlay protocol, props protocol, today's props, DFS slate, player props, build a slip, or similar requests for +EV analysis and picks.",
     "category": "uncategorized",
-    "updated": "2026-12-18",
+    "updated": "2026-12-21",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
+    "requires_connectors": [
+      "firecrawl"
+    ],
     "canonical": {
       "platform": "grok",
       "version": "1.0.0",

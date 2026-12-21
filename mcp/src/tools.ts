@@ -15,6 +15,7 @@ import {
 } from "@/lib/queue";
 import { REPO, categoryLabel, findSkill, loadBundle, needsAdaptation, optimizedFor, type SkillRecord } from "@/lib/registry";
 import { LISTING } from "@/lib/listing";
+import { checkConnectors, connectorBlock, connectorReport } from "@/lib/connectors";
 import { syncs } from "@/lib/queue";
 import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
 import { handoffKeyValid } from "@/lib/queue";
@@ -71,6 +72,15 @@ function statusLine(s: SkillRecord, platforms: string[]): string {
   const asIs = s.compatible_with?.length ? `, runs as-is on ${s.compatible_with.join(", ")}` : "";
   return `- ${s.name} (built for ${built ?? "none"}${asIs}; canonical ${s.canonical.platform ?? "none"} v${s.canonical.version}) | ${cells.join(" | ")}`;
 }
+
+const ConnectorsSchema = z
+  .array(z.string().max(120))
+  .max(300)
+  .optional()
+  .describe(
+    "The connectors this app has: connector ids (e.g. firecrawl) or the names of your tools (e.g. firecrawl_scrape). " +
+      "Pass them to have required connectors checked; omit and the reply tells you what to look for.",
+  );
 
 const FilesSchema = z
   .record(z.string(), z.string())
@@ -155,10 +165,12 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
         "The full file contents of one skill, for one platform. Omit platform to get the calling app's own copy, falling back to " +
         "the copy for the platform the skill is optimized for when that app has none. A skill optimized for another platform comes " +
         "with an ADAPT BEFORE USE preamble: follow the skill adapted to your platform, as it says. Returns file text, which can be " +
-        "long. For names and versions only, use skills_list; for a permanent port, use skills_port_task.",
+        "long. A skill that needs a connector (e.g. Firecrawl) opens with a REQUIRED CONNECTORS block that says which one this app " +
+        "lacks. For names and versions only, use skills_list; for a permanent port, use skills_port_task.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         name: z.string().min(1).max(64).describe("Skill name in kebab-case, e.g. dfs-parlaypro. Get names from skills_list."),
+        connectors: ConnectorsSchema,
         platform: z
           .string()
           .optional()
@@ -172,14 +184,15 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
           .describe("true returns the stored files with no adaptation preamble, e.g. when porting by hand."),
       },
     },
-    async ({ name, platform, raw }, extra) => {
+    async ({ name, platform, raw, connectors }, extra) => {
       const { bundle } = await loadBundle();
       const s = findSkill(bundle, name);
       if (!s) return fail(`No skill named "${name}". Call skills_list.`);
       const caller = platform ? slugify(platform) : callerPlatform(extra);
       const built = optimizedFor(s);
       const asIs = s.compatible_with?.length ? `; runs as-is on ${s.compatible_with.map((p) => spec(p).label).join(", ")}` : "";
-      const head = `Optimized for ${built ? spec(built).label : "no platform yet"}${asIs}.`;
+      const needs = connectorBlock(checkConnectors(bundle, s, connectors), s.name);
+      const head = `Optimized for ${built ? spec(built).label : "no platform yet"}${asIs}.${needs ? `\n\n${needs}` : ""}`;
       const own = caller ? s.files[caller] : undefined;
       if (caller && own) {
         const st = s.platforms[caller];
@@ -371,10 +384,11 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
           .optional()
           .describe("Names of every skill, Gem, Project, GPT or Space you hold for GJ, so the check-in can say which to delete."),
         method: z.string().max(120).optional().describe("How your routine runs, e.g. \"Gemini scheduled action\" or \"cron\"."),
+        connectors: ConnectorsSchema,
       },
     },
-    async ({ client, held, method }, extra) => {
-      const r = await checkin({ client, raw: callerClient(extra).raw, held, method, canWrite: opts.canWrite });
+    async ({ client, held, method, connectors }, extra) => {
+      const r = await checkin({ client, raw: callerClient(extra).raw, held, method, connectors, canWrite: opts.canWrite });
       return "error" in r ? fail(r.error as string) : json(r);
     },
   );
@@ -385,7 +399,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
 // What a brand-new app sees the first time it connects: who it is, what the registry holds, what
 // this app is missing, and the sync routine to offer GJ. GJ's rule is greet first, sync on his OK.
 
-async function onboardingReport(extra: unknown, canWrite: boolean): Promise<string> {
+async function onboardingReport(extra: unknown, canWrite: boolean, have?: string[]): Promise<string> {
   const { id, raw } = callerClient(extra);
   const [{ bundle, source }, seen] = await Promise.all([loadBundle(), clients()]);
   const me = id?.platform;
@@ -400,6 +414,22 @@ async function onboardingReport(extra: unknown, canWrite: boolean): Promise<stri
   const target = resolveClient(undefined, raw);
   const synced = await syncs();
   const mySync = synced.find((r) => r.client === target.client);
+
+  const needs = connectorReport(bundle, skills, have);
+  const connectorLines: string[] = needs.rows.length
+    ? [
+        "",
+        "REQUIRED CONNECTORS",
+        ...needs.rows.map((r) => `  ${r.skill}: needs ${r.requires.join(", ")}` + (r.missing?.length ? ` (MISSING here: ${r.missing.join(", ")})` : "")),
+        needs.missing === null
+          ? "  This app did not say which connectors it has. Check your own tool list for each one above " +
+            "(Firecrawl tools are named firecrawl_*). Tell GJ in one line which you lack, or call skills_onboard again with connectors."
+          : needs.missing.length
+            ? `  Tell GJ in one line: this app lacks ${needs.missing.map((m) => `${m.label} (for ${m.skills.join(", ")})`).join("; ")}.` +
+              needs.missing.map((m) => (m.setup ? `\n  Setup (${m.label}): ${m.setup}` : "")).join("")
+            : "  This app has every required connector.",
+      ]
+    : [];
 
   const who = me
     ? `You are ${spec(me).label} (platform id "${me}").`
@@ -421,6 +451,7 @@ async function onboardingReport(extra: unknown, canWrite: boolean): Promise<stri
           behind.map((m) => `  ${m.name}: ${m.state}`).join("\n")
         : `This app is current on all ${skills.length} skills.`
       : null,
+    ...connectorLines,
     "",
     "This connection can:",
     "  read  skills_list, skills_get, skills_status, skills_port_task, skills_whoami, skills_onboard, skills_checkin",
@@ -464,10 +495,12 @@ export function registerOnboardTool(server: McpServer, opts: ToolOpts): void {
       description:
         "The first-run report for this app: which app the registry thinks it is, how many skills the registry holds, which ones " +
         "this app is missing or behind on, whether this connection can save, and a suggested order of work. Read-only; it never " +
-        "pushes anything. Broader than skills_whoami, which returns only the missing list.",
+        "pushes anything. Also lists the connectors the registry's skills need (e.g. Firecrawl) and which this app lacks. Broader " +
+        "than skills_whoami, which returns only the missing list.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      inputSchema: { connectors: ConnectorsSchema },
     },
-    async (extra) => text(await onboardingReport(extra, opts.canWrite)),
+    async ({ connectors }, extra) => text(await onboardingReport(extra, opts.canWrite, connectors)),
   );
 }
 

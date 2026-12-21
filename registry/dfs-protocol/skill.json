@@ -60,5 +60,9 @@
       "platform": "grok",
       "note": "Pushed from Grok instance with full references"
     }
-  ]
+  ],
+  "requires_connectors": [
+    "firecrawl"
+  ],
+  "meta_changed": "2026-12-21"
 }

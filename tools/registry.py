@@ -25,6 +25,9 @@ Commands:
                             platform), the platforms that run it as-is, and whether agents on
                             other platforms get an adaptation preamble from skills_get
   redact <skill> --reason   delete a skill from main and refuse it if any app re-submits it
+  requires <skill> [ids...] set the connectors a skill needs (ids from registry/connectors.json);
+                            no ids clears it. skills_get, skills_onboard and skills_checkin tell an
+                            agent which of them it lacks
 
 Exclusion lives on the skill itself: "sync": "omitted" in skill.json keeps the files but serves
 them nowhere. A redacted skill has no folder left; registry/redacted.json keeps only a SHA-256
@@ -49,6 +52,7 @@ MARKET = ROOT / ".claude-plugin" / "marketplace.json"
 PLUGIN_NAME = "all-seeing-eyes"
 CATEGORIES = REG / "categories.json"
 REDACTED = REG / "redacted.json"
+CONNECTORS = REG / "connectors.json"
 ADMIN_PLATFORM = "registry-admin"
 UNCATEGORIZED = "uncategorized"
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
@@ -164,6 +168,20 @@ def categories():
     return json.loads(CATEGORIES.read_text()) if CATEGORIES.exists() else {}
 
 
+def connectors():
+    """Connector catalog: id -> label, kind, why, tool_prefixes, tools, setup, fallback."""
+    return json.loads(CONNECTORS.read_text()) if CONNECTORS.exists() else {}
+
+
+def requires_of(data):
+    """Connector ids a skill needs, deduped, in the order declared."""
+    out = []
+    for c in data.get("requires_connectors") or []:
+        if isinstance(c, str) and c.strip() and c.strip() not in out:
+            out.append(c.strip())
+    return out
+
+
 def name_hash(name):
     return hashlib.sha256(name.strip().lower().encode()).hexdigest()
 
@@ -262,6 +280,7 @@ ICON = {"current": "🟢 current", "behind": "🟠 behind", "missing": "⚪ miss
 def cmd_status(check=False):
     plats = all_platforms()
     cats = categories()
+    conns = connectors()
     rows, index, problems = [], [], []
     bundle = {"generated": today(), "platforms": plats, "skills": {}}
     omitted = []
@@ -275,8 +294,13 @@ def cmd_status(check=False):
         cat = category_of(data)
         if cat != UNCATEGORIZED and cat not in cats:
             problems.append(f"{data['name']}: category {cat!r} is not in registry/categories.json")
+        needs = requires_of(data)
+        for c in needs:
+            if c not in conns:
+                problems.append(f"{data['name']}: connector {c!r} is not in registry/connectors.json")
         entry_ = {"name": data["name"], "summary": data.get("summary", ""), "category": cat,
                   "updated": last_updated(data), **adapt_meta(data),
+                  **({"requires_connectors": needs} if needs else {}),
                   "canonical": data["canonical"], "platforms": {}}
         files = {}
         cells = []
@@ -304,6 +328,9 @@ def cmd_status(check=False):
                                                "description": "Not filed yet. Set one with skills_manage or tools/registry.py category."}),
                                 "skills": members[c]} for c in order if members[c] or c in cats}
     bundle["omitted"] = omitted
+    used = {c for e in index for c in e.get("requires_connectors", [])}
+    bundle["connectors"] = {k: {**v, "skills": sorted(e["name"] for e in index if k in e.get("requires_connectors", []))}
+                            for k, v in conns.items() if k in used}
     bundle["redacted"] = [{"hash": r["hash"], "date": r.get("date")} for r in redacted()]
     header = "| Skill | Canonical | " + " | ".join(label(p) for p in plats) + " |"
     rule = "|---|---|" + "---|" * len(plats)
@@ -532,6 +559,28 @@ def set_optimized(skill, platform, compatible=None, adapt=None):
     return f"optimized for {m['optimized_for']}{extra}, adapt {'auto' if m['adapt'] else 'off'}"
 
 
+def set_requires(skill, ids):
+    """Set the connectors a skill needs. An empty list clears it."""
+    if not NAME_RE.match(skill):
+        raise ValueError(f"invalid skill name {skill!r}")
+    sd = REG / skill
+    if not (sd / "skill.json").exists():
+        raise ValueError(f"no skill named {skill!r}")
+    known = connectors()
+    ids = [i.strip() for i in ids if i and i.strip()]
+    for i in ids:
+        if i not in known:
+            raise ValueError(f"unknown connector {i!r}; add it to registry/connectors.json first")
+    d = load(sd)
+    if ids:
+        d["requires_connectors"] = list(dict.fromkeys(ids))
+    else:
+        d.pop("requires_connectors", None)
+    d["meta_changed"] = today()
+    save(sd, d)
+    return f"requires {', '.join(ids)}" if ids else "requires no connectors"
+
+
 def redact(skill, reason):
     """Delete the skill's folder and record only a fingerprint of its name."""
     if not NAME_RE.match(skill):
@@ -563,6 +612,8 @@ def apply_admin(s):
         return set_category(skill, op.get("category", ""))
     if action == "optimize":
         return set_optimized(skill, op.get("platform"), op.get("compatible_with"), op.get("adapt"))
+    if action == "requires":
+        return set_requires(skill, op.get("connectors") or [])
     if action == "redact":
         if op.get("confirm") != f"redact {skill}":
             raise ValueError("redact needs confirm 'redact <name>'")
@@ -674,6 +725,7 @@ def main():
     op = sub.add_parser("optimize"); op.add_argument("skill"); op.add_argument("platform", nargs="?")
     op.add_argument("--compatible", help="comma-separated platforms that run it as-is; empty string clears")
     op.add_argument("--adapt", choices=["auto", "off"])
+    rq = sub.add_parser("requires"); rq.add_argument("skill"); rq.add_argument("ids", nargs="*")
     a = ap.parse_args()
     if a.cmd == "status":
         cmd_status(a.check)
@@ -685,7 +737,7 @@ def main():
         cmd_ingest(a.path)
     elif a.cmd == "fill-hashes":
         cmd_fill_hashes(a.base)
-    elif a.cmd in ("omit", "include", "category", "redact", "optimize"):
+    elif a.cmd in ("omit", "include", "category", "redact", "optimize", "requires"):
         try:
             if a.cmd == "omit":
                 msg = set_sync(a.skill, True, a.note)
@@ -696,6 +748,8 @@ def main():
             elif a.cmd == "optimize":
                 comp = None if a.compatible is None else a.compatible.split(",")
                 msg = set_optimized(a.skill, a.platform, comp, a.adapt)
+            elif a.cmd == "requires":
+                msg = set_requires(a.skill, a.ids)
             else:
                 msg = redact(a.skill, a.reason)
         except ValueError as e:

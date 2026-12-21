@@ -3,6 +3,7 @@
 import { classifyClient, slugify, spec } from "@/lib/platforms";
 import { SYNC_STALE_DAYS, lastSync, recordSync, syncState } from "@/lib/queue";
 import { categoryLabel, loadBundle, nameHash, REPO } from "@/lib/registry";
+import { connectorReport } from "@/lib/connectors";
 
 export const MCP_URL = "https://skills.allsxxing.com/api/mcp";
 export const CHECKIN_URL = "https://skills.allsxxing.com/api/checkin";
@@ -112,6 +113,8 @@ export interface CheckinInput {
   raw?: string;
   held?: string[];
   method?: string;
+  /** Connector ids or tool names this app has, to check required connectors against. */
+  connectors?: string[];
   cadence?: string;
   canWrite: boolean;
   /** false to report without recording (used by skills_onboard previews). */
@@ -167,6 +170,19 @@ export async function checkin(input: CheckinInput) {
     else if (!bundle.skills[n]) unknown.push(h);
   }
 
+  // Required connectors, for the skills this app holds when it said, else every skill that needs one.
+  const heldNames = new Set((input.held ?? []).map(slugify).filter(Boolean));
+  const scope = heldNames.size ? skills.filter((s) => heldNames.has(s.name)) : skills;
+  const needs = connectorReport(bundle, scope, input.connectors);
+  const requiredConnectors = needs.rows.length
+    ? {
+        skills: needs.rows,
+        ...(needs.missing
+          ? { missing: needs.missing, note: needs.missing.length ? "Tell GJ in one line which connector this app lacks." : "All present." }
+          : { note: "Pass connectors (ids or your tool names) to check them. Firecrawl tools are named firecrawl_*." }),
+      }
+    : undefined;
+
   const next = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
   return {
     client,
@@ -182,6 +198,7 @@ export async function checkin(input: CheckinInput) {
     ...(since ? {} : { first_sync: "First check-in: every skill is listed. Pull the ones this app uses with skills_get." }),
     ports_owed: input.canWrite ? portsOwed : portsOwed.length ? [`${portsOwed.length} owed; this connection is read-only`] : [],
     remove,
+    ...(requiredConnectors ? { required_connectors: requiredConnectors } : {}),
     not_in_registry: unknown.length
       ? { names: unknown, note: "Held here but not in the registry. Ask GJ before pushing them up." }
       : undefined,
