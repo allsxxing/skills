@@ -1,18 +1,20 @@
 // Agent handoffs: Markdown notes one AI agent leaves for another (Claude Duet, Grok, Grok Bot,
-// Gemini, Muse), so GJ never has to paste or re-brief. Stored in the PRIVATE Vercel Blob store
-// "allsxxing-handoffs" connected to this project (this registry repo is public, so handoffs never
-// go here):
+// Gemini, Muse), so GJ never has to paste or re-brief. Stored in a PRIVATE bucket (Cloudflare R2
+// allsxxing-handoffs, or the legacy Vercel Blob store until R2 is configured; see handoff-store.ts).
+// This registry repo is public, so handoffs never go here:
 //   handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md
 //   collections/<collection>/<file>.(md|json|txt)
 //   collections/<collection>/<slug>/<file>.(md|json|txt)
 // Dated files open with YAML frontmatter (title, agent, brand, day, tags, created). Collection
 // .md files keep that frontmatter plus collection. Collection .json and .txt files store raw
-// content. The SDK authenticates with the project's OIDC token and BLOB_STORE_ID, so no secret
-// is stored for it. MCP and HTTP callers still need the write key.
-import { BlobError, BlobNotFoundError, del, get, head, list, put } from "@vercel/blob";
+// content. MCP and HTTP callers need the handoff or write key.
+import { HandoffExistsError, handoffStore } from "./handoff-store";
 import { isValidName, slugify } from "./platforms";
 
-export const HANDOFF_STORE = "the private Vercel Blob store allsxxing-handoffs";
+/** Human name of the backend in use, for tool replies. */
+export function handoffStoreName(): string {
+  return handoffStore().name;
+}
 const PREFIX = "handoffs/";
 export const COLLECTION_PREFIX = "collections/";
 const PATH_RE = /^handoffs\/\d{4}-\d{2}-\d{2}\/[^/]+\/[^/]+\.md$/;
@@ -20,17 +22,6 @@ const COLLECTION_SLUG_RE = /^[a-z0-9-]+$/;
 const COLLECTION_FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(md|json|txt)$/;
 const COLLECTION_PATH_RE = /^collections\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?[A-Za-z0-9][A-Za-z0-9._-]*\.(md|json|txt)$/;
 export const MAX_HANDOFF_BYTES = 600_000;
-
-/** Test seam so unit tests can stub Blob without a live store. */
-export const handoffBlob = { put, get, list, del, head };
-
-export function resetHandoffBlob(): void {
-  handoffBlob.put = put;
-  handoffBlob.get = get;
-  handoffBlob.list = list;
-  handoffBlob.del = del;
-  handoffBlob.head = head;
-}
 
 export interface Handoff {
   id: string; // the repo path; stable, unique, and what handoff_delete takes
@@ -81,27 +72,21 @@ export async function copyHandoffToCollection(source: string, collection: string
   if (!isValidHandoffPath(src) || isCollectionPath(src)) {
     throw new HandoffInputError(`copy_from must be a dated handoff path like handoffs/2026-12-21/general/File_122126.md, not "${source}".`);
   }
-  let r;
+  let content: string | null;
   try {
-    r = await handoffBlob.get(src, { access: "private", useCache: false });
+    content = await handoffStore().get(src);
   } catch (e) {
     throw storageError(e);
   }
-  if (!r || r.statusCode !== 200) throw new HandoffInputError(`Handoff not found: ${src}`);
-  const content = await new Response(r.stream).text();
+  if (content === null) throw new HandoffInputError(`Handoff not found: ${src}`);
   const base = src.slice(src.lastIndexOf("/") + 1);
   const rel = collectionRelPath(base.replace(/\.md$/i, ""), filename || base);
   const path = `${COLLECTION_PREFIX}${slug}/${rel}`;
   if (!isValidCollectionPath(path)) throw new HandoffInputError("Invalid collection path.");
   try {
-    await handoffBlob.put(path, content, {
-      access: "private",
-      addRandomSuffix: false,
-      allowOverwrite: false,
-      contentType: contentTypeFor(collectionExt(rel)),
-    });
+    await handoffStore().put(path, content, { overwrite: false, contentType: contentTypeFor(collectionExt(rel)) });
   } catch (e) {
-    if (e instanceof BlobError && /exist/i.test(e.message)) {
+    if (e instanceof HandoffExistsError) {
       throw new HandoffInputError(`Already filed: ${path}. Nothing was changed.`);
     }
     throw storageError(e);
@@ -110,16 +95,18 @@ export async function copyHandoffToCollection(source: string, collection: string
 }
 
 function storageError(e: unknown): Error {
+  if (e instanceof HandoffInputError) return e;
   const m = (e as Error)?.message ?? String(e);
   if (/store.*not.*found|BLOB_STORE_ID|token/i.test(m)) return new Error(`Handoff storage is not reachable from this deployment: ${m.slice(0, 120)}`);
   return new Error(`Handoff storage error: ${m.slice(0, 160)}`);
 }
 
-/** "ready" when the private Blob store answers, otherwise a short reason. Never throws. */
+/** "ready" when the private store answers, otherwise a short reason. Never throws. */
 export async function handoffHealth(): Promise<string> {
   try {
-    const r = await handoffBlob.list({ prefix: PREFIX, limit: 1 });
-    return `ready (${HANDOFF_STORE}${r.blobs.length ? "" : ", empty"})`;
+    const store = handoffStore();
+    const r = await store.list(PREFIX, { limit: 1 });
+    return `ready (${store.name}${r.items.length ? "" : ", empty"})`;
   } catch (e) {
     return storageError(e).message;
   }
@@ -385,15 +372,10 @@ export async function pushHandoff(input: PushInput): Promise<Handoff> {
       const path = `${COLLECTION_PREFIX}${collection}/${rel}`;
       if (!isValidCollectionPath(path)) throw new HandoffInputError("Invalid collection path.");
       try {
-        await handoffBlob.put(path, content, {
-          access: "private",
-          addRandomSuffix: false,
-          allowOverwrite: overwrite,
-          contentType: contentTypeFor(ext),
-        });
+        await handoffStore().put(path, content, { overwrite, contentType: contentTypeFor(ext) });
         return { ...parseFile(path, content), created };
       } catch (e) {
-        if (!overwrite && e instanceof BlobError && /exist/i.test(e.message)) {
+        if (!overwrite && e instanceof HandoffExistsError) {
           rel = suffixedRelPath(rel);
           continue;
         }
@@ -409,16 +391,11 @@ export async function pushHandoff(input: PushInput): Promise<Handoff> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const path = `handoffs/${day}/${brand}/${filename}`;
     try {
-      await handoffBlob.put(path, content, {
-        access: "private",
-        addRandomSuffix: false,
-        allowOverwrite: false,
-        contentType: "text/markdown; charset=utf-8",
-      });
+      await handoffStore().put(path, content, { overwrite: false, contentType: "text/markdown; charset=utf-8" });
       return { ...parseFile(path, content), created };
     } catch (e) {
       // Never overwrite another agent's handoff: keep both under a suffixed name.
-      if (e instanceof BlobError && /exist/i.test(e.message)) {
+      if (e instanceof HandoffExistsError) {
         filename = filename.replace(/(-[a-z0-9]{4})?\.md$/, `-${Math.random().toString(36).slice(2, 6)}.md`);
         continue;
       }
@@ -437,10 +414,11 @@ async function listPrefix(prefix: string, pathOk: (path: string) => boolean): Pr
   const out: Listed[] = [];
   let cursor: string | undefined;
   try {
+    const store = handoffStore();
     do {
-      const r = await handoffBlob.list({ prefix, limit: 1000, cursor });
-      for (const b of r.blobs) if (pathOk(b.pathname)) out.push({ path: b.pathname, uploadedAt: new Date(b.uploadedAt).getTime() });
-      cursor = r.hasMore ? r.cursor : undefined;
+      const r = await store.list(prefix, { limit: 1000, cursor });
+      for (const b of r.items) if (pathOk(b.path)) out.push(b);
+      cursor = r.cursor;
     } while (cursor && out.length < 5000);
   } catch (e) {
     throw storageError(e);
@@ -448,19 +426,50 @@ async function listPrefix(prefix: string, pathOk: (path: string) => boolean): Pr
   return out;
 }
 
-async function listAll(): Promise<Listed[]> {
+/** Day folders (YYYY-MM-DD) that exist under handoffs/, from one cheap delimited list call. */
+async function listDays(): Promise<string[]> {
+  const days: string[] = [];
+  let cursor: string | undefined;
+  try {
+    const store = handoffStore();
+    do {
+      const r = await store.list(PREFIX, { limit: 1000, cursor, delimiter: "/" });
+      for (const f of r.folders) {
+        const day = f.slice(PREFIX.length).replace(/\/$/, "");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(day)) days.push(day);
+      }
+      cursor = r.cursor;
+    } while (cursor);
+  } catch (e) {
+    throw storageError(e);
+  }
+  return days;
+}
+
+/**
+ * Lists only the folders a query can match, so the hourly "anything new today?" checks cost one
+ * small list call instead of a scan of every handoff ever saved.
+ */
+async function listMatching(day: string | null, since: string | null, brand: string | null): Promise<Listed[]> {
+  const tail = (d: string) => `${PREFIX}${d}/${brand ? `${brand}/` : ""}`;
+  if (day) return since && day < since ? [] : listPrefix(tail(day), isValidHandoffPath);
+  if (since) {
+    const days = (await listDays()).filter((d) => d >= since);
+    const parts = await Promise.all(days.map((d) => listPrefix(tail(d), isValidHandoffPath)));
+    return parts.flat();
+  }
   return listPrefix(PREFIX, isValidHandoffPath);
 }
 
 async function readFile(path: string): Promise<Handoff> {
-  let r;
+  let content: string | null;
   try {
-    r = await handoffBlob.get(path, { access: "private", useCache: false });
+    content = await handoffStore().get(path);
   } catch (e) {
     throw storageError(e);
   }
-  if (!r || r.statusCode !== 200) throw new Error(`Handoff not found: ${path}`);
-  return parseFile(path, await new Response(r.stream).text());
+  if (content === null) throw new Error(`Handoff not found: ${path}`);
+  return parseFile(path, content);
 }
 
 async function readIfPresent(path: string): Promise<Handoff | null> {
@@ -516,7 +525,7 @@ export async function fetchHandoffs(fq: FetchQuery): Promise<Handoff[]> {
 
   const brand = fq.brand ? slugify(fq.brand) : null;
   const agent = fq.agent ? slugify(fq.agent) : null;
-  let items = await listAll();
+  let items = await listMatching(fq.day ?? null, fq.since ?? null, brand);
   if (fq.id) items = items.filter((i) => i.path === fq.id);
   items = items.filter(({ path }) => {
     const [, day, b] = path.split("/");
@@ -562,13 +571,9 @@ export async function deleteHandoff(id: string, confirmArchive = false): Promise
     throw new HandoffInputError("id must be a handoff path like handoffs/2026-12-13/general/Note_121326.md.");
   }
   try {
-    await handoffBlob.head(id);
-  } catch (e) {
-    if (e instanceof BlobNotFoundError) return false;
-    throw storageError(e);
-  }
-  try {
-    await handoffBlob.del(id);
+    const store = handoffStore();
+    if (!(await store.exists(id))) return false;
+    await store.del(id);
   } catch (e) {
     throw storageError(e);
   }
