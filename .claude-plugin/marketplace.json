@@ -110,6 +110,7 @@
         "./dist/claude/promo-code-hunter",
         "./dist/claude/prompt-engineer",
         "./dist/claude/quota-guard",
+        "./dist/claude/realsports-tracker",
         "./dist/claude/skill-sync",
         "./dist/claude/sleeper-draft-kit",
         "./dist/claude/start-sit-lineup",

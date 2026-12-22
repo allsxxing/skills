@@ -1662,6 +1662,52 @@
     }
   },
   {
+    "name": "realsports-tracker",
+    "summary": "",
+    "category": "uncategorized",
+    "updated": "2026-12-22",
+    "optimized_for": "claude",
+    "compatible_with": [],
+    "adapt": true,
+    "canonical": {
+      "platform": "claude",
+      "version": "1.0.0",
+      "updated": "2026-12-22"
+    },
+    "platforms": {
+      "claude": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-22",
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "perplexity": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "skill-sync",
     "summary": "Keeps every skill GJ builds in sync across Claude, Gemini, Grok, and Perplexity through the allsxxing/skills GitHub registry. Use when a skill is created or updated in any app, when GJ pastes a skill from Gemini, Grok, or Perplexity, when he asks which platform copies are outdated, or wants a skill ported to another platform. Triggers on /skillsync, /skills, sync skill, save skill to repo, push skill, port skill to Gemini/Grok/Perplexity, skill status, what's outdated, or the end of any skill-creator session.",
     "category": "agent-ops",

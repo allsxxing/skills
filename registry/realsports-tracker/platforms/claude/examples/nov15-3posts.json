@@ -1,0 +1,13 @@
+{"slips": [
+ {"id": "pondering-nov15", "stake": null, "payout": null, "pick_type": "NFL Card Week 10, 5 legs", "legs": [
+  {"sport": "NFL", "game": "unknown", "game_time": null, "player": "Jalen Coker", "team": "CAR", "stat": "Rec Yards", "direction": "OVER", "line": 46.5, "period": "FULL", "modifier": null, "original_line": null},
+  {"sport": "NFL", "game": "unknown", "game_time": null, "player": "Aaron Jones", "team": "MIN", "stat": "Rec Yards", "direction": "OVER", "line": 9.5, "period": "FULL", "modifier": null, "original_line": null},
+  {"sport": "NFL", "game": "unknown", "game_time": null, "player": "Woody Marks", "team": "HOU", "stat": "Rush Yards", "direction": "OVER", "line": 57.5, "period": "FULL", "modifier": null, "original_line": null},
+  {"sport": "NFL", "game": "unknown", "game_time": null, "player": "James Cook", "team": "BUF", "stat": "Rush Attempts", "direction": "OVER", "line": 18.5, "period": "FULL", "modifier": null, "original_line": null},
+  {"sport": "NFL", "game": "unknown", "game_time": null, "player": "Elijah Higgins", "team": "ARI", "stat": "Rec Yards", "direction": "OVER", "line": 16.5, "period": "FULL", "modifier": null, "original_line": null}
+ ]},
+ {"id": "steve-nov15", "stake": null, "payout": null, "pick_type": "Gamdom COMBO, 2 legs", "legs": [
+  {"sport": "NFL", "game": "CLE vs HOU", "game_time": null, "player": "Houston Texans", "team": "HOU", "stat": "Game Winner", "direction": "WIN", "line": null, "period": "FULL", "modifier": null, "original_line": null},
+  {"sport": "NFL", "game": "ATL vs KC", "game_time": null, "player": "Kansas City Chiefs", "team": "KC", "stat": "Game Winner", "direction": "WIN", "line": null, "period": "FULL", "modifier": null, "original_line": null}
+ ]}
+]}

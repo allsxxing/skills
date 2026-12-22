@@ -1,0 +1,25 @@
+{
+  "name": "realsports-tracker",
+  "summary": "",
+  "canonical": {
+    "platform": "claude",
+    "version": "1.0.0",
+    "updated": "2026-12-22"
+  },
+  "platforms": {
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "hash": "9889a9b8efe1",
+      "entry": "SKILL.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-22",
+      "platform": "claude",
+      "note": "Initial registry push by Muse at GJ direction Dec 21, 2026 so Claude Duet can fetch it. Local Muse copy was missing from registry, skills_get returned No skill named realsports-tracker. Protocol includes FROZEN status since Nov 15, 2026: no Real adds until GJ says go."
+    }
+  ]
+}
