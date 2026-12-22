@@ -1,0 +1,10 @@
+name = "allsxxing-handoffs"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "ed8bf772a9d9540ecf2a6d9cc689e21d"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "HANDOFFS"
+bucket_name = "allsxxing-handoffs"

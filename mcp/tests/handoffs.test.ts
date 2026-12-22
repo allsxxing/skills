@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { HandoffExistsError, type HandoffStore, parseListXml, setHandoffStore } from "../src/lib/handoff-store";
+import { HandoffExistsError, type HandoffStore, parseListXml, setHandoffStore, workerStore } from "../src/lib/handoff-store";
 import {
   HandoffInputError,
   collectionRelPath,
@@ -422,5 +422,65 @@ describe("storage backend behavior", () => {
     assert.equal(page.items[0].uploadedAt, Date.parse("2026-12-22T09:00:00.000Z"));
     assert.deepEqual(page.folders, ["handoffs/2026-12-22/"]);
     assert.equal(page.cursor, "tok&1");
+  });
+});
+
+describe("worker backend", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  function fakeWorker(handler: (req: Request) => Response | Promise<Response>) {
+    const seen: Request[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const req = new Request(input, init);
+      seen.push(req);
+      return handler(req);
+    }) as typeof fetch;
+    return seen;
+  }
+
+  it("sends the OIDC token and maps 412 to HandoffExistsError", async () => {
+    const seen = fakeWorker(() => new Response(JSON.stringify({ error: "already exists" }), { status: 412 }));
+    const store = workerStore("https://w.example/", async () => "tok123");
+    await assert.rejects(store.put("handoffs/2026-12-22/general/A_122226.md", "x", { overwrite: false, contentType: "text/markdown" }), HandoffExistsError);
+    assert.equal(seen[0].headers.get("authorization"), "Bearer tok123");
+    assert.equal(seen[0].headers.get("x-overwrite"), "0");
+    assert.equal(new URL(seen[0].url).pathname, "/o/handoffs/2026-12-22/general/A_122226.md");
+  });
+
+  it("returns null on 404 and passes list paging through", async () => {
+    fakeWorker((req) => {
+      const u = new URL(req.url);
+      if (u.pathname === "/list") {
+        assert.equal(u.searchParams.get("delimiter"), "/");
+        return Response.json({ items: [{ path: "handoffs/2026-12-22/general/A_122226.md", uploadedAt: 1 }], folders: ["handoffs/2026-12-22/"], cursor: "c2" });
+      }
+      return new Response("", { status: 404 });
+    });
+    const store = workerStore("https://w.example", async () => "t");
+    assert.equal(await store.get("handoffs/2026-12-22/general/Missing_122226.md"), null);
+    const page = await store.list("handoffs/", { delimiter: "/" });
+    assert.deepEqual(page.folders, ["handoffs/2026-12-22/"]);
+    assert.equal(page.cursor, "c2");
+  });
+
+  it("throws on an auth or server failure instead of returning an empty list", async () => {
+    fakeWorker(() => new Response(JSON.stringify({ error: "forbidden: wrong project" }), { status: 403 }));
+    const store = workerStore("https://w.example", async () => "t");
+    await assert.rejects(store.list("handoffs/"), /Handoff Worker list failed: HTTP 403 \(forbidden: wrong project\)/);
+  });
+});
+
+describe("worker backend URL", () => {
+  it("refuses to send the token over plain http", async () => {
+    let tokenAsked = false;
+    const store = workerStore("http://w.example", async () => {
+      tokenAsked = true;
+      return "t";
+    });
+    await assert.rejects(store.get("handoffs/2026-12-22/general/A_122226.md"), /must use https/);
+    assert.equal(tokenAsked, false);
   });
 });

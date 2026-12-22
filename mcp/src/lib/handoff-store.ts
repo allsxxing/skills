@@ -1,14 +1,17 @@
-// Storage backends for agent handoffs. Two are supported, chosen by env at request time:
+// Storage backends for agent handoffs, chosen by env at request time:
 //
-//   R2 (preferred): a private Cloudflare R2 bucket over its S3 API. Active when HANDOFFS_R2_BUCKET,
-//     R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY are all set.
-//   Vercel Blob (legacy): the private store allsxxing-handoffs, via the project's OIDC token.
-//     Used only while the R2 variables are missing, so a deploy never strands handoffs.
+//   Worker (default): the Cloudflare Worker allsxxing-handoffs (workers/handoffs-store), which holds
+//     a direct binding to the private R2 bucket allsxxing-handoffs. This app proves who it is with
+//     its Vercel OIDC token, so no storage secret exists anywhere. HANDOFFS_WORKER_URL overrides the URL.
+//   R2 direct: the same bucket over its S3 API. Used only when HANDOFFS_R2_BUCKET, R2_ACCOUNT_ID,
+//     R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY are all set.
+//   Vercel Blob (legacy): the private store allsxxing-handoffs. Used only when HANDOFF_STORE=blob.
 //
 // Every backend throws on a storage failure. None may answer an error with an empty list, because
 // an empty list reads to an agent as "nothing new".
 import { AwsClient } from "aws4fetch";
 import { BlobError, BlobNotFoundError, del, get, head, list, put } from "@vercel/blob";
+import { getVercelOidcToken } from "@vercel/oidc";
 
 export interface ListedObject {
   path: string;
@@ -141,6 +144,73 @@ function r2Store(env: NonNullable<ReturnType<typeof r2Env>>): HandoffStore {
   };
 }
 
+// ---------- Cloudflare Worker (default) ----------
+
+export const DEFAULT_WORKER_URL = "https://allsxxing-handoffs.all-seeing-eyes-ed8.workers.dev";
+
+async function workerFail(op: string, res: Response): Promise<never> {
+  const text = await res.text().catch(() => "");
+  let detail = "";
+  try {
+    detail = String((JSON.parse(text) as { error?: unknown }).error ?? "");
+  } catch {
+    detail = text;
+  }
+  throw new Error(`Handoff Worker ${op} failed: HTTP ${res.status}${detail ? ` (${detail.slice(0, 120)})` : ""}`);
+}
+
+/** The Worker backend. The token source is injectable for tests. */
+export function workerStore(baseUrl: string, token: () => Promise<string> = () => getVercelOidcToken()): HandoffStore {
+  const base = baseUrl.replace(/\/+$/, "");
+  const send = async (pathAndQuery: string, init: RequestInit = {}) => {
+    // The bearer is a live production OIDC token: never send it over plain HTTP.
+    if (new URL(base).protocol !== "https:") throw new Error(`Handoff Worker URL must use https: ${base}`);
+    const headers = new Headers(init.headers);
+    headers.set("authorization", `Bearer ${await token()}`);
+    return fetch(`${base}${pathAndQuery}`, { ...init, headers, cache: "no-store" });
+  };
+  const obj = (key: string) => `/o/${encodeKey(key)}`;
+
+  return {
+    name: "the private Cloudflare R2 bucket allsxxing-handoffs",
+    async put(path, body, opts) {
+      const res = await send(obj(path), {
+        method: "PUT",
+        headers: { "content-type": opts.contentType, "x-overwrite": opts.overwrite ? "1" : "0" },
+        body,
+      });
+      if (res.status === 412) throw new HandoffExistsError(`Already exists: ${path}`);
+      if (!res.ok) await workerFail("put", res);
+    },
+    async get(path) {
+      const res = await send(obj(path));
+      if (res.status === 404) return null;
+      if (!res.ok) await workerFail("get", res);
+      return res.text();
+    },
+    async list(prefix, opts = {}) {
+      const q = new URLSearchParams({ prefix, limit: String(opts.limit ?? 1000) });
+      if (opts.cursor) q.set("cursor", opts.cursor);
+      if (opts.delimiter) q.set("delimiter", opts.delimiter);
+      const res = await send(`/list?${q}`);
+      if (!res.ok) await workerFail("list", res);
+      const page = (await res.json()) as Partial<ListPage>;
+      if (!Array.isArray(page.items) || !Array.isArray(page.folders)) throw new Error("Handoff Worker list failed: malformed response");
+      return { items: page.items, folders: page.folders, cursor: page.cursor };
+    },
+    async exists(path) {
+      const res = await send(obj(path), { method: "HEAD" });
+      if (res.status === 404) return false;
+      if (!res.ok) await workerFail("head", res);
+      return true;
+    },
+    async del(path) {
+      const res = await send(obj(path), { method: "DELETE" });
+      if (!res.ok && res.status !== 404) await workerFail("delete", res);
+    },
+  };
+}
+
 // ---------- Vercel Blob (legacy) ----------
 
 const blobStore: HandoffStore = {
@@ -190,11 +260,13 @@ const blobStore: HandoffStore = {
 
 let override: HandoffStore | null = null;
 
-/** The backend in use for this request. R2 when its variables are set, else Vercel Blob. */
+/** The backend in use for this request: R2 direct when its keys are set, Blob when forced, else the Worker. */
 export function handoffStore(): HandoffStore {
   if (override) return override;
   const env = r2Env();
-  return env ? r2Store(env) : blobStore;
+  if (env) return r2Store(env);
+  if (process.env.HANDOFF_STORE?.trim().toLowerCase() === "blob") return blobStore;
+  return workerStore(process.env.HANDOFFS_WORKER_URL?.trim() || DEFAULT_WORKER_URL);
 }
 
 /** Test seam: pin a backend (pass null to go back to env selection). */
