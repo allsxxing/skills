@@ -1,17 +1,15 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BlobError, BlobNotFoundError } from "@vercel/blob";
+import { HandoffExistsError, type HandoffStore, parseListXml, setHandoffStore } from "../src/lib/handoff-store";
 import {
   HandoffInputError,
   collectionRelPath,
   copyHandoffToCollection,
   deleteHandoff,
   fetchHandoffs,
-  handoffBlob,
   isValidCollectionPath,
   isValidCollectionSlug,
   pushHandoff,
-  resetHandoffBlob,
   todayChicago,
 } from "../src/lib/handoffs";
 
@@ -19,80 +17,32 @@ type Stored = { body: string; uploadedAt: Date; contentType: string };
 
 function memoryStore() {
   const files = new Map<string, Stored>();
-
-  handoffBlob.put = (async (path: string, body: string, opts?: { allowOverwrite?: boolean; contentType?: string }) => {
-    if (files.has(path) && !opts?.allowOverwrite) throw new BlobError("This blob already exists");
-    files.set(path, {
-      body: String(body),
-      uploadedAt: new Date(),
-      contentType: opts?.contentType ?? "text/plain",
-    });
-    return {
-      url: path,
-      downloadUrl: path,
-      pathname: path,
-      contentType: opts?.contentType ?? "text/plain",
-      contentDisposition: "",
-      etag: "etag",
-    };
-  }) as unknown as typeof handoffBlob.put;
-
-  handoffBlob.get = (async (path: string) => {
-    const hit = files.get(path);
-    if (!hit) return null;
-    return {
-      statusCode: 200 as const,
-      stream: new Blob([hit.body]).stream(),
-      headers: new Headers(),
-      blob: {
-        url: path,
-        downloadUrl: path,
-        pathname: path,
-        contentDisposition: "",
-        cacheControl: "",
-        uploadedAt: hit.uploadedAt,
-        etag: "etag",
-        contentType: hit.contentType,
-        size: hit.body.length,
-      },
-    };
-  }) as unknown as typeof handoffBlob.get;
-
-  handoffBlob.list = (async (opts?: { prefix?: string }) => {
-    const prefix = opts?.prefix ?? "";
-    const blobs = [...files.entries()]
-      .filter(([path]) => path.startsWith(prefix))
-      .map(([pathname, hit]) => ({
-        url: pathname,
-        downloadUrl: pathname,
-        pathname,
-        size: hit.body.length,
-        uploadedAt: hit.uploadedAt,
-        etag: "etag",
-      }));
-    return { blobs, hasMore: false };
-  }) as unknown as typeof handoffBlob.list;
-
-  handoffBlob.head = (async (path: string) => {
-    const hit = files.get(path);
-    if (!hit) throw new BlobNotFoundError();
-    return {
-      size: hit.body.length,
-      uploadedAt: hit.uploadedAt,
-      pathname: path,
-      contentType: hit.contentType,
-      contentDisposition: "",
-      url: path,
-      downloadUrl: path,
-      cacheControl: "",
-      etag: "etag",
-    };
-  }) as unknown as typeof handoffBlob.head;
-
-  handoffBlob.del = (async (path: string) => {
-    files.delete(path);
-  }) as unknown as typeof handoffBlob.del;
-
+  const store: HandoffStore = {
+    name: "memory",
+    async put(path, body, opts) {
+      if (files.has(path) && !opts.overwrite) throw new HandoffExistsError("exists");
+      files.set(path, { body: String(body), uploadedAt: new Date(), contentType: opts.contentType });
+    },
+    async get(path) {
+      return files.get(path)?.body ?? null;
+    },
+    async list(prefix, opts = {}) {
+      const keys = [...files.keys()].filter((k) => k.startsWith(prefix));
+      if (opts.delimiter) {
+        const folders = [...new Set(keys.map((k) => k.slice(prefix.length)).filter((r) => r.includes("/")).map((r) => prefix + r.slice(0, r.indexOf("/") + 1)))];
+        const items = keys.filter((k) => !k.slice(prefix.length).includes("/")).map((path) => ({ path, uploadedAt: files.get(path)!.uploadedAt.getTime() }));
+        return { items, folders };
+      }
+      return { items: keys.map((path) => ({ path, uploadedAt: files.get(path)!.uploadedAt.getTime() })), folders: [] };
+    },
+    async exists(path) {
+      return files.has(path);
+    },
+    async del(path) {
+      files.delete(path);
+    },
+  };
+  setHandoffStore(store);
   return files;
 }
 
@@ -145,7 +95,7 @@ describe("collection storage and fetch", () => {
   });
 
   afterEach(() => {
-    resetHandoffBlob();
+    setHandoffStore(null);
   });
 
   it("stores collection .md with YAML frontmatter and collection field", async () => {
@@ -278,7 +228,7 @@ describe("archive delete protection", () => {
   });
 
   afterEach(() => {
-    resetHandoffBlob();
+    setHandoffStore(null);
   });
 
   it("blocks collection deletes without confirm_archive true", async () => {
@@ -322,7 +272,7 @@ describe("default handoffs behavior", () => {
   });
 
   afterEach(() => {
-    resetHandoffBlob();
+    setHandoffStore(null);
   });
 
   it("still stores dated handoffs under handoffs/ and ignores collection files in the default list", async () => {
@@ -393,7 +343,7 @@ describe("filing a dated handoff into a collection", () => {
     files = memoryStore();
   });
   afterEach(() => {
-    resetHandoffBlob();
+    setHandoffStore(null);
   });
 
   it("copies byte for byte, keeps the original and never overwrites", async () => {
@@ -411,5 +361,66 @@ describe("filing a dated handoff into a collection", () => {
   it("rejects collection paths and missing handoffs as sources", async () => {
     await assert.rejects(copyHandoffToCollection("collections/x/A.md", "ai-agents"), HandoffInputError);
     await assert.rejects(copyHandoffToCollection("handoffs/2026-12-20/general/Missing_122026.md", "ai-agents"), /not found/);
+  });
+});
+
+describe("storage backend behavior", () => {
+  afterEach(() => {
+    setHandoffStore(null);
+  });
+
+  it("lists only the asked day's folder for a day query", async () => {
+    const files = memoryStore();
+    const prefixes: string[] = [];
+    const base = (await import("../src/lib/handoff-store")).handoffStore();
+    setHandoffStore({ ...base, list: (p, o) => (prefixes.push(p), base.list(p, o)) });
+    files.set("handoffs/2026-12-21/general/Old_122126.md", { body: "---\nagent: muse\n---\nold\n", uploadedAt: new Date(), contentType: "text/markdown" });
+    files.set("handoffs/2026-12-22/general/New_122226.md", { body: "---\nagent: muse\n---\nnew\n", uploadedAt: new Date(), contentType: "text/markdown" });
+    const rows = await fetchHandoffs({ day: "2026-12-22" });
+    assert.deepEqual(rows.map((r) => r.filename), ["New_122226.md"]);
+    assert.deepEqual(prefixes, ["handoffs/2026-12-22/"]);
+  });
+
+  it("uses day folders for since queries", async () => {
+    const files = memoryStore();
+    for (const d of ["2026-12-20", "2026-12-21", "2026-12-22"]) {
+      files.set(`handoffs/${d}/general/N_${d}.md`, { body: "x\n", uploadedAt: new Date(), contentType: "text/markdown" });
+    }
+    const rows = await fetchHandoffs({ since: "2026-12-21" });
+    assert.deepEqual(rows.map((r) => r.day).sort(), ["2026-12-21", "2026-12-22"]);
+  });
+
+  it("fails loudly instead of returning an empty list when storage errors", async () => {
+    setHandoffStore({
+      name: "broken",
+      put: async () => {
+        throw new Error("HTTP 403");
+      },
+      get: async () => {
+        throw new Error("HTTP 403");
+      },
+      list: async () => {
+        throw new Error("HTTP 403 Forbidden");
+      },
+      exists: async () => {
+        throw new Error("HTTP 403");
+      },
+      del: async () => {
+        throw new Error("HTTP 403");
+      },
+    });
+    await assert.rejects(fetchHandoffs({ day: "today" }), /Handoff storage error/);
+    await assert.rejects(pushHandoff({ agent: "claude-duet", brand: "general", title: "T", markdown: "x" }), /Handoff storage error/);
+    await assert.rejects(deleteHandoff("handoffs/2026-12-22/general/T_122226.md"), /Handoff storage error/);
+  });
+
+  it("parses S3 list XML with escaping and continuation", () => {
+    const page = parseListXml(
+      `<?xml version="1.0"?><ListBucketResult><IsTruncated>true</IsTruncated><Contents><Key>handoffs/2026-12-22/general/A&amp;B_122226.md</Key><LastModified>2026-12-22T09:00:00.000Z</LastModified></Contents><CommonPrefixes><Prefix>handoffs/2026-12-22/</Prefix></CommonPrefixes><NextContinuationToken>tok&amp;1</NextContinuationToken></ListBucketResult>`,
+    );
+    assert.equal(page.items[0].path, "handoffs/2026-12-22/general/A&B_122226.md");
+    assert.equal(page.items[0].uploadedAt, Date.parse("2026-12-22T09:00:00.000Z"));
+    assert.deepEqual(page.folders, ["handoffs/2026-12-22/"]);
+    assert.equal(page.cursor, "tok&1");
   });
 });

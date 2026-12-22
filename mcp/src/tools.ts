@@ -19,7 +19,7 @@ import { checkConnectors, connectorBlock, connectorReport } from "@/lib/connecto
 import { syncs } from "@/lib/queue";
 import { checkin, resolveClient, routineSetup, syncRow } from "@/lib/sync";
 import { handoffKeyValid } from "@/lib/queue";
-import { HANDOFF_STORE, copyHandoffToCollection, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
+import { handoffStoreName, copyHandoffToCollection, deleteHandoff, fetchHandoffs, fitBodies, parseDay, pushHandoff, renderHandoffs } from "@/lib/handoffs";
 
 type Result = { content: Array<{ type: "text"; text: string }>; isError?: boolean };
 const text = (t: string): Result => ({ content: [{ type: "text", text: t }] });
@@ -821,7 +821,7 @@ export function registerWriteTools(server: McpServer): void {
 }
 
 // Agent handoffs (the "super brain"). Key-gated in both directions because handoffs hold private
-// business context; they live in a private Vercel Blob store, never in this public repo.
+// business context; they live in a private storage bucket (Cloudflare R2), never in this public repo.
 // Checked in every callback too, not only at registration: a legacy SSE message is routed by session id.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function keyOk(extra: any): Promise<boolean> {
@@ -839,7 +839,7 @@ export function registerHandoffTools(server: McpServer): void {
         "Saves one Markdown handoff (a brief, deliverable, status or context dump) to GJ's private handoff store so any other connected " +
         "agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can fetch it with handoff_fetch. Use when GJ says hand this off, save this for " +
         "Grok or Muse, push to the super brain, or at the end of work another agent should continue. Saved as " +
-        "handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md in a private Vercel Blob store; never the public skills repo. " +
+        "handoffs/YYYY-MM-DD/<brand>/FileName_MMDDYY.md in a private storage bucket; never the public skills repo. " +
         "Pass collection to store a permanent archive under collections/<collection>/ with no date prefix. Collection .md files keep YAML " +
         "frontmatter. Collection .json or .txt files store raw content. Pass overwrite true to replace INDEX.md or manifest.json. " +
         "To file an existing dated handoff into a collection unchanged, pass collection plus copy_from (its handoffs/ path) and no " +
@@ -888,7 +888,7 @@ export function registerHandoffTools(server: McpServer): void {
           ? `handoff_fetch (collection "${h.collection}")`
           : `handoff_fetch (date "${h.day}"${h.brand !== "general" ? `, brand "${h.brand}"` : ""})`;
         return text(
-          `Handoff saved: ${h.path} (${h.bytes} bytes, from ${h.agent}) in ${HANDOFF_STORE}. ` +
+          `Handoff saved: ${h.path} (${h.bytes} bytes, from ${h.agent}) in ${handoffStoreName()}. ` +
             `Any connected agent gets it with ${where}.`,
         );
       } catch (e) {
