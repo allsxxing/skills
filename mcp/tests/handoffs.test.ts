@@ -472,3 +472,15 @@ describe("worker backend", () => {
     await assert.rejects(store.list("handoffs/"), /Handoff Worker list failed: HTTP 403 \(forbidden: wrong project\)/);
   });
 });
+
+describe("worker backend URL", () => {
+  it("refuses to send the token over plain http", async () => {
+    let tokenAsked = false;
+    const store = workerStore("http://w.example", async () => {
+      tokenAsked = true;
+      return "t";
+    });
+    await assert.rejects(store.get("handoffs/2026-12-22/general/A_122226.md"), /must use https/);
+    assert.equal(tokenAsked, false);
+  });
+});

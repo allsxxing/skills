@@ -149,8 +149,9 @@ async function handle(request, env) {
       return new Response(null, { status: obj ? 200 : 404 });
     }
     case "PUT": {
-      const body = await request.text();
-      if (body.length > MAX_BODY) return fail(413, "body too large");
+      if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "body too large");
+      const body = await request.arrayBuffer();
+      if (body.byteLength > MAX_BODY) return fail(413, "body too large");
       const contentType = request.headers.get("content-type") ?? "text/plain; charset=utf-8";
       const overwrite = request.headers.get("x-overwrite") === "1";
       const stored = await putObject(env, key, body, contentType, overwrite);

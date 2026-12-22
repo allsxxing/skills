@@ -163,6 +163,8 @@ async function workerFail(op: string, res: Response): Promise<never> {
 export function workerStore(baseUrl: string, token: () => Promise<string> = () => getVercelOidcToken()): HandoffStore {
   const base = baseUrl.replace(/\/+$/, "");
   const send = async (pathAndQuery: string, init: RequestInit = {}) => {
+    // The bearer is a live production OIDC token: never send it over plain HTTP.
+    if (new URL(base).protocol !== "https:") throw new Error(`Handoff Worker URL must use https: ${base}`);
     const headers = new Headers(init.headers);
     headers.set("authorization", `Bearer ${await token()}`);
     return fetch(`${base}${pathAndQuery}`, { ...init, headers, cache: "no-store" });
