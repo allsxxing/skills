@@ -806,6 +806,46 @@
     }
   },
   {
+    "name": "firecrawl-sports-scout",
+    "summary": "Read-only sports data collector for the betting skills. Use when dfs-parlaypro needs today's slate, pick'em lines, sharp odds and movement, L5/L10/season game logs, injuries, live scores or weather; outputs a timestamped, source-tagged JSON snapshot plus a short Markdown summary through Firecrawl.",
+    "category": "uncategorized",
+    "updated": "2026-12-23",
+    "optimized_for": "claude",
+    "compatible_with": [],
+    "adapt": true,
+    "canonical": {
+      "platform": "claude",
+      "version": "1.0.0",
+      "updated": "2026-12-23"
+    },
+    "platforms": {
+      "claude": {
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": null
+      },
+      "gemini": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      },
+      "grok-bot": {
+        "state": "missing",
+        "version": null,
+        "updated": null,
+        "synced_from": null
+      }
+    }
+  },
+  {
     "name": "focus-my-energy",
     "summary": "Matches tasks to the user's current energy level: deep work when sharp, admin when fried. Use when the user asks what to work on next, says they are tired or sharp, shares a task list to sequence, seems overwhelmed, or just finished a draining activity.",
     "category": "productivity",

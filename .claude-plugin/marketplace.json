@@ -94,6 +94,7 @@
         "./dist/claude/dos-mas-all-purpose-ai-agent",
         "./dist/claude/fantasy-football-expert",
         "./dist/claude/fantasyfootball",
+        "./dist/claude/firecrawl-sports-scout",
         "./dist/claude/focus-my-energy",
         "./dist/claude/generate-fresh-ideas",
         "./dist/claude/gifx",

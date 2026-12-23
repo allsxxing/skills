@@ -1,0 +1,25 @@
+{
+  "name": "firecrawl-sports-scout",
+  "summary": "Read-only sports data collector for the betting skills. Use when dfs-parlaypro needs today's slate, pick'em lines, sharp odds and movement, L5/L10/season game logs, injuries, live scores or weather; outputs a timestamped, source-tagged JSON snapshot plus a short Markdown summary through Firecrawl.",
+  "canonical": {
+    "platform": "claude",
+    "version": "1.0.0",
+    "updated": "2026-12-23"
+  },
+  "platforms": {
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-23",
+      "hash": "fed725138bf7",
+      "entry": "SKILL.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "platform": "claude",
+      "note": "v0.1 new skill: read-only Firecrawl sports snapshot collector for dfs-parlaypro, with validator script (Muse slate test PASS Dec 21)"
+    }
+  ]
+}
