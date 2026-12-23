@@ -1,0 +1,25 @@
+{
+  "name": "mac-reboot-session-resume",
+  "summary": "Use only on an agent that can control the owner's Mac, when the owner is about to reboot or sends reboot, resume, or /resume. Snapshot active apps and sessions with the time, let the owner Quit All and restart, then restore in /lean mode.",
+  "canonical": {
+    "platform": "grok-bot",
+    "version": "1.0.0",
+    "updated": "2026-12-23"
+  },
+  "platforms": {
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-23",
+      "hash": "cc3d14967835",
+      "entry": "SKILL.md"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "platform": "grok-bot",
+      "note": "Lean Mac reboot and resume skill for agents with Mac access only."
+    }
+  ]
+}
