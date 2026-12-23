@@ -572,30 +572,30 @@
     ],
     "canonical": {
       "platform": "claude",
-      "version": "3.1.0",
-      "updated": "2026-11-14"
+      "version": "3.1.1",
+      "updated": "2026-12-23"
     },
     "platforms": {
       "claude": {
         "state": "current",
-        "version": "3.1.0",
-        "updated": "2026-11-14",
+        "version": "3.1.1",
+        "updated": "2026-12-23",
         "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "3.1.0",
         "updated": "2026-12-23",
         "synced_from": "3.1.0"
       },
       "grok": {
-        "state": "current",
+        "state": "behind",
         "version": "3.1.0",
         "updated": "2026-12-23",
         "synced_from": "3.1.0"
       },
       "grok-bot": {
-        "state": "current",
+        "state": "behind",
         "version": "3.1.0",
         "updated": "2026-12-23",
         "synced_from": "3.1.0"

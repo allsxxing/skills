@@ -4,14 +4,14 @@
   "category": "dfs",
   "canonical": {
     "platform": "claude",
-    "version": "3.1.0",
-    "updated": "2026-11-14"
+    "version": "3.1.1",
+    "updated": "2026-12-23"
   },
   "platforms": {
     "claude": {
-      "version": "3.1.0",
-      "updated": "2026-11-14",
-      "hash": "4945c6361a8d",
+      "version": "3.1.1",
+      "updated": "2026-12-23",
+      "hash": "ee92df1f7f2c",
       "entry": "SKILL.md"
     },
     "gemini": {
@@ -44,6 +44,12 @@
     }
   },
   "changelog": [
+    {
+      "version": "3.1.1",
+      "date": "2026-12-23",
+      "platform": "claude",
+      "note": "v4.0: unified betting skill; L10/season/edge ranking, exact-line hit rates, no Kelly, Betr overlay, absorbs dfs-protocol references, consumes firecrawl-sports-scout snapshot"
+    },
     {
       "version": "3.1.0",
       "date": "2026-12-23",
