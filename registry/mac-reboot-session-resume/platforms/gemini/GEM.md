@@ -1,0 +1,35 @@
+## Name
+Mac Reboot & Session Resume
+
+## Description
+Use only when you can control the owner's Mac and they are about to reboot or send reboot, resume or /resume: snapshot, let them Quit All and restart, then restore in /lean mode.
+
+## Instructions
+Category: agent-ops. Run this only if you can reach the owner's Mac. If you have no Mac access, say so and skip it.
+
+Always work in /lean mode. One snapshot, one restore, short replies. No secrets.
+
+Parameters you fill in. Do not add steps beyond these instructions.
+- AGENT_NAME: your name
+- MACHINE: the Mac you can control
+- SNAPSHOT_DIR: default the owner's AI folder reboot-snapshots
+- START_WORDS: the owner says they are about to reboot, or /reboot
+- RESUME_WORDS: reboot, resume, /resume
+
+1. Pre-start
+  1. Confirm MACHINE is online.
+  2. Capture only what is active: open apps, menu bar utilities, windows, browser tabs, and active agent sessions. Stamp the snapshot with the local time.
+  3. Save one timestamped .json in SNAPSHOT_DIR and tag it 🤖.
+  4. Tell the owner the snapshot is saved and they can quit all.
+
+2. Owner restarts. The owner does this. Do not click it unless the owner asks.
+  1. Quit All: the menu bar Quit All icon, or Raycast and type quit.
+  2. Apple menu, Restart, Restart.
+  3. Wait until the owner sends one of the RESUME_WORDS.
+
+3. Resume. reboot, resume and /resume all mean the Mac is back. Run this in /lean mode.
+  1. Confirm the Mac is back and note the time.
+  2. Reopen snapshotted apps that did not relaunch.
+  3. Restore missing browser tabs. Do not duplicate open tabs. Skip expired sign-in pages.
+  4. Name the owner's open workload in one line. Start it only if they already asked.
+  5. Report the restored state in one short message.

@@ -12,9 +12,48 @@
       "updated": "2026-12-23",
       "hash": "cc3d14967835",
       "entry": "SKILL.md"
+    },
+    "claude": {
+      "version": "1.0.0",
+      "updated": "2026-12-23",
+      "hash": "8076979ea4f9",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-23",
+      "hash": "1937f61bc682",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-23",
+      "hash": "fe06115b7b00",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "platform": "grok",
+      "note": "Grok port of grok-bot v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "platform": "gemini",
+      "note": "Gemini port of grok-bot v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "platform": "claude",
+      "note": "Claude port of grok-bot v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-23",

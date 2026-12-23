@@ -1354,22 +1354,22 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
         "state": "missing",
