@@ -1,6 +1,8 @@
 # ALL SEEING EYES Skill Registry
 
-One home for every skill GJ (@allsxxing) runs, tracked per AI app. Each skill keeps a Claude, Gemini, Grok, Grok Bot, ChatGPT, Perplexity (and any newly connected app) copy side by side, with versions, so drift between apps is visible and fixable.
+One home for every skill GJ (@allsxxing) runs, tracked per AI app. Each skill keeps a Claude, Gemini, Grok, Grok Bot, ChatGPT (and any newly connected app) copy side by side, with versions, so drift between apps is visible and fixable.
+
+Perplexity is retired (2026-12-23): it is never ported to, synced or reported. Old `platforms/perplexity` files are kept but not served.
 
 Live dashboard: [STATUS.md](STATUS.md)
 
@@ -41,7 +43,7 @@ Any app that connects is detected from its client name and gets its own column a
 ## Weekly sync
 
 Every app or agent that connects runs `skills_onboard`, which hands it a routine to create with its own scheduler
-(Claude routine, Gemini scheduled action, Grok Task, ChatGPT or Perplexity Task, or cron for Grok Bot and Muse).
+(Claude routine, Gemini scheduled action, Grok Task, ChatGPT Task, or cron for Grok Bot and Muse).
 The routine calls `skills_checkin` once a week. Check-ins are logged per client in Supabase `skill_syncs`, and
 `skills_status` shows each client's last check-in; no check-in for 8 days shows as behind. Setup: apply
 `supabase/migrations/20261215200000_skill_syncs.sql` to the queue's Supabase project first; until then check-ins
@@ -82,7 +84,6 @@ registry/<skill>/
   platforms/grok/PROJECT.md
   platforms/grok-bot/SKILL.md
   platforms/chatgpt/GPT.md
-  platforms/perplexity/SPACE.md
   platforms/<any-new-app>/...
 ```
 

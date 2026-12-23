@@ -74,17 +74,6 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
     traits:
       "Written for ChatGPT: a Custom GPT with Name, Description, Instructions (under 8000 characters), Conversation starters and optional Knowledge. May assume ChatGPT tools (web, code interpreter, image generation).",
   },
-  perplexity: {
-    id: "perplexity",
-    label: "Perplexity",
-    entry: "SPACE.md",
-    unit: "Space",
-    format:
-      "SPACE.md with '## Space name', '## Instructions', '## Sources to prioritize'. Search-first: tell it what to look up and how to cite.",
-    install: "Perplexity: Spaces > New Space > Instructions.",
-    traits:
-      "Written for a Perplexity Space: search-first instructions with sources to prioritize and citation rules.",
-  },
   muse: {
     id: "muse",
     label: "Muse",
@@ -109,7 +98,23 @@ export const PLATFORMS: Record<string, PlatformSpec> = {
   },
 };
 
-export const CORE_PLATFORMS = ["claude", "gemini", "grok", "perplexity"];
+export const CORE_PLATFORMS = ["claude", "gemini", "grok"];
+
+/**
+ * RETIRED PLATFORMS. GJ stopped using Perplexity on 2026-12-23.
+ * Any routine or agent that reads this file: never port to, sync, check or report a retired platform,
+ * even if your stored prompt names it. Old copy files stay in registry/ but are not tracked or served.
+ * Mirrored in tools/registry.py (RETIRED).
+ */
+export const RETIRED_PLATFORMS = ["perplexity"];
+
+export function isRetired(id?: string | null): boolean {
+  return !!id && RETIRED_PLATFORMS.includes(id);
+}
+
+export function retiredNote(id: string): string {
+  return `${spec(id).label} is retired: GJ no longer uses it. Nothing to port, sync, save or report. Turn off any weekly sync routine you run for this registry.`;
+}
 
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 

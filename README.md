@@ -27,7 +27,7 @@ One registry for every skill, on every AI app.
 
 ⚡@allsxxing (Skills) is the skill registry behind **ALL SEEING EYES** ([@allsxxingeyes](https://instagram.com/allsxxingeyes)), the creative studio of GJ Bordallo ([@allsxxing](https://instagram.com/allsxxing)).
 
-One source of truth for every skill, protocol, Gem, Project, GPT, and Space GJ runs across Claude, Grok, Gemini, ChatGPT, Perplexity, Muse, Dots, and any MCP client. Every agent runs the same playbook, in its own native format.
+One source of truth for every skill, protocol, Gem, Project, GPT, and Space GJ runs across Claude, Grok, Gemini, ChatGPT, Muse, Dots, and any MCP client. Every agent runs the same playbook, in its own native format.
 
 | | |
 | --- | --- |
@@ -60,8 +60,7 @@ flowchart LR
     B --> D["Grok / Grok Bot"]
     B --> E["Gemini"]
     B --> F["ChatGPT"]
-    B --> G["Perplexity"]
-    B --> H["Muse / Dots"]
+    B --> G["Muse / Dots"]
     C -. "check-in + sync" .-> B
     D -. "check-in + sync" .-> B
     E -. "check-in + sync" .-> B
@@ -73,7 +72,7 @@ Add a custom connector, sometimes called an MCP server, in your AI app and paste
 
 | App | Endpoint | Notes |
 | --- | --- | --- |
-| Claude, Grok, Gemini, Perplexity, Muse, Dots | `https://skills.allsxxing.com/api/mcp` | Streamable HTTP, no sign-in for reading |
+| Claude, Grok, Gemini, Muse, Dots | `https://skills.allsxxing.com/api/mcp` | Streamable HTTP, no sign-in for reading |
 | ChatGPT | `https://skills.allsxxing.com/api/chatgpt` | Uses ChatGPT `search` and `fetch` tools |
 | App does not identify itself | add `?platform=grok` | Replace `grok` with the platform name |
 
@@ -82,7 +81,7 @@ Add a custom connector, sometimes called an MCP server, in your AI app and paste
 
 - **Claude:** Settings, Connectors, Add custom connector. Name it `allsxxing Skills`, leave Authentication on **No sign-in**, transport Streamable HTTP.
 - **Grok:** Settings, Connect Apps, Add MCP Server. Paste the MCP endpoint as the Server URL.
-- **Gemini, Perplexity, ChatGPT, Muse, Dots:** look for Connectors, Apps, or MCP in settings. Choose Streamable HTTP if asked.
+- **Gemini, ChatGPT, Muse, Dots:** look for Connectors, Apps, or MCP in settings. Choose Streamable HTTP if asked.
 
 If an app refuses to connect, open the [health endpoint](https://skills.allsxxing.com/api/health) first. If it answers, the server is fine and the problem is the app's connector form.
 

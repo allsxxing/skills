@@ -63,9 +63,11 @@ KNOWN = {
     "grok": {"label": "Grok", "entry": "PROJECT.md"},
     "grok-bot": {"label": "Grok Bot", "entry": "SKILL.md"},
     "chatgpt": {"label": "ChatGPT", "entry": "GPT.md"},
-    "perplexity": {"label": "Perplexity", "entry": "SPACE.md"},
 }
-CORE = ["claude", "gemini", "grok", "perplexity"]
+CORE = ["claude", "gemini", "grok"]
+# Platforms GJ stopped using (Perplexity, 2026-12-23). Never port to, sync or report them.
+# Old copy files stay in the repo. Mirrored in mcp/src/lib/platforms.ts (RETIRED_PLATFORMS).
+RETIRED = {"perplexity"}
 
 
 def label(p):
@@ -235,7 +237,7 @@ def all_platforms():
         pdir = sd / "platforms"
         if pdir.exists():
             found.update(d.name for d in pdir.iterdir() if d.is_dir())
-    extra = sorted(found - set(CORE))
+    extra = sorted(found - set(CORE) - RETIRED)
     return CORE + extra
 
 
@@ -456,6 +458,8 @@ def check_names(skill, platform):
     for n in (skill, platform):
         if not NAME_RE.match(n):
             sys.exit(f"Invalid name {n!r}: use lowercase letters, digits and hyphens")
+    if platform in RETIRED:
+        sys.exit(f"{platform} is retired: nothing to port or save")
 
 
 def cmd_import(skill, platform, src, note, promote, version=None):
@@ -641,6 +645,9 @@ def cmd_ingest(path):
                 raise ValueError("bad skill or platform name")
             if platform == ADMIN_PLATFORM:
                 applied.append({"id": sid, "skill": skill, "platform": platform, "version": apply_admin(s)})
+                continue
+            if platform in RETIRED:
+                skipped.append({"id": sid, "reason": f"{platform} is retired"})
                 continue
             if is_redacted(skill):
                 skipped.append({"id": sid, "reason": "skill was redacted from the registry"})
