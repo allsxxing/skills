@@ -115,6 +115,7 @@
         "./dist/claude/sleeper-draft-kit",
         "./dist/claude/start-sit-lineup",
         "./dist/claude/trillipino",
+        "./dist/claude/trillipino-voice",
         "./dist/claude/universal-lean-budget-workflow",
         "./dist/claude/weekly-fantasy-newsletter"
       ]

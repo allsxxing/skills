@@ -15,35 +15,59 @@
       "entry": "SKILL.md"
     },
     "gemini": {
-      "version": "1.0.1",
-      "updated": "2026-11-15",
-      "hash": "fc7f95ce8e53",
+      "version": "2.0.1",
+      "updated": "2026-12-23",
+      "hash": "9eb6877e3c30",
       "entry": "GEM.md",
       "synced_from": "2.0.1"
     },
     "grok": {
-      "version": "1.0.0",
-      "updated": "2026-11-15",
+      "version": "2.0.1",
+      "updated": "2026-12-23",
       "hash": "549217923cea",
       "entry": "PROJECT.md",
       "synced_from": "2.0.1"
     },
     "perplexity": {
-      "version": "1.0.0",
-      "updated": "2026-11-15",
+      "version": "2.0.1",
+      "updated": "2026-12-23",
       "hash": "7f0daa2f180d",
       "entry": "SPACE.md",
       "synced_from": "2.0.1"
     },
     "grok-bot": {
-      "version": "1.0.0",
-      "updated": "2026-12-04",
+      "version": "2.0.1",
+      "updated": "2026-12-23",
       "hash": "c2f13875580a",
       "entry": "SKILL.md",
       "synced_from": "2.0.1"
     }
   },
   "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-23",
+      "platform": "grok-bot",
+      "note": "Port of canonical claude v2.0.1 verified current; version re-recorded at canonical"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-23",
+      "platform": "perplexity",
+      "note": "Port of canonical claude v2.0.1 verified current; version re-recorded at canonical"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-23",
+      "platform": "grok",
+      "note": "Port of canonical claude v2.0.1 verified current; version re-recorded at canonical"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-23",
+      "platform": "gemini",
+      "note": "Port of canonical claude v2.0.1 verified current; version re-recorded at canonical; entry file renamed GEMUI_md to GEM.md"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

@@ -647,7 +647,7 @@
     "name": "dfs-parlaypro",
     "summary": "Use for live DFS player props and parlay builds (PrizePicks, Underdog, Betr) via /parlay, /props, or slate requests; runs verified de-vig +EV math, correlation checks, and tiered slip construction.",
     "category": "dfs",
-    "updated": "2026-12-21",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -667,27 +667,27 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "3.1.0",
+        "updated": "2026-12-23",
         "synced_from": "3.1.0"
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "3.1.0",
+        "updated": "2026-12-23",
         "synced_from": "3.1.0"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "3.1.0",
+        "updated": "2026-12-23",
         "synced_from": "3.1.0"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
+        "state": "current",
+        "version": "3.1.0",
+        "updated": "2026-12-23",
         "synced_from": "3.1.0"
       }
     }
@@ -1159,7 +1159,7 @@
     "name": "handoff-fetch",
     "summary": "Pulls the Markdown handoffs other agents left in GJ's private super brain, today's by default, and works from them as context. Use when GJ says fetch today's handoffs, check the super brain, pick up where Claude or Grok left off, or names a brand's handoffs. Triggers on /handoff fetch, /handoffs, fetch handoffs, super brain, what did Claude leave.",
     "category": "agent-ops",
-    "updated": "2026-12-18",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1188,9 +1188,9 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-18",
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-23",
         "synced_from": "1.0.1"
       },
       "grok-bot": {
@@ -1205,7 +1205,7 @@
     "name": "handoff-push",
     "summary": "Leaves a Markdown handoff in GJ's private super brain so any other agent (Claude Duet, Grok, Grok Bot, Gemini, Muse) can pick it up with no pasting or re-briefing. Use when GJ says hand this off, save this for Grok or Muse, push to the super brain, or at the end of work another agent should continue. Triggers on /handoff, /handoff push, hand off, super brain.",
     "category": "agent-ops",
-    "updated": "2026-12-18",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1234,9 +1234,9 @@
         "synced_from": "1.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-18",
+        "state": "current",
+        "version": "1.0.1",
+        "updated": "2026-12-23",
         "synced_from": "1.0.1"
       },
       "grok-bot": {
@@ -1297,7 +1297,7 @@
     "name": "league-tone",
     "summary": "Draft all Sleeper / 10 FOR $10 / FantasyX league communication in GJ Bordallo exact H-Town trill tone. Use for recruitment DMs, run-it-back messages, commissioner notes, announcements, dues reminders, X Champion posts, weekly recaps, chat templates, and any league manager outreach. Triggers on league DM, recruit message, commissioner note, league announcement, dues note, X crowning, preseason tease, or any request to write league-related communication.",
     "category": "fantasyx",
-    "updated": "2026-12-18",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1314,27 +1314,27 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "2.0.0",
+        "updated": "2026-12-23",
         "synced_from": "2.0.0"
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.2",
-        "updated": "2026-12-18",
+        "state": "current",
+        "version": "2.0.0",
+        "updated": "2026-12-23",
         "synced_from": "2.0.0"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "2.0.0",
+        "updated": "2026-12-23",
         "synced_from": "2.0.0"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
+        "state": "current",
+        "version": "2.0.0",
+        "updated": "2026-12-23",
         "synced_from": "2.0.0"
       }
     }
@@ -1619,7 +1619,7 @@
     "name": "prompt-engineer",
     "summary": "Automatically upgrades any raw or weak prompt into an expertly engineered, high-performance version. Use when the user says improve this prompt, optimize prompt, engineer this prompt, rewrite prompt, better prompt for, prompt upgrade, enhance my prompt, make this prompt better, or pastes a rough task and wants a production-ready version. Outputs the final engineered prompt inside a clean codeblock, optimized for the target AI platform or agent (Grok, Claude, GPT, Gemini, Midjourney, Flux, Runway, Cursor, custom agents, etc.).",
     "category": "creative",
-    "updated": "2026-12-21",
+    "updated": "2026-12-23",
     "optimized_for": "grok",
     "compatible_with": [],
     "adapt": true,
@@ -1654,10 +1654,10 @@
         "synced_from": "1.0.3"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.2",
-        "updated": "2026-12-21",
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.3",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.3"
       }
     }
   },
@@ -1711,7 +1711,7 @@
     "name": "realsports-tracker",
     "summary": "",
     "category": "uncategorized",
-    "updated": "2026-12-22",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1728,22 +1728,22 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",
@@ -1757,7 +1757,7 @@
     "name": "skill-sync",
     "summary": "Keeps every skill GJ builds in sync across Claude, Gemini, Grok, and Perplexity through the allsxxing/skills GitHub registry. Use when a skill is created or updated in any app, when GJ pastes a skill from Gemini, Grok, or Perplexity, when he asks which platform copies are outdated, or wants a skill ported to another platform. Triggers on /skillsync, /skills, sync skill, save skill to repo, push skill, port skill to Gemini/Grok/Perplexity, skill status, what's outdated, or the end of any skill-creator session.",
     "category": "agent-ops",
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
@@ -1774,27 +1774,27 @@
         "synced_from": null
       },
       "gemini": {
-        "state": "behind",
-        "version": "1.0.1",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "2.0.1",
+        "updated": "2026-12-23",
         "synced_from": "2.0.1"
       },
       "grok": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "2.0.1",
+        "updated": "2026-12-23",
         "synced_from": "2.0.1"
       },
       "perplexity": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-11-15",
+        "state": "current",
+        "version": "2.0.1",
+        "updated": "2026-12-23",
         "synced_from": "2.0.1"
       },
       "grok-bot": {
-        "state": "behind",
-        "version": "1.0.0",
-        "updated": "2026-12-04",
+        "state": "current",
+        "version": "2.0.1",
+        "updated": "2026-12-23",
         "synced_from": "2.0.1"
       }
     }
@@ -1941,7 +1941,7 @@
     "name": "trillipino-voice",
     "summary": "Speak as Trillipino (@trillxpino), GJ's no-face Filipino American tito character, using the saved custom Gemini TTS voices. Use when asked for a Trillipino voiceover, VO, ad read, voice line, audio clip or TTS render, or when any agent needs the Trillipino voice. Recalls the same designed voice every time by its voice ID.",
     "category": "uncategorized",
-    "updated": "2026-12-21",
+    "updated": "2026-12-23",
     "optimized_for": "gemini",
     "compatible_with": [],
     "adapt": true,
@@ -1952,10 +1952,10 @@
     },
     "platforms": {
       "claude": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "gemini": {
         "state": "current",
@@ -1964,16 +1964,16 @@
         "synced_from": null
       },
       "grok": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "perplexity": {
-        "state": "missing",
-        "version": null,
-        "updated": null,
-        "synced_from": null
+        "state": "current",
+        "version": "1.0.0",
+        "updated": "2026-12-23",
+        "synced_from": "1.0.0"
       },
       "grok-bot": {
         "state": "missing",

@@ -36,13 +36,20 @@
       "synced_from": "1.0.3"
     },
     "grok-bot": {
-      "version": "1.0.2",
-      "updated": "2026-12-21",
+      "version": "1.0.3",
+      "updated": "2026-12-23",
       "hash": "282dea63e3c0",
-      "entry": "SKILL.md"
+      "entry": "SKILL.md",
+      "synced_from": "1.0.3"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-23",
+      "platform": "grok-bot",
+      "note": "Port of canonical grok v1.0.3 verified current; version re-recorded at canonical"
+    },
     {
       "version": "1.0.2",
       "date": "2026-12-21",
