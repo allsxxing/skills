@@ -181,7 +181,7 @@ tbody tr.grp th span { font-family: var(--sans); font-size: 11px; margin-left: 6
 .pf-claude { background: var(--xx-pink); }
 .pf-gemini { background: var(--xx-cyan); }
 .pf-grok, .pf-grok-bot { background: var(--xx-green); }
-.pf-chatgpt, .pf-perplexity { background: var(--xx-yellow); }
+.pf-chatgpt { background: var(--xx-yellow); }
 .asis { color: var(--mute); font-size: 11px; }
 .tabs + .groupby { margin-top: 10px; }
 .chip { margin-left: 6px; padding: 1px 8px; font-family: var(--sans); font-size: 12px; border: 1px solid var(--ink); background: var(--paper); }

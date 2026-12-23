@@ -169,20 +169,6 @@ export const AGENTS: readonly AgentConnect[] = [
     key: PATH_KEY,
     note: "Keep ?platform=dots on the end so skills come adapted to Dots.",
   },
-  {
-    id: "perplexity",
-    label: "Perplexity",
-    group: "ai-plus",
-    steps: [
-      "Open Plugins in the sidebar (or Customize, then Connectors).",
-      "Choose Add custom, then Connector, then Add MCP connector, then Remote.",
-      "Name it allsxxing Skills and paste the address below as MCP Server URL.",
-      "Authentication: None. Transport: Streamable HTTP. Then Add.",
-    ],
-    url: MCP,
-    keyedUrl: KEYED_URL,
-    key: "Paste the key-in-path address and keep Authentication on None.",
-  },
 ];
 
 /** Registry skills that only work with a key, and the tier each one needs. */

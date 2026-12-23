@@ -1,6 +1,6 @@
 // Weekly sync: every app or agent that connects sets up its own weekly routine, checks in with
 // skills_checkin (or GET /api/checkin), and gets back exactly what changed since its last check-in.
-import { classifyClient, slugify, spec } from "@/lib/platforms";
+import { classifyClient, isRetired, retiredNote, slugify, spec } from "@/lib/platforms";
 import { SYNC_STALE_DAYS, lastSync, recordSync, syncState } from "@/lib/queue";
 import { categoryLabel, loadBundle, nameHash, REPO } from "@/lib/registry";
 import { connectorReport } from "@/lib/connectors";
@@ -43,10 +43,6 @@ const SCHEDULERS: Record<string, { label: string; how: string }> = {
   chatgpt: {
     label: "ChatGPT",
     how: "Create a weekly scheduled Task in ChatGPT, Fridays 1:00 PM CT, with the prompt below.",
-  },
-  perplexity: {
-    label: "Perplexity",
-    how: "Create a weekly scheduled Task in Perplexity, Fridays 1:00 PM CT, with the prompt below.",
   },
   muse: {
     label: "Muse",
@@ -126,7 +122,21 @@ export async function checkin(input: CheckinInput) {
   const { bundle, source } = await loadBundle();
   if (!client) {
     return {
-      error: "Could not tell which app this is. Pass client, e.g. claude-duet, gemini, grok, grok-bot, chatgpt, perplexity, muse.",
+      error: "Could not tell which app this is. Pass client, e.g. claude-duet, gemini, grok, grok-bot, chatgpt, muse.",
+    };
+  }
+  // A retired app gets nothing to update or port, and its check-in is not recorded.
+  const retired = [platform, client].find((id) => isRetired(id));
+  if (retired) {
+    return {
+      client,
+      platform: platform ?? null,
+      retired: true,
+      note: retiredNote(retired),
+      recorded: false,
+      updated: [],
+      ports_owed: [],
+      remove: [],
     };
   }
   // Never record against the deploy snapshot: it can be older than main, and the check-in time would

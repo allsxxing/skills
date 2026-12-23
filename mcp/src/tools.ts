@@ -2,7 +2,7 @@
 // Read tools are public (the repo is public). Write tools register only on the key-gated handler.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { CORE_PLATFORMS, adaptationPreamble, classifyClient, detectPlatform, isValidName, slugify, spec } from "@/lib/platforms";
+import { CORE_PLATFORMS, adaptationPreamble, classifyClient, detectPlatform, isRetired, isValidName, retiredNote, slugify, spec } from "@/lib/platforms";
 import {
   clients,
   dispatchConfigured,
@@ -121,6 +121,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
     },
     async ({ platform, search, category, built_for, limit, offset }) => {
       const { bundle, source } = await loadBundle();
+      if (platform && isRetired(slugify(platform))) return fail(retiredNote(slugify(platform)));
       const plats = platform ? [slugify(platform)] : bundle.platforms;
       const q = search?.toLowerCase().trim();
       const cat = category ? slugify(category) : undefined;
@@ -175,7 +176,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
           .string()
           .optional()
           .describe(
-            "claude, gemini, grok, grok-bot, chatgpt, perplexity, muse, dots, or any connected app id. Omit to use the calling app. " +
+            "claude, gemini, grok, grok-bot, chatgpt, muse, dots, or any connected app id. Omit to use the calling app. " +
               "Agents with a generic user-agent should pass their own id so the skill is adapted to them.",
           ),
         raw: z
@@ -189,6 +190,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const s = findSkill(bundle, name);
       if (!s) return fail(`No skill named "${name}". Call skills_list.`);
       const caller = platform ? slugify(platform) : callerPlatform(extra);
+      if (caller && isRetired(caller)) return fail(retiredNote(caller));
       const built = optimizedFor(s);
       const asIs = s.compatible_with?.length ? `; runs as-is on ${s.compatible_with.map((p) => spec(p).label).join(", ")}` : "";
       const needs = connectorBlock(checkConnectors(bundle, s, connectors), s.name);
@@ -239,13 +241,16 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       },
     },
     async ({ detail }) => {
-      const [{ bundle, source }, queue, seen, storage, synced] = await Promise.all([
+      const [{ bundle, source }, queue, allSeen, storage, allSynced] = await Promise.all([
         loadBundle(),
         pending(),
         clients(),
         queueHealth(),
         syncs(),
       ]);
+      // Retired platforms are never reported, even if they connected or checked in before.
+      const seen = allSeen.filter((c) => !isRetired(c.platform));
+      const synced = allSynced.filter((r) => !isRetired(r.client) && !isRetired(r.platform));
       const syncedIds = new Set(synced.flatMap((r) => [r.client, r.platform ?? ""]));
       // Columns are the registry's own platforms. A client that merely connects never becomes a
       // column; it earns one the first time it submits a skill, which puts it in the bundle.
@@ -316,6 +321,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       if (!s) return fail(`No skill named "${name}".`);
       const target = platform ? slugify(platform) : callerPlatform(extra);
       if (!target) return fail("Could not tell which platform you are. Pass platform explicitly.");
+      if (isRetired(target)) return fail(retiredNote(target));
       const cp = s.canonical.platform;
       if (!cp || !s.files[cp]) return fail(`${s.name} has no canonical copy.`);
       const t = spec(target);
@@ -355,6 +361,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const me = callerPlatform(extra);
       const { bundle } = await loadBundle();
       if (!me) return text("Platform not detected from this connection. Pass platform explicitly to other tools.");
+      if (isRetired(me)) return text(retiredNote(me));
       const todo = Object.values(bundle.skills)
         .filter((s) => (s.platforms[me]?.state ?? "missing") !== "current")
         .map((s) => `${s.name}: ${s.platforms[me]?.state ?? "missing"}`);
@@ -377,7 +384,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
         client: z
           .string()
           .optional()
-          .describe("Your client id: claude-duet, claude-code, claude, gemini, grok, grok-bot, chatgpt, perplexity, muse, or your own. Omit to detect it."),
+          .describe("Your client id: claude-duet, claude-code, claude, gemini, grok, grok-bot, chatgpt, muse, or your own. Omit to detect it."),
         held: z
           .array(z.string())
           .max(200)
@@ -403,6 +410,7 @@ async function onboardingReport(extra: unknown, canWrite: boolean, have?: string
   const { id, raw } = callerClient(extra);
   const [{ bundle, source }, seen] = await Promise.all([loadBundle(), clients()]);
   const me = id?.platform;
+  if (me && isRetired(me)) return retiredNote(me);
   const skills = Object.values(bundle.skills).sort((a, b) => a.name.localeCompare(b.name));
   const known = me ? seen.find((c) => c.platform === me) : undefined;
   const firstTime = !known;
@@ -734,6 +742,7 @@ export function registerWriteTools(server: McpServer): void {
       const platform = args.platform ? slugify(args.platform) : callerPlatform(extra);
       if (!isValidName(name)) return fail(`Invalid skill name "${args.name}".`);
       if (!platform || !isValidName(platform)) return fail("Could not tell which platform this is. Pass platform explicitly.");
+      if (isRetired(platform)) return fail(retiredNote(platform));
       const files = normalizeFiles(platform, args.files, args.content);
       if (typeof files === "string") return fail(files);
       try {
@@ -784,6 +793,7 @@ export function registerWriteTools(server: McpServer): void {
     async (args, extra) => {
       const platform = args.platform ? slugify(args.platform) : callerPlatform(extra);
       if (!platform || !isValidName(platform)) return fail("Could not tell which platform this is. Pass platform explicitly.");
+      if (isRetired(platform)) return fail(retiredNote(platform));
       const results: string[] = [];
       for (const item of args.skills) {
         const name = slugify(item.name);
@@ -973,7 +983,7 @@ export function registerHandoffTools(server: McpServer): void {
 export const READ_INSTRUCTIONS =
   `${LISTING.title}: ${LISTING.short}\n\n` +
   "This is GJ Bordallo's (@allsxxing) skill registry: the single source of truth for every skill, protocol, Gem, Project, custom GPT " +
-  "and Space he uses across Claude, Gemini, Grok, Grok Bot, ChatGPT, Perplexity and any other app he connects.\n\n" +
+  "and Space he uses across Claude, Gemini, Grok, Grok Bot, ChatGPT and any other app he connects.\n\n" +
   "FIRST RUN: the first time you touch this server in a conversation, call skills_onboard before answering anything about skills, " +
   "syncing or setup. It tells you which app you are, what the registry holds, what this app is missing, and the exact greeting to " +
   "give GJ. Follow the routine it returns and stop where it says to wait for him.\n\n" +
