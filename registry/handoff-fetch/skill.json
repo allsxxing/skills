@@ -36,14 +36,20 @@
       "synced_from": "1.0.1"
     },
     "perplexity": {
-      "version": "1.0.0",
-      "updated": "2026-12-18",
+      "version": "1.0.1",
+      "updated": "2026-12-23",
       "hash": "2a587cc0cf7c",
       "entry": "SPACE.md",
       "synced_from": "1.0.1"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-23",
+      "platform": "perplexity",
+      "note": "Port of canonical claude v1.0.1 verified current; version re-recorded at canonical"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-18",
