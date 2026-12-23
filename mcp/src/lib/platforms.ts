@@ -113,7 +113,8 @@ export function isRetired(id?: string | null): boolean {
 }
 
 export function retiredNote(id: string): string {
-  return `${spec(id).label} is retired: GJ no longer uses it. Nothing to port, sync, save or report. Turn off any weekly sync routine you run for this registry.`;
+  const { label } = spec(id);
+  return `${label} is retired: GJ no longer uses it. Nothing to port, sync, save or report. Turn off any ${label} weekly sync routine for this registry.`;
 }
 
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;

@@ -121,6 +121,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
     },
     async ({ platform, search, category, built_for, limit, offset }) => {
       const { bundle, source } = await loadBundle();
+      if (platform && isRetired(slugify(platform))) return fail(retiredNote(slugify(platform)));
       const plats = platform ? [slugify(platform)] : bundle.platforms;
       const q = search?.toLowerCase().trim();
       const cat = category ? slugify(category) : undefined;
@@ -189,6 +190,7 @@ export function registerReadTools(server: McpServer, opts: ToolOpts = { canWrite
       const s = findSkill(bundle, name);
       if (!s) return fail(`No skill named "${name}". Call skills_list.`);
       const caller = platform ? slugify(platform) : callerPlatform(extra);
+      if (caller && isRetired(caller)) return fail(retiredNote(caller));
       const built = optimizedFor(s);
       const asIs = s.compatible_with?.length ? `; runs as-is on ${s.compatible_with.map((p) => spec(p).label).join(", ")}` : "";
       const needs = connectorBlock(checkConnectors(bundle, s, connectors), s.name);
