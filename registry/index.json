@@ -606,33 +606,33 @@
     "name": "dfs-protocol",
     "summary": "Unified DFS betting protocol for today's sports slate. Combines full /PARLAY and /PROPS workflows with live data verification, Universal +EV framework, and AGENTS.md table formats. Activate on /parlay, /props, parlay protocol, props protocol, today's props, DFS slate, player props, build a slip, or similar requests for +EV analysis and picks.",
     "category": "uncategorized",
-    "updated": "2026-12-21",
-    "optimized_for": "grok",
+    "updated": "2026-12-23",
+    "optimized_for": "claude",
     "compatible_with": [],
     "adapt": true,
     "requires_connectors": [
       "firecrawl"
     ],
     "canonical": {
-      "platform": "grok",
-      "version": "1.0.0",
-      "updated": "2026-12-16"
+      "platform": "claude",
+      "version": "1.0.1",
+      "updated": "2026-12-23"
     },
     "platforms": {
       "claude": {
         "state": "current",
-        "version": "1.0.0",
-        "updated": "2026-12-18",
-        "synced_from": "1.0.0"
+        "version": "1.0.1",
+        "updated": "2026-12-23",
+        "synced_from": null
       },
       "gemini": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-18",
         "synced_from": "1.0.0"
       },
       "grok": {
-        "state": "current",
+        "state": "behind",
         "version": "1.0.0",
         "updated": "2026-12-16",
         "synced_from": null
