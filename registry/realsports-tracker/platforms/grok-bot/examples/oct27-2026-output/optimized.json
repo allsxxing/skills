@@ -1,0 +1,175 @@
+{
+  "slips_in": 3,
+  "raw_legs": 11,
+  "distinct_legs": 8,
+  "total_stake": 15.08,
+  "total_payout": 123.34,
+  "warnings": [],
+  "create": [
+    {
+      "sport": "NBA",
+      "game": "POR vs LAL",
+      "game_time": "2026-10-27T22:00:00-05:00",
+      "player": "Donovan Clingan",
+      "team": "POR",
+      "stat_raw": "Pts+Rebs",
+      "real_stat": "Pts + reb",
+      "stat_source": "docs",
+      "direction": "OVER",
+      "line": 21.5,
+      "period": "FULL",
+      "modifier": "Demon",
+      "original_line": null,
+      "source_slips": [
+        "slip-1",
+        "slip-2"
+      ],
+      "status": "CREATE",
+      "reason": ""
+    },
+    {
+      "sport": "NBA",
+      "game": "POR vs LAL",
+      "game_time": "2026-10-27T22:00:00-05:00",
+      "player": "Luka Doncic",
+      "team": "LAL",
+      "stat_raw": "Points",
+      "real_stat": "Points",
+      "stat_source": "docs",
+      "direction": "UNDER",
+      "line": 32.5,
+      "period": "FULL",
+      "modifier": null,
+      "original_line": null,
+      "source_slips": [
+        "slip-1"
+      ],
+      "status": "CREATE",
+      "reason": ""
+    },
+    {
+      "sport": "NFL",
+      "game": "CAR vs GB",
+      "game_time": "2026-10-29T19:15:00-05:00",
+      "player": "Tetairoa McMillan",
+      "team": "CAR",
+      "stat_raw": "Rec Yards",
+      "real_stat": "Receiving Yards",
+      "stat_source": "docs",
+      "direction": "OVER",
+      "line": 42.5,
+      "period": "FULL",
+      "modifier": "Discounted",
+      "original_line": 73.5,
+      "source_slips": [
+        "slip-3"
+      ],
+      "status": "CREATE",
+      "reason": ""
+    }
+  ],
+  "skip": [
+    {
+      "sport": "NBA",
+      "game": "POR vs LAL",
+      "game_time": "2026-10-27T22:00:00-05:00",
+      "player": "Donovan Clingan",
+      "team": "POR",
+      "stat_raw": "Double-Double",
+      "real_stat": null,
+      "stat_source": null,
+      "direction": "OVER",
+      "line": 0.5,
+      "period": "FULL",
+      "modifier": "Demon",
+      "original_line": null,
+      "source_slips": [
+        "slip-1",
+        "slip-2"
+      ],
+      "status": "SKIP",
+      "reason": "Stat 'Double-Double' has no Real tracker option. Do not force it into a different stat."
+    },
+    {
+      "sport": "NBA",
+      "game": "POR vs LAL",
+      "game_time": "2026-10-27T22:00:00-05:00",
+      "player": "Donovan Clingan",
+      "team": "POR",
+      "stat_raw": "PRA",
+      "real_stat": "Pts + reb + ast",
+      "stat_source": "docs",
+      "direction": "OVER",
+      "line": 11.5,
+      "period": "1H",
+      "modifier": null,
+      "original_line": null,
+      "source_slips": [
+        "slip-3"
+      ],
+      "status": "SKIP",
+      "reason": "Period split (1H) is not offered. The tracker dialog shows only the full-game stat, with no quarter or half selector. Do not substitute the full-game version."
+    },
+    {
+      "sport": "NBA",
+      "game": "POR vs LAL",
+      "game_time": "2026-10-27T22:00:00-05:00",
+      "player": "Luka Doncic",
+      "team": "LAL",
+      "stat_raw": "Points",
+      "real_stat": "Points",
+      "stat_source": "docs",
+      "direction": "UNDER",
+      "line": 11.5,
+      "period": "1Q",
+      "modifier": null,
+      "original_line": null,
+      "source_slips": [
+        "slip-2"
+      ],
+      "status": "SKIP",
+      "reason": "Period split (1Q) is not offered. The tracker dialog shows only the full-game stat, with no quarter or half selector. Do not substitute the full-game version."
+    },
+    {
+      "sport": "TENNIS",
+      "game": "T. Gibson vs A. Eala",
+      "game_time": "2026-10-28T03:00:00-05:00",
+      "player": "Alexandra Eala",
+      "team": null,
+      "stat_raw": "Aces",
+      "real_stat": null,
+      "stat_source": null,
+      "direction": "OVER",
+      "line": 0.5,
+      "period": "FULL",
+      "modifier": "Goblin",
+      "original_line": null,
+      "source_slips": [
+        "slip-3"
+      ],
+      "status": "SKIP",
+      "reason": "No TENNIS tracker tab observed. Tabs observed Oct 27, 2026: NFL, NBA, WNBA, CFB, MLB, NHL, CBB, CWS."
+    },
+    {
+      "sport": "TENNIS",
+      "game": "T. Gibson vs A. Eala",
+      "game_time": "2026-10-28T03:00:00-05:00",
+      "player": "Alexandra Eala",
+      "team": null,
+      "stat_raw": "Winner",
+      "real_stat": null,
+      "stat_source": null,
+      "direction": "",
+      "line": null,
+      "period": "FULL",
+      "modifier": null,
+      "original_line": null,
+      "source_slips": [
+        "slip-1",
+        "slip-2"
+      ],
+      "status": "SKIP",
+      "reason": "No TENNIS tracker tab observed. Tabs observed Oct 27, 2026: NFL, NBA, WNBA, CFB, MLB, NHL, CBB, CWS."
+    }
+  ]
+}

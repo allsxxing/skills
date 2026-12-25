@@ -1,6 +1,6 @@
 {
   "name": "realsports-tracker",
-  "summary": "",
+  "summary": "Adds a dropped PrizePicks or other pick'em slip, prop list or promo prop to the Real app stat tracker (realapp.com, account allsxxing) with an optimizer script, stat map, SKIP rules, promo log and sets log. Use when GJ says add these legs to the Real tracker, RealSports tracker or realsports.com tracker. FROZEN since Nov 15, 2026 until GJ says go.",
   "canonical": {
     "platform": "claude",
     "version": "1.0.0",
@@ -33,9 +33,22 @@
       "hash": "ab0b18006c4a",
       "entry": "SPACE.md",
       "synced_from": "1.0.0"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-25",
+      "hash": "bd7b0165c54b",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "platform": "grok-bot",
+      "note": "Ported from canonical claude v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-23",

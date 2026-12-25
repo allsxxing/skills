@@ -12,9 +12,48 @@
       "updated": "2026-12-23",
       "hash": "fed725138bf7",
       "entry": "SKILL.md"
+    },
+    "gemini": {
+      "version": "1.0.0",
+      "updated": "2026-12-25",
+      "hash": "54f4c1317f62",
+      "entry": "GEM.md",
+      "synced_from": "1.0.0"
+    },
+    "grok": {
+      "version": "1.0.0",
+      "updated": "2026-12-25",
+      "hash": "315c6975344f",
+      "entry": "PROJECT.md",
+      "synced_from": "1.0.0"
+    },
+    "grok-bot": {
+      "version": "1.0.0",
+      "updated": "2026-12-25",
+      "hash": "e6a205794bc1",
+      "entry": "SKILL.md",
+      "synced_from": "1.0.0"
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "platform": "grok-bot",
+      "note": "Ported from canonical claude v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "platform": "grok",
+      "note": "Ported from canonical claude v1.0.0"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "platform": "gemini",
+      "note": "Ported from canonical claude v1.0.0"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-23",
